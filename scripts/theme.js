@@ -1,0 +1,169 @@
+/* FrostMark — Liquid Glass Theme, Accent & Backdrop Manager (synced via chrome.storage.local) */
+
+(function () {
+  const THEME_KEY = "glassTheme";
+  const ACCENT_KEY = "glassAccent";
+  const CUSTOM_ACCENT_KEY = "glassCustomAccent";
+  const BACKDROP_KEY = "glassBackdrop";
+  const CUSTOM_BACKDROP_KEY = "glassCustomBackdrop";
+
+  const VALID_THEMES = ["light", "dark", "system"];
+  const VALID_ACCENTS = ["default", "coral", "apricot", "celadon", "verdigris", "custom"];
+
+  const switcher = document.getElementById("themeSwitcher");
+  const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  let currentTheme = "light";
+
+  function resolveTheme(theme) {
+    if (theme === "system") {
+      return systemDarkQuery.matches ? "dark" : "light";
+    }
+    return theme === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme) {
+    const chosen = VALID_THEMES.includes(theme) ? theme : "light";
+    currentTheme = chosen;
+    document.body.dataset.theme = chosen;
+    document.body.dataset.resolvedTheme = resolveTheme(chosen);
+
+    if (switcher) {
+      const targetRadio = switcher.querySelector(`input[name="theme"][value="${chosen}"]`);
+      if (targetRadio && !targetRadio.checked) {
+        targetRadio.checked = true;
+      }
+    }
+  }
+
+  function getContrastText(hex) {
+    const clean = String(hex || "").replace("#", "");
+    if (clean.length !== 6) return "#ffffff";
+    const r = parseInt(clean.slice(0, 2), 16) / 255;
+    const g = parseInt(clean.slice(2, 4), 16) / 255;
+    const b = parseInt(clean.slice(4, 6), 16) / 255;
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return luminance > 0.62 ? "#1b1b1d" : "#ffffff";
+  }
+
+  function applyAccent(accent, customColor) {
+    const chosen = VALID_ACCENTS.includes(accent) ? accent : "verdigris";
+    document.body.dataset.accent = chosen;
+
+    const customSwatch = document.getElementById("customAccentSwatch");
+    const picker = document.getElementById("accentColorPicker");
+
+    if (chosen === "custom" && /^#[0-9a-f]{6}$/i.test(customColor || "")) {
+      document.body.style.setProperty("--c-action", customColor);
+      document.body.style.setProperty("--c-action-text", getContrastText(customColor));
+      if (customSwatch) {
+        customSwatch.style.setProperty("--swatch-color", customColor);
+        customSwatch.classList.add("has-custom");
+      }
+      if (picker) picker.value = customColor;
+    } else {
+      document.body.style.removeProperty("--c-action");
+      document.body.style.removeProperty("--c-action-text");
+      if (customSwatch) customSwatch.classList.remove("has-custom");
+    }
+
+    document.querySelectorAll(".accent-swatch").forEach((btn) => {
+      const isMatch = btn.dataset.accent === chosen;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-checked", String(isMatch));
+    });
+  }
+
+  function applyBackdrop(backdrop, customDataUrl) {
+    if (backdrop === "custom" && customDataUrl) {
+      document.body.dataset.backdrop = "custom";
+      document.body.style.setProperty("--custom-bg-image", `url("${customDataUrl}")`);
+    } else {
+      document.body.style.removeProperty("--custom-bg-image");
+      document.body.dataset.backdrop = backdrop === "none" ? "none" : "mesh";
+    }
+  }
+
+  systemDarkQuery.addEventListener("change", () => {
+    if (currentTheme === "system") {
+      document.body.dataset.resolvedTheme = resolveTheme("system");
+    }
+  });
+
+  // Exact trackPrevious logic from the liquid glass switcher reference
+  function trackPrevious(el) {
+    if (!el) return;
+    const radios = el.querySelectorAll('input[type="radio"]');
+    let previousValue = null;
+
+    const initiallyChecked = el.querySelector('input[type="radio"]:checked');
+    if (initiallyChecked) {
+      previousValue = initiallyChecked.getAttribute("c-option");
+      el.setAttribute("c-previous", previousValue);
+    }
+
+    radios.forEach((radio) => {
+      radio.addEventListener("change", async () => {
+        if (radio.checked) {
+          el.setAttribute("c-previous", previousValue ?? "");
+          previousValue = radio.getAttribute("c-option");
+          applyTheme(radio.value);
+          await storageSet({ [THEME_KEY]: radio.value });
+        }
+      });
+    });
+  }
+
+  async function initThemeAndBackdrop() {
+    const data = await storageGet([THEME_KEY, ACCENT_KEY, CUSTOM_ACCENT_KEY, BACKDROP_KEY, CUSTOM_BACKDROP_KEY]);
+    const savedTheme = VALID_THEMES.includes(data[THEME_KEY]) ? data[THEME_KEY] : "light";
+    applyTheme(savedTheme);
+
+    if (switcher) {
+      const checked = switcher.querySelector('input[type="radio"]:checked');
+      if (checked) {
+        switcher.setAttribute("c-previous", checked.getAttribute("c-option"));
+      }
+    }
+
+    const savedAccent = VALID_ACCENTS.includes(data[ACCENT_KEY]) ? data[ACCENT_KEY] : "verdigris";
+    applyAccent(savedAccent, data[CUSTOM_ACCENT_KEY]);
+
+    const savedBackdrop = data[BACKDROP_KEY] || "mesh";
+    applyBackdrop(savedBackdrop, data[CUSTOM_BACKDROP_KEY]);
+  }
+
+  if (extApi?.storage?.onChanged) {
+    extApi.storage.onChanged.addListener((changes, area) => {
+      if (area !== "local") return;
+      if (changes[THEME_KEY]) {
+        applyTheme(changes[THEME_KEY].newValue);
+      }
+      if (changes[ACCENT_KEY] || changes[CUSTOM_ACCENT_KEY]) {
+        storageGet([ACCENT_KEY, CUSTOM_ACCENT_KEY]).then((data) => {
+          applyAccent(data[ACCENT_KEY] || "verdigris", data[CUSTOM_ACCENT_KEY]);
+        });
+      }
+      if (changes[BACKDROP_KEY] || changes[CUSTOM_BACKDROP_KEY]) {
+        storageGet([BACKDROP_KEY, CUSTOM_BACKDROP_KEY]).then((data) => {
+          applyBackdrop(data[BACKDROP_KEY] || "mesh", data[CUSTOM_BACKDROP_KEY]);
+        });
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initThemeAndBackdrop().then(() => trackPrevious(switcher));
+  });
+
+  window.frostMarkTheme = {
+    applyTheme,
+    applyAccent,
+    applyBackdrop,
+    initThemeAndBackdrop,
+    THEME_KEY,
+    ACCENT_KEY,
+    CUSTOM_ACCENT_KEY,
+    BACKDROP_KEY,
+    CUSTOM_BACKDROP_KEY,
+  };
+})();

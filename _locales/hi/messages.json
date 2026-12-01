@@ -1,0 +1,375 @@
+{
+  "extName": {
+    "message": "FrostMark"
+  },
+  "extDescription": {
+    "message": "क्रोमियम और फ़ायरफ़ॉक्स के लिए लिक्विड ग्लास बुकमार्क साइडबार।"
+  },
+  "openSidebarCommand": {
+    "message": "FrostMark साइडबार खोलें"
+  },
+  "bookmarksHeading": {
+    "message": "FrostMark"
+  },
+  "searchPlaceholder": {
+    "message": "बुकमार्क खोजें..."
+  },
+  "clearSearch": {
+    "message": "खोज साफ़ करें"
+  },
+  "moreOptions": {
+    "message": "अधिक विकल्प"
+  },
+  "settingsTitle": {
+    "message": "सेटिंग्स"
+  },
+  "backLabel": {
+    "message": "वापस"
+  },
+  "bookmarkDisplay": {
+    "message": "प्रदर्शन"
+  },
+  "bookmarkSortBy": {
+    "message": "क्रमबद्ध करें"
+  },
+  "sortDefault": {
+    "message": "ब्राउज़र क्रम"
+  },
+  "sortAlphabetical": {
+    "message": "A-Z"
+  },
+  "sortAlphabeticalDesc": {
+    "message": "Z-A"
+  },
+  "sortTimeAdded": {
+    "message": "पुराना-नया"
+  },
+  "sortTimeAddedDesc": {
+    "message": "नया-पुराना"
+  },
+  "bookmarkViewAs": {
+    "message": "दृश्य"
+  },
+  "viewGrid": {
+    "message": "ग्रिड"
+  },
+  "viewList": {
+    "message": "सूची"
+  },
+  "addBookmark": {
+    "message": "बुकमार्क जोड़ें"
+  },
+  "showRecent": {
+    "message": "हाल के दिखाएं"
+  },
+  "recentCount": {
+    "message": "हाल की संख्या"
+  },
+  "showFavorites": {
+    "message": "पसंदीदा दिखाएं"
+  },
+  "showReadingList": {
+    "message": "पठन सूची दिखाएं"
+  },
+  "showFolderCount": {
+    "message": "फ़ोल्डर गिनती दिखाएं"
+  },
+  "addToFavorite": {
+    "message": "पसंदीदा में जोड़ें"
+  },
+  "removeFromFavorite": {
+    "message": "पसंदीदा से हटाएं"
+  },
+  "moveFavoriteUp": {
+    "message": "ऊपर ले जाएं"
+  },
+  "moveFavoriteDown": {
+    "message": "नीचे ले जाएं"
+  },
+  "addToReadingList": {
+    "message": "पठन सूची में जोड़ें"
+  },
+  "addToBookmarks": {
+    "message": "बुकमार्क में जोड़ें"
+  },
+  "markAsRead": {
+    "message": "पठित के रूप में चिह्नित करें"
+  },
+  "markAsUnread": {
+    "message": "अपठित के रूप में चिह्नित करें"
+  },
+  "removeFromReadingList": {
+    "message": "पठन सूची से हटाएं"
+  },
+  "markAllAsRead": {
+    "message": "सभी को पठित चिह्नित करें"
+  },
+  "clearAllRead": {
+    "message": "सभी पठित साफ़ करें"
+  },
+  "clearAllReadConfirm": {
+    "message": "अपनी पठन सूची से $count$ पठित आइटम हटाएं?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "editBookmarkLabel": {
+    "message": "बुकमार्क संपादित करें"
+  },
+  "deleteBookmarkLabel": {
+    "message": "बुकमार्क हटाएं"
+  },
+  "bookmarkAddHereLabel": {
+    "message": "यहाँ बुकमार्क जोड़ें"
+  },
+  "deleteBookmarkFolderLabel": {
+    "message": "फ़ोल्डर और बुकमार्क हटाएं"
+  },
+  "hideFavorites": {
+    "message": "पसंदीदा छुपाएं"
+  },
+  "hideReadingList": {
+    "message": "पठन सूची छुपाएं"
+  },
+  "hideRecent": {
+    "message": "हाल के छुपाएं"
+  },
+  "editBookmarkHeading": {
+    "message": "बुकमार्क संपादित करें"
+  },
+  "addBookmarkHeading": {
+    "message": "बुकमार्क जोड़ें"
+  },
+  "editBookmarkNameLabel": {
+    "message": "बुकमार्क का नाम"
+  },
+  "editBookmarkURLLabel": {
+    "message": "बुकमार्क URL"
+  },
+  "bookmarkFolder": {
+    "message": "फ़ोल्डर"
+  },
+  "newFolderButton": {
+    "message": "नया फ़ोल्डर"
+  },
+  "newFolderName": {
+    "message": "नए फ़ोल्डर का नाम"
+  },
+  "createFolderButton": {
+    "message": "फ़ोल्डर बनाएं"
+  },
+  "cancelLabel": {
+    "message": "रद्द करें"
+  },
+  "saveLabel": {
+    "message": "सहेजें"
+  },
+  "newFolderIn": {
+    "message": "नया फ़ोल्डर इसमें"
+  },
+  "untitledFolder": {
+    "message": "शीर्षकहीन फ़ोल्डर"
+  },
+  "favoriteBookmarks": {
+    "message": "पसंदीदा"
+  },
+  "recentlyAddedBookmarks": {
+    "message": "हाल के"
+  },
+  "foldersSection": {
+    "message": "फ़ोल्डर"
+  },
+  "readingListSection": {
+    "message": "पठन सूची"
+  },
+  "readingListUnread": {
+    "message": "अपठित"
+  },
+  "readingListRead": {
+    "message": "पठित"
+  },
+  "deleteBookmark": {
+    "message": "\"$title$\" को हटाएं?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteBookmarkFolder": {
+    "message": "फ़ोल्डर \"$title$\" और इसके $count$ बुकमार्क हटाएं?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "invalidBookmarkUrl": {
+    "message": "कृपया एक मान्य URL दर्ज करें।"
+  },
+  "readingListUnsupported": {
+    "message": "इस ब्राउज़र में पठन सूची समर्थित नहीं है या अनुमति अस्वीकार की गई थी।"
+  },
+  "emptyBookmarks": {
+    "message": "कोई बुकमार्क नहीं मिला।"
+  },
+  "appearanceSectionTitle": {
+    "message": "दिखावट"
+  },
+  "themeLabel": {
+    "message": "थीम"
+  },
+  "themeLight": {
+    "message": "लाइट"
+  },
+  "themeDark": {
+    "message": "डार्क"
+  },
+  "themeSystem": {
+    "message": "सिस्टम"
+  },
+  "accentColorLabel": {
+    "message": "एक्सेंट रंग"
+  },
+  "colorDefault": {
+    "message": "डिफ़ॉल्ट"
+  },
+  "colorCoral": {
+    "message": "कोरल"
+  },
+  "colorApricot": {
+    "message": "खुबानी नारंगी"
+  },
+  "colorCeladon": {
+    "message": "सेलाडॉन हरा"
+  },
+  "colorVerdigris": {
+    "message": "वरडिग्रिस नीला-हरा"
+  },
+  "colorCustom": {
+    "message": "कस्टम रंग चुनें"
+  },
+  "wallpaperTitle": {
+    "message": "पृष्ठभूमि"
+  },
+  "wallpaperInfo": {
+    "message": "ग्लास के पीछे कस्टम छवि जोड़ें"
+  },
+  "uploadWallpaperText": {
+    "message": "छवि अपलोड करें"
+  },
+  "clearWallpaperTooltip": {
+    "message": "पृष्ठभूमि हटाएं"
+  },
+  "showMostVisited": {
+    "message": "सर्वाधिक देखे गए दिखाएं"
+  },
+  "mostVisitedCount": {
+    "message": "सर्वाधिक देखे गए की संख्या"
+  },
+  "mostVisitedSection": {
+    "message": "सर्वाधिक देखे गए"
+  },
+  "hideMostVisited": {
+    "message": "सर्वाधिक देखे गए छुपाएं"
+  },
+  "mostVisitedUnsupported": {
+    "message": "इस ब्राउज़र में सर्वाधिक देखे गए की अनुमति अस्वीकार की गई या समर्थित नहीं है।"
+  },
+  "bookmarksSectionTitle": {
+    "message": "बुकमार्क और व्यवहार"
+  },
+  "openInNewTabTitle": {
+    "message": "नए टैब में खोलें"
+  },
+  "openInNewTabInfo": {
+    "message": "क्लिक किए गए बुकमार्क को नए टैब में खोलें"
+  },
+  "dataSectionTitle": {
+    "message": "बैकअप और रीसेट"
+  },
+  "backupText": {
+    "message": "बैकअप"
+  },
+  "restoreText": {
+    "message": "पुनर्स्थापित करें"
+  },
+  "resetSettings": {
+    "message": "सेटिंग्स रीसेट करें"
+  },
+  "resetConfirm": {
+    "message": "क्या सभी FrostMark सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें?"
+  },
+  "restoreSuccess": {
+    "message": "सेटिंग्स सफलतापूर्वक पुनर्स्थापित हो गईं।"
+  },
+  "restoreInvalid": {
+    "message": "अमान्य बैकअप फ़ाइल।"
+  },
+  "bookmarksImportExportTitle": {
+    "message": "बुकमार्क (HTML)"
+  },
+  "exportBookmarksText": {
+    "message": "निर्यात करें"
+  },
+  "importBookmarksText": {
+    "message": "आयात करें"
+  },
+  "importBookmarksSuccess": {
+    "message": "$bookmarks$ बुकमार्क और $folders$ फ़ोल्डर आयात किए गए।",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "importBookmarksInvalid": {
+    "message": "इस HTML फ़ाइल में कोई मान्य बुकमार्क नहीं मिला।"
+  },
+  "readingListImportExportTitle": {
+    "message": "पठन सूची (JSON)"
+  },
+  "importReadingListSuccess": {
+    "message": "$count$ पठन सूची आइटम आयात किए गए।",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importReadingListInvalid": {
+    "message": "अमान्य पठन सूची फ़ाइल।"
+  },
+  "okText": {
+    "message": "ठीक है"
+  },
+  "yesText": {
+    "message": "हाँ"
+  },
+  "noText": {
+    "message": "नहीं"
+  },
+  "decrease": {
+    "message": "कम करें"
+  },
+  "increase": {
+    "message": "बढ़ाएं"
+  },
+  "bookmarkOptionsAria": {
+    "message": "बुकमार्क विकल्प"
+  },
+  "sectionOptionsAria": {
+    "message": "अनुभाग विकल्प"
+  },
+  "expandCollapseAria": {
+    "message": "विस्तृत या संक्षिप्त करें"
+  }
+}

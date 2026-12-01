@@ -1,0 +1,375 @@
+{
+  "extName": {
+    "message": "FrostMark"
+  },
+  "extDescription": {
+    "message": "A liquid glass bookmarks sidebar for Chromium and Firefox."
+  },
+  "openSidebarCommand": {
+    "message": "Open FrostMark sidebar"
+  },
+  "bookmarksHeading": {
+    "message": "FrostMark"
+  },
+  "searchPlaceholder": {
+    "message": "Search bookmarks..."
+  },
+  "clearSearch": {
+    "message": "Clear search"
+  },
+  "moreOptions": {
+    "message": "More options"
+  },
+  "settingsTitle": {
+    "message": "Settings"
+  },
+  "backLabel": {
+    "message": "Back"
+  },
+  "bookmarkDisplay": {
+    "message": "Display"
+  },
+  "bookmarkSortBy": {
+    "message": "Sort by"
+  },
+  "sortDefault": {
+    "message": "Browser order"
+  },
+  "sortAlphabetical": {
+    "message": "A-Z"
+  },
+  "sortAlphabeticalDesc": {
+    "message": "Z-A"
+  },
+  "sortTimeAdded": {
+    "message": "Old-New"
+  },
+  "sortTimeAddedDesc": {
+    "message": "New-Old"
+  },
+  "bookmarkViewAs": {
+    "message": "View as"
+  },
+  "viewGrid": {
+    "message": "Grid"
+  },
+  "viewList": {
+    "message": "List"
+  },
+  "addBookmark": {
+    "message": "Add bookmark"
+  },
+  "showRecent": {
+    "message": "Show recent"
+  },
+  "recentCount": {
+    "message": "Recent count"
+  },
+  "showFavorites": {
+    "message": "Show favourites"
+  },
+  "showReadingList": {
+    "message": "Show reading list"
+  },
+  "showFolderCount": {
+    "message": "Show folder count"
+  },
+  "addToFavorite": {
+    "message": "Add to favourites"
+  },
+  "removeFromFavorite": {
+    "message": "Remove from favourites"
+  },
+  "moveFavoriteUp": {
+    "message": "Move up"
+  },
+  "moveFavoriteDown": {
+    "message": "Move down"
+  },
+  "addToReadingList": {
+    "message": "Add to reading list"
+  },
+  "addToBookmarks": {
+    "message": "Add to bookmarks"
+  },
+  "markAsRead": {
+    "message": "Mark as read"
+  },
+  "markAsUnread": {
+    "message": "Mark as unread"
+  },
+  "removeFromReadingList": {
+    "message": "Remove from reading list"
+  },
+  "markAllAsRead": {
+    "message": "Mark all as read"
+  },
+  "clearAllRead": {
+    "message": "Clear all read"
+  },
+  "clearAllReadConfirm": {
+    "message": "Remove $count$ read item(s) from your reading list?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "editBookmarkLabel": {
+    "message": "Edit bookmark"
+  },
+  "deleteBookmarkLabel": {
+    "message": "Delete bookmark"
+  },
+  "bookmarkAddHereLabel": {
+    "message": "Add bookmark here"
+  },
+  "deleteBookmarkFolderLabel": {
+    "message": "Delete folder and bookmarks"
+  },
+  "hideFavorites": {
+    "message": "Hide favourites"
+  },
+  "hideReadingList": {
+    "message": "Hide reading list"
+  },
+  "hideRecent": {
+    "message": "Hide recent"
+  },
+  "editBookmarkHeading": {
+    "message": "Edit Bookmark"
+  },
+  "addBookmarkHeading": {
+    "message": "Add Bookmark"
+  },
+  "editBookmarkNameLabel": {
+    "message": "Bookmark Name"
+  },
+  "editBookmarkURLLabel": {
+    "message": "Bookmark URL"
+  },
+  "bookmarkFolder": {
+    "message": "Folder"
+  },
+  "newFolderButton": {
+    "message": "New folder"
+  },
+  "newFolderName": {
+    "message": "New folder name"
+  },
+  "createFolderButton": {
+    "message": "Create folder"
+  },
+  "cancelLabel": {
+    "message": "Cancel"
+  },
+  "saveLabel": {
+    "message": "Save"
+  },
+  "newFolderIn": {
+    "message": "New folder in"
+  },
+  "untitledFolder": {
+    "message": "Untitled folder"
+  },
+  "favoriteBookmarks": {
+    "message": "Favourites"
+  },
+  "recentlyAddedBookmarks": {
+    "message": "Recent"
+  },
+  "foldersSection": {
+    "message": "Folders"
+  },
+  "readingListSection": {
+    "message": "Reading List"
+  },
+  "readingListUnread": {
+    "message": "Unread"
+  },
+  "readingListRead": {
+    "message": "Read"
+  },
+  "deleteBookmark": {
+    "message": "Delete \"$title$\"?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteBookmarkFolder": {
+    "message": "Delete folder \"$title$\" and its $count$ bookmark(s)?",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "invalidBookmarkUrl": {
+    "message": "Please enter a valid URL."
+  },
+  "readingListUnsupported": {
+    "message": "Reading List is not supported or permission was denied in this browser."
+  },
+  "emptyBookmarks": {
+    "message": "No bookmarks found."
+  },
+  "appearanceSectionTitle": {
+    "message": "Appearance"
+  },
+  "themeLabel": {
+    "message": "Theme"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "accentColorLabel": {
+    "message": "Accent Colour"
+  },
+  "colorDefault": {
+    "message": "Default"
+  },
+  "colorCoral": {
+    "message": "Coral"
+  },
+  "colorApricot": {
+    "message": "Apricot Orange"
+  },
+  "colorCeladon": {
+    "message": "Celadon Green"
+  },
+  "colorVerdigris": {
+    "message": "Verdigris Blue Green"
+  },
+  "colorCustom": {
+    "message": "Pick custom colour"
+  },
+  "wallpaperTitle": {
+    "message": "Backdrop"
+  },
+  "wallpaperInfo": {
+    "message": "Add a custom image behind the glass"
+  },
+  "uploadWallpaperText": {
+    "message": "Upload Image"
+  },
+  "clearWallpaperTooltip": {
+    "message": "Clear backdrop"
+  },
+  "showMostVisited": {
+    "message": "Show most visited"
+  },
+  "mostVisitedCount": {
+    "message": "Most visited count"
+  },
+  "mostVisitedSection": {
+    "message": "Most Visited"
+  },
+  "hideMostVisited": {
+    "message": "Hide most visited"
+  },
+  "mostVisitedUnsupported": {
+    "message": "Most Visited permission was denied or is unsupported in this browser."
+  },
+  "bookmarksSectionTitle": {
+    "message": "Bookmarks & Behaviour"
+  },
+  "openInNewTabTitle": {
+    "message": "Open in New Tab"
+  },
+  "openInNewTabInfo": {
+    "message": "Open clicked bookmarks in a new tab"
+  },
+  "dataSectionTitle": {
+    "message": "Backup & Reset"
+  },
+  "backupText": {
+    "message": "Backup"
+  },
+  "restoreText": {
+    "message": "Restore"
+  },
+  "resetSettings": {
+    "message": "Reset Settings"
+  },
+  "resetConfirm": {
+    "message": "Reset all FrostMark settings to defaults?"
+  },
+  "restoreSuccess": {
+    "message": "Settings restored successfully."
+  },
+  "restoreInvalid": {
+    "message": "Invalid backup file."
+  },
+  "bookmarksImportExportTitle": {
+    "message": "Bookmarks (HTML)"
+  },
+  "exportBookmarksText": {
+    "message": "Export"
+  },
+  "importBookmarksText": {
+    "message": "Import"
+  },
+  "importBookmarksSuccess": {
+    "message": "Imported $bookmarks$ bookmark(s) and $folders$ folder(s).",
+    "placeholders": {
+      "bookmarks": {
+        "content": "$1"
+      },
+      "folders": {
+        "content": "$2"
+      }
+    }
+  },
+  "importBookmarksInvalid": {
+    "message": "No valid bookmarks found in this HTML file."
+  },
+  "readingListImportExportTitle": {
+    "message": "Reading List (JSON)"
+  },
+  "importReadingListSuccess": {
+    "message": "Imported $count$ reading list item(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importReadingListInvalid": {
+    "message": "Invalid reading list file."
+  },
+  "okText": {
+    "message": "OK"
+  },
+  "yesText": {
+    "message": "Yes"
+  },
+  "noText": {
+    "message": "No"
+  },
+  "decrease": {
+    "message": "Decrease"
+  },
+  "increase": {
+    "message": "Increase"
+  },
+  "bookmarkOptionsAria": {
+    "message": "Bookmark options"
+  },
+  "sectionOptionsAria": {
+    "message": "Section options"
+  },
+  "expandCollapseAria": {
+    "message": "Expand or collapse"
+  }
+}
