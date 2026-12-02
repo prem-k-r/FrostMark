@@ -10,7 +10,7 @@ $targets = @(
     @{ Name = "firefox"; Manifest = "manifest.firefox.json" }
 )
 
-$copyItems = @("_locales", "icons", "scripts", "styles", "svgs", "background.js", "sidebar.html")
+$copyItems = @("_locales", "icons", "scripts", "styles", "background.js", "sidebar.html")
 
 foreach ($target in $targets) {
     $outDir = Join-Path $dist $target.Name

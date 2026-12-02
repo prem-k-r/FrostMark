@@ -1,4 +1,4 @@
-/* FrostMark — Liquid Glass Theme, Accent & Backdrop Manager (synced via chrome.storage.local) */
+/* Frostmark — Liquid Glass Theme, Accent & Backdrop Manager */
 
 (function () {
   const THEME_KEY = "glassTheme";
@@ -6,6 +6,7 @@
   const CUSTOM_ACCENT_KEY = "glassCustomAccent";
   const BACKDROP_KEY = "glassBackdrop";
   const CUSTOM_BACKDROP_KEY = "glassCustomBackdrop";
+  const BACKDROP_BLUR_KEY = "glassBackdropBlur";
 
   const VALID_THEMES = ["light", "dark", "system"];
   const VALID_ACCENTS = ["default", "coral", "apricot", "celadon", "verdigris", "custom"];
@@ -83,13 +84,21 @@
     }
   }
 
+  function applyBackdropBlur(blurPx) {
+    const clamped = Math.min(24, Math.max(0, Number(blurPx) || 0));
+    document.body.style.setProperty("--backdrop-blur", `${clamped}px`);
+    const range = document.getElementById("backdropBlurRange");
+    const label = document.getElementById("backdropBlurValue");
+    if (range) range.value = String(clamped);
+    if (label) label.textContent = `${clamped}px`;
+  }
+
   systemDarkQuery.addEventListener("change", () => {
     if (currentTheme === "system") {
       document.body.dataset.resolvedTheme = resolveTheme("system");
     }
   });
 
-  // Exact trackPrevious logic from the liquid glass switcher reference
   function trackPrevious(el) {
     if (!el) return;
     const radios = el.querySelectorAll('input[type="radio"]');
@@ -114,7 +123,7 @@
   }
 
   async function initThemeAndBackdrop() {
-    const data = await storageGet([THEME_KEY, ACCENT_KEY, CUSTOM_ACCENT_KEY, BACKDROP_KEY, CUSTOM_BACKDROP_KEY]);
+    const data = await storageGet([THEME_KEY, ACCENT_KEY, CUSTOM_ACCENT_KEY, BACKDROP_KEY, CUSTOM_BACKDROP_KEY, BACKDROP_BLUR_KEY]);
     const savedTheme = VALID_THEMES.includes(data[THEME_KEY]) ? data[THEME_KEY] : "light";
     applyTheme(savedTheme);
 
@@ -130,11 +139,12 @@
 
     const savedBackdrop = data[BACKDROP_KEY] || "mesh";
     applyBackdrop(savedBackdrop, data[CUSTOM_BACKDROP_KEY]);
+    applyBackdropBlur(data[BACKDROP_BLUR_KEY] ?? 0);
   }
 
   if (extApi?.storage?.onChanged) {
     extApi.storage.onChanged.addListener((changes, area) => {
-      if (area !== "local") return;
+      if (area !== "sync" && area !== "local") return;
       if (changes[THEME_KEY]) {
         applyTheme(changes[THEME_KEY].newValue);
       }
@@ -148,6 +158,9 @@
           applyBackdrop(data[BACKDROP_KEY] || "mesh", data[CUSTOM_BACKDROP_KEY]);
         });
       }
+      if (changes[BACKDROP_BLUR_KEY]) {
+        applyBackdropBlur(changes[BACKDROP_BLUR_KEY].newValue);
+      }
     });
   }
 
@@ -159,11 +172,13 @@
     applyTheme,
     applyAccent,
     applyBackdrop,
+    applyBackdropBlur,
     initThemeAndBackdrop,
     THEME_KEY,
     ACCENT_KEY,
     CUSTOM_ACCENT_KEY,
     BACKDROP_KEY,
     CUSTOM_BACKDROP_KEY,
+    BACKDROP_BLUR_KEY,
   };
 })();

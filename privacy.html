@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Frostmark</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #e8e8e9;
+      --card: rgba(255, 255, 255, 0.56);
+      --border: rgba(255, 255, 255, 0.72);
+      --text: #1e2030;
+      --muted: rgba(30, 32, 48, 0.72);
+      --accent: #14b8a6;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121214;
+        --card: rgba(34, 36, 42, 0.65);
+        --border: rgba(255, 255, 255, 0.12);
+        --text: #e6e7eb;
+        --muted: rgba(230, 231, 235, 0.72);
+        --accent: #2dd4bf;
+        --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(248, 131, 120, 0.28), transparent 46%),
+        radial-gradient(circle at 88% 20%, rgba(251, 206, 177, 0.3), transparent 48%),
+        radial-gradient(circle at 20% 84%, rgba(175, 217, 174, 0.28), transparent 48%),
+        radial-gradient(circle at 84% 84%, rgba(67, 179, 174, 0.28), transparent 50%);
+      padding: 40px 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-image:
+          radial-gradient(circle at 14% 16%, rgba(160, 166, 178, 0.14), transparent 48%),
+          radial-gradient(circle at 86% 22%, rgba(110, 116, 128, 0.16), transparent 50%),
+          radial-gradient(circle at 22% 82%, rgba(84, 90, 100, 0.18), transparent 52%);
+      }
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 28px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .updated {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 24px 0 10px;
+    }
+
+    p + p {
+      margin-top: 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(128, 128, 128, 0.16);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Privacy Policy — Frostmark</h1>
+    <p class="updated"><strong>Last updated:</strong> December 2026</p>
+
+    <p>
+      Frostmark is committed to protecting your privacy. The extension operates locally in your browser and
+      <strong>does not collect, sell, track, or transmit your personal data, browsing history, or bookmarks to any
+      developer-owned server or third-party analytics service.</strong>
+    </p>
+
+    <h2>1. Data We Access &amp; How It Is Used</h2>
+    <ul>
+      <li>
+        <strong>Bookmarks (<code>bookmarks</code>):</strong> Used to display, search, create, edit, rename, organize,
+        import, export, and delete your bookmarks and folders. Your bookmark data stays in your browser (and your
+        browser's built-in account sync, if enabled).
+      </li>
+      <li>
+        <strong>Storage (<code>storage</code>):</strong>
+        <code>chrome.storage.sync</code> stores your preferences (theme, accent color, layout, sort order, section
+        toggles, and favorite bookmark IDs) so they sync across your browser profile.
+        <code>chrome.storage.local</code> stores your custom uploaded background image locally on your device. Uploaded
+        images are never transmitted over the network.
+      </li>
+      <li>
+        <strong>Side Panel / Sidebar (<code>sidePanel</code> / <code>sidebar_action</code>):</strong> Used solely to
+        render the Frostmark sidebar UI.
+      </li>
+      <li>
+        <strong>Context Menus (<code>contextMenus</code>):</strong> Used to provide the
+        <strong>"Add to bookmarks"</strong> right-click option on pages, links, selections, and images.
+      </li>
+      <li>
+        <strong>Favicons (<code>favicon</code>, Chromium):</strong> Used to display website icons directly from your
+        browser's local favicon cache.
+      </li>
+      <li>
+        <strong>Reading List (<code>readingList</code>, optional on Chromium):</strong> Requested only if you enable
+        <strong>Show reading list</strong>. Used to display, manage, import, and export your browser Reading List items
+        locally.
+      </li>
+      <li>
+        <strong>Most Visited (<code>topSites</code>, optional):</strong> Requested only if you enable
+        <strong>Show most visited</strong>. Used to display your most visited sites locally in the sidebar.
+      </li>
+    </ul>
+
+    <h2>2. Network Requests</h2>
+    <ul>
+      <li>Frostmark has <strong>no backend server</strong>, <strong>no telemetry</strong>, and <strong>no analytics</strong>.</li>
+      <li>
+        When a local favicon is unavailable (for example, in Firefox or for an uncached site), Frostmark may request
+        the site's favicon from Google's public favicon service
+        (<code>https://www.google.com/s2/favicons?domain=&lt;hostname&gt;</code>), which includes only the bookmark's
+        domain name.
+      </li>
+      <li>External links in Settings (<strong>GitHub</strong>, <strong>Contact</strong>, <strong>Donate</strong>) only open when you explicitly click them.</li>
+    </ul>
+
+    <h2>3. Data Retention &amp; Control</h2>
+    <ul>
+      <li>You can export your bookmarks (HTML), reading list (JSON), or extension settings (JSON) at any time from <strong>Settings → Backup &amp; Reset</strong>.</li>
+      <li>You can clear all Frostmark preferences and stored custom backgrounds at any time using <strong>Reset Settings</strong>, or by uninstalling the extension.</li>
+    </ul>
+
+    <h2>4. Changes to This Policy</h2>
+    <p>
+      If Frostmark's data handling practices change in a future release, this Privacy Policy will be updated in the
+      repository and reflected in the extension's store listing.
+    </p>
+
+    <h2>5. Contact</h2>
+    <ul>
+      <li>Repository: <a href="https://github.com/prem-k-r/Frostmark" target="_blank" rel="noopener noreferrer">github.com/prem-k-r/Frostmark</a></li>
+      <li>Profile: <a href="https://github.com/prem-k-r" target="_blank" rel="noopener noreferrer">github.com/prem-k-r</a></li>
+    </ul>
+  </main>
+</body>
+
+</html>

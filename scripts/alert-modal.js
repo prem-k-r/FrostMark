@@ -1,4 +1,4 @@
-/* FrostMark — Liquid Glass Alert & Confirm Modal */
+/* Frostmark — Liquid Glass Alert & Confirm Modal */
 
 (function setupCustomModal() {
   if (document.getElementById("prompt-modal-container")) return;

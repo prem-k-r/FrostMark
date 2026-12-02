@@ -1,4 +1,4 @@
-/* FrostMark — Sidebar Bookmarks Manager (chrome.storage.local + chrome.i18n) */
+/* Frostmark — Sidebar Bookmarks Manager */
 
 (function () {
   const bookmarkSidebar = document.getElementById("bookmarkSidebar");
@@ -19,6 +19,10 @@
   const saveBookmarkChanges = document.getElementById("saveBookmarkChanges");
   const cancelBookmarkEdit = document.getElementById("cancelBookmarkEdit");
   const editBookmarkFolder = document.getElementById("editBookmarkFolder");
+  const folderDropdown = document.getElementById("folderDropdown");
+  const folderDropdownBtn = document.getElementById("folderDropdownBtn");
+  const folderDropdownText = document.getElementById("folderDropdownText");
+  const folderDropdownMenu = document.getElementById("folderDropdownMenu");
   const newBookmarkFolderButton = document.getElementById("newBookmarkFolderButton");
   const newBookmarkFolderRow = document.getElementById("newBookmarkFolderRow");
   const newBookmarkFolderName = document.getElementById("newBookmarkFolderName");
@@ -29,15 +33,7 @@
   // Menus & controls
   const bookmarkMenuButton = document.getElementById("bookmarkMenuButton");
   const bookmarkMenu = document.getElementById("bookmarkMenu");
-  const bookmarkMenuDisplay = document.getElementById("bookmarkMenuDisplay");
-  const bookmarkDisplaySub = document.getElementById("bookmarkDisplaySub");
-  const bookmarkMenuAdd = document.getElementById("bookmarkMenuAdd");
-  const bookmarkShowRecent = document.getElementById("bookmarkShowRecent");
-  const bookmarkShowFavorites = document.getElementById("bookmarkShowFavorites");
-  const bookmarkShowReadingList = document.getElementById("bookmarkShowReadingList");
-  const bookmarkShowReadingListRow = document.getElementById("bookmarkShowReadingListRow");
-  const bookmarkShowFolderCount = document.getElementById("bookmarkShowFolderCount");
-  const bookmarkShowMostVisited = document.getElementById("bookmarkShowMostVisited");
+  const bookmarkMenuAddFolder = document.getElementById("bookmarkMenuAddFolder");
   const bookmarkMostVisitedCountRow = document.getElementById("bookmarkMostVisitedCountRow");
   const bookmarkMostVisitedCountEls = document.querySelectorAll(".bm-most-visited-count");
   const bookmarkMostVisitedMinusEls = document.querySelectorAll(".bm-most-visited-minus");
@@ -78,7 +74,7 @@
   const MOST_VISITED_MIN = 1;
   const MOST_VISITED_MAX = 10;
 
-  // In-memory state synced with chrome.storage.local
+  // State
   const state = {
     sortMethod: "default",
     gridView: false,
@@ -115,11 +111,17 @@
 
   const bookmarksAPI = extApi?.bookmarks;
 
-  const BOOKMARK_UNKNOWN_ICON =
-    "data:image/svg+xml," +
-    encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#7a869a" d="M12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12q0-.175-.012-.363t-.013-.312q-.125.725-.675 1.2T18 13h-2q-.825 0-1.412-.587T14 11v-1h-4V8q0-.825.588-1.412T12 6h1q0-.575.313-1.012t.762-.713q-.5-.125-1.012-.2T12 4Q8.65 4 6.325 6.325T4 12h5q1.65 0 2.825 1.175T13 16v1h-3v2.75q.5.125.988.188T12 20"/></svg>'
+  const BOOKMARK_UNKNOWN_ICON = (() => {
+    const sym = document.getElementById("bmi-offline");
+    const inner = sym ? sym.innerHTML.trim() : "";
+    return (
+      "data:image/svg+xml," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">${inner}</svg>`
+      )
     );
+  })();
+  if (editBookmarkFavicon) editBookmarkFavicon.src = BOOKMARK_UNKNOWN_ICON;
 
   // ---- API Helpers ----
   function bookmarksCall(method, ...args) {
@@ -271,11 +273,7 @@
 
   function getBookmarkMenuItems(menu) {
     return Array.from(menu.querySelectorAll('button, input[type="checkbox"]')).filter(
-      (el) =>
-        !el.disabled &&
-        !el.hidden &&
-        el.offsetParent !== null &&
-        !el.closest(".bookmark-menu-sub:not(.open)")
+      (el) => !el.disabled && !el.hidden && el.offsetParent !== null
     );
   }
 
@@ -334,7 +332,7 @@
     bookmarkRecentPlusEls.forEach((button) => {
       button.disabled = !recentShown || count >= RECENT_COUNT_MAX;
     });
-    bookmarkRecentCountRow.classList.toggle("disabled", !recentShown);
+    bookmarkRecentCountRow?.classList.toggle("disabled", !recentShown);
   }
 
   function updateMostVisitedCountUI() {
@@ -353,20 +351,11 @@
   }
 
   function syncMenuControlsFromState() {
-    bookmarkShowRecent.checked = state.showRecent;
-    bookmarkShowFavorites.checked = state.showFavorites;
-    bookmarkShowReadingList.checked = state.showReadingList;
-    bookmarkShowFolderCount.checked = state.showFolderCount;
-    if (bookmarkShowMostVisited) bookmarkShowMostVisited.checked = state.showMostVisited;
     bookmarkGridCheckbox.checked = state.gridView;
     updateRecentCountUI();
     updateMostVisitedCountUI();
     updateSortButtons();
     updateViewButtons();
-
-    if (!isChromiumBased || isOpera) {
-      if (bookmarkShowReadingListRow) bookmarkShowReadingListRow.style.display = "none";
-    }
   }
 
   bookmarkMenuButton.addEventListener("click", function (event) {
@@ -375,40 +364,18 @@
     const isOpen = bookmarkMenu.classList.toggle("open");
     bookmarkMenuButton.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) {
-      if (!bookmarkDisplaySub.classList.contains("open")) {
-        bookmarkDisplaySub.classList.add("open");
-        bookmarkMenuDisplay.setAttribute("aria-expanded", "true");
-      }
       focusBookmarkMenuItem(bookmarkMenu);
     }
   });
 
-  bookmarkMenuDisplay.addEventListener("click", function () {
-    const isOpen = bookmarkDisplaySub.classList.toggle("open");
-    bookmarkMenuDisplay.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  bookmarkMenuAdd.addEventListener("click", function () {
+  bookmarkMenuAddFolder?.addEventListener("click", function () {
     closeBookmarkMenu();
-    openBookmarkModal("add");
+    openBookmarkModal("addFolder");
   });
 
   headerAddBookmarkBtn?.addEventListener("click", function () {
     closeBookmarkMenus();
     openBookmarkModal("add");
-  });
-
-  bookmarkShowRecent.addEventListener("change", async function () {
-    state.showRecent = bookmarkShowRecent.checked;
-    await storageSet({ [KEYS.SHOW_RECENT]: state.showRecent });
-    updateRecentCountUI();
-    loadBookmarks();
-  });
-
-  bookmarkShowFavorites.addEventListener("change", async function () {
-    state.showFavorites = bookmarkShowFavorites.checked;
-    await storageSet({ [KEYS.SHOW_FAVORITES]: state.showFavorites });
-    loadBookmarks();
   });
 
   async function ensureReadingListPermission() {
@@ -426,51 +393,14 @@
     return false;
   }
 
-  bookmarkShowReadingList.addEventListener("change", async function () {
-    if (bookmarkShowReadingList.checked) {
-      const allowed = await ensureReadingListPermission();
-      if (!allowed) {
-        bookmarkShowReadingList.checked = false;
-        state.showReadingList = false;
-        await storageSet({ [KEYS.SHOW_READING_LIST]: false });
-        return;
-      }
-    }
-    state.showReadingList = bookmarkShowReadingList.checked;
-    await storageSet({ [KEYS.SHOW_READING_LIST]: state.showReadingList });
-    loadBookmarks();
-  });
-
-  bookmarkShowFolderCount?.addEventListener("change", async function () {
-    state.showFolderCount = bookmarkShowFolderCount.checked;
-    await storageSet({ [KEYS.SHOW_FOLDER_COUNT]: state.showFolderCount });
-    loadBookmarks();
-  });
-
   async function ensureTopSitesPermission() {
+    if (extApi?.topSites?.get) return true;
     const granted = await requestOptionalPermission({ permissions: ["topSites"] }, "mostVisitedUnsupported");
     if (!granted) return false;
     if (extApi?.topSites?.get) return true;
     await alertPrompt(t("mostVisitedUnsupported"));
     return false;
   }
-
-  bookmarkShowMostVisited?.addEventListener("change", async function () {
-    if (bookmarkShowMostVisited.checked) {
-      const allowed = await ensureTopSitesPermission();
-      if (!allowed) {
-        bookmarkShowMostVisited.checked = false;
-        state.showMostVisited = false;
-        await storageSet({ [KEYS.SHOW_MOST_VISITED]: false });
-        updateMostVisitedCountUI();
-        return;
-      }
-    }
-    state.showMostVisited = bookmarkShowMostVisited.checked;
-    await storageSet({ [KEYS.SHOW_MOST_VISITED]: state.showMostVisited });
-    updateMostVisitedCountUI();
-    loadBookmarks();
-  });
 
   async function setMostVisitedCount(count) {
     if (!state.showMostVisited) return;
@@ -583,10 +513,13 @@
             addReadingBtn.disabled = true;
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     }
 
     bookmarkItemMenu.querySelector('[data-action="addHere"]').disabled = Boolean(node.unmodifiable);
+    bookmarkItemMenu.querySelector('[data-action="addFolderHere"]').disabled = Boolean(node.unmodifiable);
+    bookmarkItemMenu.querySelector('[data-action="renameFolder"]').disabled =
+      !node.url && !canDeleteBookmarkFolder(node);
     bookmarkItemMenu.querySelector('[data-action="deleteFolder"]').disabled =
       !node.url && !canDeleteBookmarkFolder(node);
   }
@@ -654,6 +587,12 @@
         break;
       case "addHere":
         openBookmarkModal("add", null, node.id);
+        break;
+      case "addFolderHere":
+        openBookmarkModal("addFolder", null, node.id);
+        break;
+      case "renameFolder":
+        openBookmarkModal("renameFolder", node);
         break;
       case "deleteFolder":
         await deleteBookmarkFolder(node);
@@ -726,7 +665,6 @@
     if (actionButton.dataset.action === "hideRecent") {
       closeBookmarkItemMenu();
       state.showRecent = false;
-      bookmarkShowRecent.checked = false;
       await storageSet({ [KEYS.SHOW_RECENT]: false });
       updateRecentCountUI();
       loadBookmarks();
@@ -757,7 +695,6 @@
     if (actionButton.dataset.action === "hideMostVisited") {
       closeBookmarkItemMenu();
       state.showMostVisited = false;
-      if (bookmarkShowMostVisited) bookmarkShowMostVisited.checked = false;
       await storageSet({ [KEYS.SHOW_MOST_VISITED]: false });
       updateMostVisitedCountUI();
       loadBookmarks();
@@ -787,7 +724,6 @@
     if (actionButton.dataset.action === "hideFavorites") {
       closeBookmarkItemMenu();
       state.showFavorites = false;
-      bookmarkShowFavorites.checked = false;
       await storageSet({ [KEYS.SHOW_FAVORITES]: false });
       loadBookmarks();
     }
@@ -816,7 +752,6 @@
     if (actionButton.dataset.action === "hideReadingList") {
       closeBookmarkItemMenu();
       state.showReadingList = false;
-      bookmarkShowReadingList.checked = false;
       await storageSet({ [KEYS.SHOW_READING_LIST]: false });
       loadBookmarks();
     }
@@ -881,13 +816,67 @@
   }
 
   // ---- Add / Edit Modal ----
+  function closeFolderDropdown() {
+    if (!folderDropdown) return;
+    folderDropdown.classList.remove("open");
+    folderDropdownBtn?.setAttribute("aria-expanded", "false");
+  }
+
+  function syncFolderDropdownDisplay() {
+    if (!folderDropdownText || !folderDropdownMenu) return;
+    const selected = editBookmarkFolder.selectedOptions[0];
+    folderDropdownText.textContent = selected ? selected.title || selected.textContent.trim() : "";
+    const currentVal = editBookmarkFolder.value;
+    folderDropdownMenu.querySelectorAll(".folder-dropdown-option").forEach((opt) => {
+      const isSelected = opt.dataset.value === currentVal;
+      opt.classList.toggle("selected", isSelected);
+      opt.setAttribute("aria-selected", String(isSelected));
+    });
+  }
+
   function closeBookmarkModal() {
+    closeFolderDropdown();
     editBookmarkModalBackdrop.classList.remove("open");
+    editBookmarkModal.classList.remove("is-rename-folder", "is-add-folder");
   }
 
   function openBookmarkModal(mode, node, folderId = null) {
     bookmarkModalMode = mode;
     const heading = document.getElementById("editBookmarkHeading");
+    const nameLabel = document.querySelector('label[for="editBookmarkName"]');
+    const isRename = mode === "renameFolder";
+    const isAddFolder = mode === "addFolder";
+
+    editBookmarkModal.classList.toggle("is-rename-folder", isRename);
+    editBookmarkModal.classList.toggle("is-add-folder", isAddFolder);
+    if (nameLabel) {
+      nameLabel.textContent = t(isRename || isAddFolder ? "folderNameLabel" : "editBookmarkNameLabel");
+    }
+
+    if (isRename) {
+      heading.textContent = t("renameFolderHeading");
+      currentBookmarkId = node.id;
+      editBookmarkName.value = node.title || "";
+      saveBookmarkChanges.disabled = !editBookmarkName.value.trim();
+      editBookmarkModalBackdrop.classList.add("open");
+      editBookmarkName.focus();
+      editBookmarkName.select();
+      return;
+    }
+
+    if (isAddFolder) {
+      heading.textContent = t("addNewFolder");
+      currentBookmarkId = null;
+      editBookmarkName.value = "";
+      saveBookmarkChanges.disabled = true;
+      const folderToken = ++bookmarkFolderLoadToken;
+      hideNewBookmarkFolderRow();
+      populateBookmarkFolderSelect(folderId, null, folderToken);
+      editBookmarkModalBackdrop.classList.add("open");
+      editBookmarkName.focus();
+      return;
+    }
+
     heading.textContent = t(mode === "add" ? "addBookmarkHeading" : "editBookmarkHeading");
 
     if (mode === "add") {
@@ -938,6 +927,7 @@
 
   async function populateBookmarkFolderSelect(selectedId, keepId, token = ++bookmarkFolderLoadToken) {
     editBookmarkFolder.disabled = true;
+    if (folderDropdownBtn) folderDropdownBtn.disabled = true;
     try {
       const tree = await bookmarksCall("getTree");
       if (token !== bookmarkFolderLoadToken) return;
@@ -956,14 +946,35 @@
         })
       );
 
+      if (folderDropdownMenu) {
+        folderDropdownMenu.replaceChildren(
+          ...options.map((option) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "folder-dropdown-option";
+            btn.setAttribute("role", "option");
+            btn.dataset.value = option.id;
+            btn.style.setProperty("--depth", String(option.depth));
+            const name = (option.title || t("untitledFolder")) + (option.readOnly ? " 🔒" : "");
+            btn.innerHTML = `${bmIcon("folder")}<span class="folder-dropdown-option-name"></span>${bmIcon("check", "folder-dropdown-check")}`;
+            btn.querySelector(".folder-dropdown-option-name").textContent = name;
+            return btn;
+          })
+        );
+      }
+
       const defaultId = findDefaultBookmarkFolder(rootChildren)?.id;
       const candidates = [selectedId, defaultId, options[0]?.id].map((id) => (id == null ? null : String(id)));
       const chosen = candidates.find((id) => id !== null && options.some((option) => option.id === id));
       if (chosen) editBookmarkFolder.value = chosen;
+      syncFolderDropdownDisplay();
     } catch (err) {
       console.warn("Unable to load bookmark folders:", err);
     } finally {
-      if (token === bookmarkFolderLoadToken) editBookmarkFolder.disabled = false;
+      if (token === bookmarkFolderLoadToken) {
+        editBookmarkFolder.disabled = false;
+        if (folderDropdownBtn) folderDropdownBtn.disabled = false;
+      }
     }
   }
 
@@ -1015,7 +1026,7 @@
       const folder = await bookmarksCall("create", details);
       hideNewBookmarkFolderRow();
       await populateBookmarkFolderSelect(folder.id, editBookmarkOriginalParentId);
-      editBookmarkFolder.focus();
+      folderDropdownBtn?.focus();
     } catch (err) {
       console.error("Error creating folder:", err);
     }
@@ -1027,7 +1038,52 @@
     hideNewBookmarkFolderRow();
     newBookmarkFolderButton.focus();
   });
-  editBookmarkFolder.addEventListener("change", updateNewBookmarkFolderHint);
+  editBookmarkFolder.addEventListener("change", () => {
+    syncFolderDropdownDisplay();
+    updateNewBookmarkFolderHint();
+  });
+
+  folderDropdownBtn?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isOpen = folderDropdown.classList.toggle("open");
+    folderDropdownBtn.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      const active = folderDropdownMenu.querySelector(".folder-dropdown-option.selected") ||
+        folderDropdownMenu.querySelector(".folder-dropdown-option");
+      active?.scrollIntoView({ block: "nearest" });
+      active?.focus({ preventScroll: true });
+    }
+  });
+
+  folderDropdownMenu?.addEventListener("click", (event) => {
+    const option = event.target.closest(".folder-dropdown-option");
+    if (!option) return;
+    editBookmarkFolder.value = option.dataset.value;
+    editBookmarkFolder.dispatchEvent(new Event("change"));
+    closeFolderDropdown();
+    folderDropdownBtn?.focus({ preventScroll: true });
+  });
+
+  folderDropdownMenu?.addEventListener("keydown", (event) => {
+    const opts = Array.from(folderDropdownMenu.querySelectorAll(".folder-dropdown-option"));
+    const idx = opts.indexOf(document.activeElement);
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      opts[(idx + 1) % opts.length]?.focus({ preventScroll: true });
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      opts[(idx - 1 + opts.length) % opts.length]?.focus({ preventScroll: true });
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      closeFolderDropdown();
+      folderDropdownBtn?.focus({ preventScroll: true });
+    }
+  });
+
+  editBookmarkModal.addEventListener("click", (event) => {
+    if (!event.target.closest("#folderDropdown")) closeFolderDropdown();
+  });
 
   newBookmarkFolderName.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
@@ -1074,8 +1130,45 @@
     updateModalFavicon();
   });
 
+  editBookmarkName.addEventListener("input", () => {
+    if (bookmarkModalMode === "renameFolder" || bookmarkModalMode === "addFolder") {
+      saveBookmarkChanges.disabled = editBookmarkName.value.trim() === "";
+    }
+  });
+
   saveBookmarkChanges.addEventListener("click", async function () {
     const title = editBookmarkName.value.trim();
+    if (bookmarkModalMode === "renameFolder") {
+      if (!currentBookmarkId || !title) return;
+      try {
+        await bookmarksCall("update", currentBookmarkId, { title });
+        closeBookmarkModal();
+        loadBookmarks();
+      } catch (err) {
+        console.error("Error renaming folder:", err);
+      }
+      return;
+    }
+
+    if (bookmarkModalMode === "addFolder") {
+      if (!title) return;
+      try {
+        let parentId = editBookmarkFolder.value;
+        if (!parentId) {
+          const tree = await bookmarksCall("getTree");
+          parentId = findDefaultBookmarkFolder(tree[0]?.children || [])?.id;
+        }
+        const details = { title };
+        if (parentId) details.parentId = parentId;
+        await bookmarksCall("create", details);
+        closeBookmarkModal();
+        loadBookmarks();
+      } catch (err) {
+        console.error("Error creating folder:", err);
+      }
+      return;
+    }
+
     const rawUrl = normalizeBookmarkUrl(editBookmarkURL.value.trim());
     if (!editBookmarkURL.value.trim()) return;
 
@@ -1120,7 +1213,11 @@
   editBookmarkName.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
-      editBookmarkURL.focus();
+      if (bookmarkModalMode === "renameFolder" || bookmarkModalMode === "addFolder") {
+        if (!saveBookmarkChanges.disabled) saveBookmarkChanges.click();
+      } else {
+        editBookmarkURL.focus();
+      }
     } else if (event.key === "Escape") {
       closeBookmarkModal();
     }
@@ -1275,12 +1372,13 @@
       items.forEach((li) => li.classList.toggle("bm-hidden", !li.dataset.search.includes(term)));
 
       folders.forEach((li) => {
-        if (li.dataset.search.includes(term)) {
+        const selfMatches = li.dataset.search.includes(term);
+        if (selfMatches) {
           li.querySelectorAll("li").forEach((child) => child.classList.remove("bm-hidden"));
           li.querySelectorAll("li.folder").forEach((sub) => setFolderOpen(sub, true));
         }
         const hasVisibleChild = Array.from(li.querySelectorAll(":scope > ul > li")).some((child) => !isHidden(child));
-        li.classList.toggle("bm-hidden", !hasVisibleChild);
+        li.classList.toggle("bm-hidden", !selfMatches && !hasVisibleChild);
         if (hasVisibleChild) setFolderOpen(li, true);
       });
 
@@ -1392,7 +1490,7 @@
   function setBookmarkFavicon(faviconElement, pageUrl) {
     const offlineFallback = () => {
       faviconElement.onerror = null;
-      faviconElement.src = "svgs/offline.svg";
+      faviconElement.src = BOOKMARK_UNKNOWN_ICON;
     };
 
     const googleFallback = () => {
@@ -1474,7 +1572,7 @@
 
   function displayBookmarks(bookmarkNodes, { sort = true, section = "" } = {}) {
     const list = document.createElement("ul");
-    let nodes = bookmarkNodes.filter((node) => node.url || (node.children && node.children.length > 0));
+    let nodes = bookmarkNodes.filter((node) => node.url || Array.isArray(node.children));
 
     if (sort && state.sortMethod !== "default") {
       const bookmarks = sortBookmarkNodes(nodes.filter((node) => node.url));
@@ -1580,7 +1678,7 @@
       if (isFirefox) {
         extApi.tabs.update({ url });
       } else {
-        extApi.tabs.update({ url }, () => {});
+        extApi.tabs.update({ url }, () => { });
       }
     } else {
       window.location.href = url;
@@ -1673,11 +1771,11 @@
           const sites = isFirefox
             ? await extApi.topSites.get()
             : await new Promise((resolve) =>
-                extApi.topSites.get((res) => {
-                  if (chrome.runtime?.lastError) resolve([]);
-                  else resolve(res || []);
-                })
-              );
+              extApi.topSites.get((res) => {
+                if (chrome.runtime?.lastError) resolve([]);
+                else resolve(res || []);
+              })
+            );
           mostVisitedItems = (sites || [])
             .filter((site) => /^https?:\/\//i.test(site.url || ""))
             .slice(0, state.mostVisitedCount)
@@ -1838,10 +1936,10 @@
           : null;
         const newButton = selector
           ? (reopenItemSection &&
-              bookmarkList
-                .querySelector(`.bm-section[data-section="${CSS.escape(reopenItemSection)}"]`)
-                ?.querySelector(selector)) ||
-            bookmarkList.querySelector(selector)
+            bookmarkList
+              .querySelector(`.bm-section[data-section="${CSS.escape(reopenItemSection)}"]`)
+              ?.querySelector(selector)) ||
+          bookmarkList.querySelector(selector)
           : null;
         if (newButton) {
           const updatedNode = bookmarkNodeMap.get(reopenItemId) || bookmarkItemMenuNode;

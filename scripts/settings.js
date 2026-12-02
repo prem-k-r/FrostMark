@@ -1,4 +1,4 @@
-/* FrostMark — Settings Drawer, Sync, Backup & Restore */
+/* Frostmark — Settings Drawer, Sync, Backup & Restore */
 
 (function () {
   const settingsPanel = document.getElementById("settingsPanel");
@@ -9,6 +9,7 @@
   const uploadBackdropBtn = document.getElementById("uploadBackdropBtn");
   const clearBackdropBtn = document.getElementById("clearBackdropBtn");
   const backdropFileInput = document.getElementById("backdropFileInput");
+  const backdropBlurRange = document.getElementById("backdropBlurRange");
   const accentSwatches = document.getElementById("accentSwatches");
 
   // Behavior & Bookmark toggles
@@ -137,8 +138,17 @@
   clearBackdropBtn.addEventListener("click", async () => {
     const { BACKDROP_KEY, CUSTOM_BACKDROP_KEY, applyBackdrop } = window.frostMarkTheme;
     await storageRemove([CUSTOM_BACKDROP_KEY]);
-    await storageSet({ [BACKDROP_KEY]: "none" });
-    applyBackdrop("none", null);
+    await storageSet({ [BACKDROP_KEY]: "mesh" });
+    applyBackdrop("mesh", null);
+  });
+
+  backdropBlurRange?.addEventListener("input", () => {
+    window.frostMarkTheme.applyBackdropBlur(backdropBlurRange.value);
+  });
+
+  backdropBlurRange?.addEventListener("change", async () => {
+    const val = Number(backdropBlurRange.value) || 0;
+    await storageSet({ [window.frostMarkTheme.BACKDROP_BLUR_KEY]: val });
   });
 
   // Bookmark & Behavior toggles

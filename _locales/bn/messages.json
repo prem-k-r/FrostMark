@@ -1,0 +1,405 @@
+{
+	"extName": {
+		"message": "Frostmark"
+	},
+	"extDescription": {
+		"message": "পছন্দসই, সর্বাধিক পরিদর্শিত, রিডিং লিস্ট এবং তাৎক্ষণিক অনুসন্ধানসহ একটি গ্লাস-থিমযুক্ত বুকমার্ক সাইডবার।"
+	},
+	"openSidebarCommand": {
+		"message": "Frostmark সাইডবার খুলুন"
+	},
+	"addBookmarkContextMenu": {
+		"message": "বুকমার্কে যোগ করুন"
+	},
+	"bookmarksHeading": {
+		"message": "Frostmark"
+	},
+	"searchPlaceholder": {
+		"message": "বুকমার্ক খুঁজুন..."
+	},
+	"clearSearch": {
+		"message": "অনুসন্ধান মুছুন"
+	},
+	"moreOptions": {
+		"message": "বিকল্প"
+	},
+	"settingsTitle": {
+		"message": "সেটিংস"
+	},
+	"backLabel": {
+		"message": "ফিরে যান"
+	},
+	"bookmarkDisplay": {
+		"message": "প্রদর্শন"
+	},
+	"bookmarkSortBy": {
+		"message": "সাজান"
+	},
+	"sortDefault": {
+		"message": "ব্রাউজার ক্রম"
+	},
+	"sortAlphabetical": {
+		"message": "A-Z"
+	},
+	"sortAlphabeticalDesc": {
+		"message": "Z-A"
+	},
+	"sortTimeAdded": {
+		"message": "পুরনো-নতুন"
+	},
+	"sortTimeAddedDesc": {
+		"message": "নতুন-পুরনো"
+	},
+	"bookmarkViewAs": {
+		"message": "দেখুন"
+	},
+	"viewGrid": {
+		"message": "গ্রিড"
+	},
+	"viewList": {
+		"message": "তালিকা"
+	},
+	"addBookmark": {
+		"message": "বুকমার্ক যোগ করুন"
+	},
+	"addNewFolder": {
+		"message": "নতুন ফোল্ডার যোগ করুন"
+	},
+	"showRecent": {
+		"message": "সম্প্রতি যোগ করা দেখান"
+	},
+	"recentCount": {
+		"message": "সম্প্রতি যোগ করার সংখ্যা"
+	},
+	"showFavorites": {
+		"message": "পছন্দসই দেখান"
+	},
+	"showReadingList": {
+		"message": "রিডিং লিস্ট দেখান"
+	},
+	"showFolderCount": {
+		"message": "ফোল্ডার সংখ্যা দেখান"
+	},
+	"addToFavorite": {
+		"message": "পছন্দসইয়ে যোগ করুন"
+	},
+	"removeFromFavorite": {
+		"message": "পছন্দসই থেকে সরান"
+	},
+	"moveFavoriteUp": {
+		"message": "উপরে নিন"
+	},
+	"moveFavoriteDown": {
+		"message": "নিচে নিন"
+	},
+	"addToReadingList": {
+		"message": "রিডিং লিস্টে যোগ করুন"
+	},
+	"addToBookmarks": {
+		"message": "বুকমার্কে যোগ করুন"
+	},
+	"markAsRead": {
+		"message": "পঠিত হিসেবে চিহ্নিত করুন"
+	},
+	"markAsUnread": {
+		"message": "অপঠিত হিসেবে চিহ্নিত করুন"
+	},
+	"removeFromReadingList": {
+		"message": "রিডিং লিস্ট থেকে সরান"
+	},
+	"markAllAsRead": {
+		"message": "সব পঠিত হিসেবে চিহ্নিত করুন"
+	},
+	"clearAllRead": {
+		"message": "সব পঠিত মুছুন"
+	},
+	"clearAllReadConfirm": {
+		"message": "আপনার রিডিং লিস্ট থেকে $count$টি পঠিত আইটেম সরাতে চান?",
+		"placeholders": {
+			"count": {
+				"content": "$1"
+			}
+		}
+	},
+	"editBookmarkLabel": {
+		"message": "বুকমার্ক সম্পাদনা করুন"
+	},
+	"deleteBookmarkLabel": {
+		"message": "বুকমার্ক মুছুন"
+	},
+	"bookmarkAddHereLabel": {
+		"message": "এখানে নতুন বুকমার্ক যোগ করুন"
+	},
+	"addFolderHereLabel": {
+		"message": "এখানে নতুন ফোল্ডার যোগ করুন"
+	},
+	"renameFolderLabel": {
+		"message": "ফোল্ডারের নাম পরিবর্তন করুন"
+	},
+	"renameFolderHeading": {
+		"message": "ফোল্ডারের নাম পরিবর্তন"
+	},
+	"folderNameLabel": {
+		"message": "ফোল্ডারের নাম"
+	},
+	"deleteBookmarkFolderLabel": {
+		"message": "ফোল্ডার ও বুকমার্ক মুছুন"
+	},
+	"hideFavorites": {
+		"message": "পছন্দসই লুকান"
+	},
+	"hideReadingList": {
+		"message": "রিডিং লিস্ট লুকান"
+	},
+	"hideRecent": {
+		"message": "সম্প্রতি যোগ করা লুকান"
+	},
+	"editBookmarkHeading": {
+		"message": "বুকমার্ক সম্পাদনা"
+	},
+	"addBookmarkHeading": {
+		"message": "বুকমার্ক যোগ"
+	},
+	"editBookmarkNameLabel": {
+		"message": "বুকমার্কের নাম"
+	},
+	"editBookmarkURLLabel": {
+		"message": "বুকমার্কের URL"
+	},
+	"bookmarkFolder": {
+		"message": "ফোল্ডার"
+	},
+	"newFolderButton": {
+		"message": "নতুন ফোল্ডার"
+	},
+	"newFolderName": {
+		"message": "নতুন ফোল্ডারের নাম"
+	},
+	"createFolderButton": {
+		"message": "ফোল্ডার তৈরি করুন"
+	},
+	"cancelLabel": {
+		"message": "বাতিল"
+	},
+	"saveLabel": {
+		"message": "সংরক্ষণ"
+	},
+	"newFolderIn": {
+		"message": "নতুন ফোল্ডার যেখানে তৈরি হবে"
+	},
+	"untitledFolder": {
+		"message": "শিরোনামহীন ফোল্ডার"
+	},
+	"favoriteBookmarks": {
+		"message": "পছন্দসই"
+	},
+	"recentlyAddedBookmarks": {
+		"message": "সম্প্রতি যোগ করা"
+	},
+	"foldersSection": {
+		"message": "ফোল্ডারসমূহ"
+	},
+	"readingListSection": {
+		"message": "রিডিং লিস্ট"
+	},
+	"readingListUnread": {
+		"message": "অপঠিত"
+	},
+	"readingListRead": {
+		"message": "পঠিত"
+	},
+	"deleteBookmark": {
+		"message": "\"$title$\" মুছবেন?",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			}
+		}
+	},
+	"deleteBookmarkFolder": {
+		"message": "\"$title$\" ফোল্ডার এবং এর $count$টি বুকমার্ক মুছবেন?",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			},
+			"count": {
+				"content": "$2"
+			}
+		}
+	},
+	"invalidBookmarkUrl": {
+		"message": "অনুগ্রহ করে একটি বৈধ URL লিখুন।"
+	},
+	"readingListUnsupported": {
+		"message": "এই ব্রাউজারে রিডিং লিস্ট সমর্থিত নয় অথবা অনুমতি প্রত্যাখ্যাত হয়েছে।"
+	},
+	"emptyBookmarks": {
+		"message": "কোনো বুকমার্ক পাওয়া যায়নি।"
+	},
+	"appearanceSectionTitle": {
+		"message": "চেহারা"
+	},
+	"themeLabel": {
+		"message": "থিম"
+	},
+	"themeLight": {
+		"message": "হালকা"
+	},
+	"themeDark": {
+		"message": "অন্ধকার"
+	},
+	"themeSystem": {
+		"message": "সিস্টেম"
+	},
+	"accentColorLabel": {
+		"message": "অ্যাকসেন্ট রঙ"
+	},
+	"colorDefault": {
+		"message": "নীল"
+	},
+	"colorCoral": {
+		"message": "গোলাপি"
+	},
+	"colorApricot": {
+		"message": "অ্যাম্বার"
+	},
+	"colorCeladon": {
+		"message": "বেগুনি"
+	},
+	"colorVerdigris": {
+		"message": "টিল"
+	},
+	"colorCustom": {
+		"message": "কাস্টম রঙ বাছুন"
+	},
+	"wallpaperTitle": {
+		"message": "পটভূমি"
+	},
+	"wallpaperInfo": {
+		"message": "গ্লাসের পেছনে একটি কাস্টম ছবি যোগ করুন"
+	},
+	"uploadWallpaperText": {
+		"message": "ছবি আপলোড করুন"
+	},
+	"clearWallpaperTooltip": {
+		"message": "পটভূমি মুছুন"
+	},
+	"backdropBlurTitle": {
+		"message": "পটভূমি ব্লার"
+	},
+	"showMostVisited": {
+		"message": "সর্বাধিক পরিদর্শিত দেখান"
+	},
+	"mostVisitedCount": {
+		"message": "সর্বাধিক পরিদর্শিত সাইটের সংখ্যা"
+	},
+	"mostVisitedSection": {
+		"message": "সর্বাধিক পরিদর্শিত"
+	},
+	"hideMostVisited": {
+		"message": "সর্বাধিক পরিদর্শিত লুকান"
+	},
+	"mostVisitedUnsupported": {
+		"message": "এই ব্রাউজারে সর্বাধিক পরিদর্শিত সমর্থিত নয় অথবা অনুমতি প্রত্যাখ্যাত হয়েছে।"
+	},
+	"bookmarksSectionTitle": {
+		"message": "বুকমার্ক ও আচরণ"
+	},
+	"openInNewTabTitle": {
+		"message": "নতুন ট্যাবে খুলুন"
+	},
+	"openInNewTabInfo": {
+		"message": "ক্লিক করা বুকমার্ক নতুন ট্যাবে খুলুন"
+	},
+	"dataSectionTitle": {
+		"message": "ব্যাকআপ ও রিসেট"
+	},
+	"backupText": {
+		"message": "ব্যাকআপ"
+	},
+	"restoreText": {
+		"message": "পুনরুদ্ধার"
+	},
+	"resetSettings": {
+		"message": "সেটিংস রিসেট করুন"
+	},
+	"resetConfirm": {
+		"message": "সব Frostmark সেটিংস ডিফল্টে রিসেট করবেন?"
+	},
+	"restoreSuccess": {
+		"message": "সেটিংস সফলভাবে পুনরুদ্ধার হয়েছে।"
+	},
+	"restoreInvalid": {
+		"message": "অবৈধ ব্যাকআপ ফাইল।"
+	},
+	"bookmarksImportExportTitle": {
+		"message": "বুকমার্ক (HTML)"
+	},
+	"exportBookmarksText": {
+		"message": "এক্সপোর্ট"
+	},
+	"importBookmarksText": {
+		"message": "ইমপোর্ট"
+	},
+	"importBookmarksSuccess": {
+		"message": "$bookmarks$টি বুকমার্ক এবং $folders$টি ফোল্ডার ইমপোর্ট হয়েছে।",
+		"placeholders": {
+			"bookmarks": {
+				"content": "$1"
+			},
+			"folders": {
+				"content": "$2"
+			}
+		}
+	},
+	"importBookmarksInvalid": {
+		"message": "এই HTML ফাইলে কোনো বৈধ বুকমার্ক পাওয়া যায়নি।"
+	},
+	"readingListImportExportTitle": {
+		"message": "রিডিং লিস্ট (JSON)"
+	},
+	"importReadingListSuccess": {
+		"message": "$count$টি রিডিং লিস্ট আইটেম ইমপোর্ট হয়েছে।",
+		"placeholders": {
+			"count": {
+				"content": "$1"
+			}
+		}
+	},
+	"importReadingListInvalid": {
+		"message": "অবৈধ রিডিং লিস্ট ফাইল।"
+	},
+	"okText": {
+		"message": "ঠিক আছে"
+	},
+	"yesText": {
+		"message": "হ্যাঁ"
+	},
+	"noText": {
+		"message": "না"
+	},
+	"decrease": {
+		"message": "কমান"
+	},
+	"increase": {
+		"message": "বাড়ান"
+	},
+	"bookmarkOptionsAria": {
+		"message": "বুকমার্ক বিকল্প"
+	},
+	"sectionOptionsAria": {
+		"message": "বিভাগ বিকল্প"
+	},
+	"expandCollapseAria": {
+		"message": "প্রসারিত বা সংকুচিত করুন"
+	},
+	"donateText": {
+		"message": "সহায়তা করুন"
+	},
+	"githubText": {
+		"message": "GitHub"
+	},
+	"contactText": {
+		"message": "যোগাযোগ"
+	}
+}

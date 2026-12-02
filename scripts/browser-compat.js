@@ -1,4 +1,4 @@
-/* FrostMark — Cross-browser (Chromium & Firefox) API, Storage, and i18n Layer */
+/* Frostmark — Cross-browser API, Storage & i18n Layer */
 
 const extApi = typeof browser !== "undefined" ? browser : chrome;
 const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
@@ -42,98 +42,92 @@ function applyTranslations(root = document) {
   });
 }
 
-/**
- * Promise wrapper for chrome.storage.local.get
- */
-function storageGet(keys) {
-  return new Promise((resolve) => {
-    if (!extApi?.storage?.local) {
-      resolve({});
-      return;
-    }
-    try {
-      const maybePromise = extApi.storage.local.get(keys, (result) => {
-        if (extApi.runtime?.lastError) {
-          console.warn("storage.local.get error:", extApi.runtime.lastError);
-          resolve({});
-        } else {
-          resolve(result || {});
-        }
-      });
-      if (maybePromise && typeof maybePromise.then === "function") {
-        maybePromise.then(resolve).catch(() => resolve({}));
-      }
-    } catch (err) {
-      console.warn("storage.local.get failed:", err);
-      resolve({});
-    }
-  });
-}
+const LOCAL_ONLY_KEYS = new Set(["glassCustomBackdrop"]);
 
-/**
- * Promise wrapper for chrome.storage.local.set
- */
-function storageSet(items) {
+function areaCall(area, method, ...args) {
+  const store = extApi?.storage?.[area] || extApi?.storage?.local;
+  if (!store?.[method]) return Promise.resolve(method === "get" ? {} : undefined);
   return new Promise((resolve, reject) => {
-    if (!extApi?.storage?.local) {
-      resolve();
-      return;
-    }
     try {
-      const maybePromise = extApi.storage.local.set(items, () => {
+      const maybePromise = store[method](...args, (result) => {
         if (extApi.runtime?.lastError) {
-          reject(extApi.runtime.lastError);
+          if (method === "get") resolve({});
+          else reject(extApi.runtime.lastError);
         } else {
-          resolve();
+          resolve(result ?? (method === "get" ? {} : undefined));
         }
       });
       if (maybePromise && typeof maybePromise.then === "function") {
-        maybePromise.then(resolve).catch(reject);
+        maybePromise.then(resolve).catch((err) => {
+          if (method === "get") resolve({});
+          else reject(err);
+        });
       }
     } catch (err) {
-      reject(err);
+      if (method === "get") resolve({});
+      else reject(err);
     }
   });
 }
 
 /**
- * Promise wrapper for chrome.storage.local.remove
+ * Reads keys from chrome.storage.sync (or chrome.storage.local for large wallpaper data).
  */
-function storageRemove(keys) {
-  return new Promise((resolve) => {
-    if (!extApi?.storage?.local) {
-      resolve();
-      return;
-    }
-    try {
-      const maybePromise = extApi.storage.local.remove(keys, () => resolve());
-      if (maybePromise && typeof maybePromise.then === "function") {
-        maybePromise.then(resolve).catch(() => resolve());
-      }
-    } catch {
-      resolve();
-    }
-  });
+async function storageGet(keys) {
+  if (keys == null) {
+    const [syncData, localData] = await Promise.all([
+      areaCall("sync", "get", null),
+      areaCall("local", "get", null),
+    ]);
+    return { ...syncData, ...localData };
+  }
+
+  const keyList = Array.isArray(keys) ? keys : [keys];
+  const localKeys = keyList.filter((k) => LOCAL_ONLY_KEYS.has(k));
+  const syncKeys = keyList.filter((k) => !LOCAL_ONLY_KEYS.has(k));
+
+  const [syncData, localData] = await Promise.all([
+    syncKeys.length ? areaCall("sync", "get", syncKeys) : Promise.resolve({}),
+    localKeys.length ? areaCall("local", "get", localKeys) : Promise.resolve({}),
+  ]);
+  return { ...syncData, ...localData };
 }
 
 /**
- * Promise wrapper for chrome.storage.local.clear
+ * Writes items to chrome.storage.sync (or chrome.storage.local for large wallpaper data).
  */
-function storageClear() {
-  return new Promise((resolve) => {
-    if (!extApi?.storage?.local) {
-      resolve();
-      return;
-    }
-    try {
-      const maybePromise = extApi.storage.local.clear(() => resolve());
-      if (maybePromise && typeof maybePromise.then === "function") {
-        maybePromise.then(resolve).catch(() => resolve());
-      }
-    } catch {
-      resolve();
-    }
-  });
+async function storageSet(items) {
+  const syncItems = {};
+  const localItems = {};
+  for (const [k, v] of Object.entries(items || {})) {
+    if (LOCAL_ONLY_KEYS.has(k)) localItems[k] = v;
+    else syncItems[k] = v;
+  }
+
+  const ops = [];
+  if (Object.keys(syncItems).length) ops.push(areaCall("sync", "set", syncItems));
+  if (Object.keys(localItems).length) ops.push(areaCall("local", "set", localItems));
+  await Promise.all(ops);
+}
+
+/**
+ * Removes keys from chrome.storage.sync / chrome.storage.local.
+ */
+async function storageRemove(keys) {
+  const keyList = Array.isArray(keys) ? keys : [keys];
+  const localKeys = keyList.filter((k) => LOCAL_ONLY_KEYS.has(k));
+  const syncKeys = keyList.filter((k) => !LOCAL_ONLY_KEYS.has(k));
+  const ops = [];
+  if (syncKeys.length) ops.push(areaCall("sync", "remove", syncKeys));
+  if (localKeys.length) ops.push(areaCall("local", "remove", localKeys));
+  await Promise.all(ops);
+}
+
+/**
+ * Clears both chrome.storage.sync and chrome.storage.local.
+ */
+async function storageClear() {
+  await Promise.all([areaCall("sync", "clear"), areaCall("local", "clear")]);
 }
 
 /**
@@ -148,21 +142,13 @@ async function requestOptionalPermission(permissionObj, unsupportedKey) {
     return false;
   }
   try {
-    if (permApi.contains) {
-      const alreadyGranted = await new Promise((resolve) => {
-        if (isFirefox) {
-          permApi.contains(permissionObj).then(resolve).catch(() => resolve(false));
-        } else {
-          permApi.contains(permissionObj, (res) => resolve(Boolean(res)));
-        }
-      });
-      if (alreadyGranted) return true;
-    }
-
-    const granted = await new Promise((resolve) => {
-      if (isFirefox) {
-        permApi.request(permissionObj).then((res) => resolve(Boolean(res))).catch(() => resolve(false));
-      } else {
+    // Call permissions.request() synchronously before any await so Firefox preserves the user gesture
+    const requestPromise = isFirefox
+      ? permApi.request(permissionObj).then((res) => Boolean(res)).catch((err) => {
+        console.warn("permissions.request error:", err);
+        return false;
+      })
+      : new Promise((resolve) => {
         permApi.request(permissionObj, (res) => {
           if (chrome.runtime?.lastError) {
             console.warn("permissions.request error:", chrome.runtime.lastError.message);
@@ -171,8 +157,9 @@ async function requestOptionalPermission(permissionObj, unsupportedKey) {
             resolve(Boolean(res));
           }
         });
-      }
-    });
+      });
+
+    const granted = await requestPromise;
     if (!granted && unsupportedKey && typeof alertPrompt === "function") {
       await alertPrompt(t(unsupportedKey));
     }
