@@ -1,6 +1,6 @@
 # Frostmark
 
-A glass themed bookmarks sidebar extension for Chromium and Firefox-based browsers, with favorites, most visited, reading list, and instant search.
+A glass themed bookmarks sidebar extension for Chromium and Firefox-based browsers, with favorites, most visited, reading list, history, and instant search.
 
 ## Features
 
@@ -11,6 +11,7 @@ A glass themed bookmarks sidebar extension for Chromium and Firefox-based browse
   - **Recently Added** (configurable count)
   - **Most Visited** (optional `topSites` permission, configurable count)
   - **Reading List** (Chromium, optional `readingList` permission)
+  - **History** (optional `history` permission, configurable count)
   - **Folders** tree with sticky headers, folder item counts, and empty folder support
 - **Quick Actions & Management**:
   - Instant search across bookmarks and folders
@@ -24,13 +25,14 @@ A glass themed bookmarks sidebar extension for Chromium and Firefox-based browse
 
 ## Build & Load
 
-Run the build script to generate minified, ready-to-load `dist/chrome` and `dist/firefox` packages:
+Run the build script to generate minified, ready-to-load `dist/chrome`, `dist/firefox`, and `dist/opera` packages:
 
 ```powershell
 .\build.ps1
 ```
 
 - **Chromium (Chrome / Edge / Brave)**: Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `dist/chrome`.
+- **Opera**: Open `opera://extensions`, enable **Developer mode**, click **Load unpacked**, and select `dist/opera`.
 - **Firefox**: Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, and select `dist/firefox/manifest.json`.
 
 ## Keyboard Shortcut
@@ -42,4 +44,4 @@ Run the build script to generate minified, ready-to-load `dist/chrome` and `dist
 - **Repository**: [github.com/prem-k-r/Frostmark](https://github.com/prem-k-r/Frostmark)
 - **Contact**: [github.com/prem-k-r](https://github.com/prem-k-r)
 - **Donate**: [prem-k-r.github.io/donate](https://prem-k-r.github.io/donate)
-- **Privacy Policy**: [PRIVACY.md](PRIVACY.md)
+- **Privacy Policy**: [prem-k-r.github.io/Frostmark/privacy](https://prem-k-r.github.io/Frostmark/privacy)

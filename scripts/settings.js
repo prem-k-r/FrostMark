@@ -18,6 +18,7 @@
   const settingsShowRecent = document.getElementById("settingsShowRecent");
   const settingsShowReadingList = document.getElementById("settingsShowReadingList");
   const settingsShowReadingListRow = document.getElementById("settingsShowReadingListRow");
+  const settingsShowHistory = document.getElementById("settingsShowHistory");
   const settingsShowFolderCount = document.getElementById("settingsShowFolderCount");
   const settingsShowMostVisited = document.getElementById("settingsShowMostVisited");
 
@@ -54,6 +55,7 @@
     settingsShowFavorites.checked = bm.state.showFavorites;
     settingsShowRecent.checked = bm.state.showRecent;
     settingsShowReadingList.checked = bm.state.showReadingList;
+    if (settingsShowHistory) settingsShowHistory.checked = bm.state.showHistory;
     settingsShowFolderCount.checked = bm.state.showFolderCount;
     if (settingsShowMostVisited) settingsShowMostVisited.checked = bm.state.showMostVisited;
 
@@ -187,6 +189,24 @@
     }
     bm.state.showReadingList = settingsShowReadingList.checked;
     await storageSet({ [bm.KEYS.SHOW_READING_LIST]: bm.state.showReadingList });
+    bm.syncMenuControlsFromState();
+    bm.loadBookmarks();
+  });
+
+  settingsShowHistory?.addEventListener("change", async () => {
+    const bm = window.frostMarkBookmarks;
+    if (settingsShowHistory.checked) {
+      const allowed = await bm.ensureHistoryPermission();
+      if (!allowed) {
+        settingsShowHistory.checked = false;
+        bm.state.showHistory = false;
+        await storageSet({ [bm.KEYS.SHOW_HISTORY]: false });
+        bm.syncMenuControlsFromState();
+        return;
+      }
+    }
+    bm.state.showHistory = settingsShowHistory.checked;
+    await storageSet({ [bm.KEYS.SHOW_HISTORY]: bm.state.showHistory });
     bm.syncMenuControlsFromState();
     bm.loadBookmarks();
   });

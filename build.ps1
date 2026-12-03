@@ -7,7 +7,8 @@ $hasNode = [bool](Get-Command node -ErrorAction SilentlyContinue)
 
 $targets = @(
     @{ Name = "chrome"; Manifest = "manifest.json" },
-    @{ Name = "firefox"; Manifest = "manifest.firefox.json" }
+    @{ Name = "firefox"; Manifest = "manifest.firefox.json" },
+    @{ Name = "opera"; Manifest = "manifest.opera.json" }
 )
 
 $copyItems = @("_locales", "icons", "scripts", "styles", "background.js", "sidebar.html")

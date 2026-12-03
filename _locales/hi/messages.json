@@ -3,7 +3,7 @@
 		"message": "Frostmark"
 	},
 	"extDescription": {
-		"message": "पसंदीदा, सर्वाधिक देखे गए, पठन सूची और त्वरित खोज के साथ एक ग्लास थीम वाला बुकमार्क साइडबार।"
+		"message": "पसंदीदा, सर्वाधिक देखे गए, पठन सूची, इतिहास और त्वरित खोज के साथ एक ग्लास थीम वाला बुकमार्क साइडबार।"
 	},
 	"openSidebarCommand": {
 		"message": "Frostmark साइडबार खोलें"
@@ -78,7 +78,7 @@
 		"message": "पठन सूची दिखाएं"
 	},
 	"showFolderCount": {
-		"message": "फ़ोल्डर गिनती दिखाएं"
+		"message": "फ़ोल्डर में बुकमार्क संख्या दिखाएँ"
 	},
 	"addToFavorite": {
 		"message": "पसंदीदा में जोड़ें"
@@ -301,6 +301,24 @@
 	},
 	"mostVisitedUnsupported": {
 		"message": "इस ब्राउज़र में सर्वाधिक देखे गए की अनुमति अस्वीकार की गई या समर्थित नहीं है।"
+	},
+	"showHistory": {
+		"message": "इतिहास दिखाएँ"
+	},
+	"historyCount": {
+		"message": "इतिहास आइटम संख्या"
+	},
+	"historySearchCount": {
+		"message": "इतिहास खोज संख्या"
+	},
+	"historySection": {
+		"message": "इतिहास"
+	},
+	"hideHistory": {
+		"message": "इतिहास छिपाएँ"
+	},
+	"historyUnsupported": {
+		"message": "इस ब्राउज़र में इतिहास की अनुमति अस्वीकार की गई या समर्थित नहीं है।"
 	},
 	"bookmarksSectionTitle": {
 		"message": "बुकमार्क और व्यवहार"

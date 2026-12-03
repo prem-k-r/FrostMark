@@ -3,7 +3,7 @@
 		"message": "Frostmark"
 	},
 	"extDescription": {
-		"message": "A glass themed bookmarks sidebar with favourites, most visited, reading list, and instant search."
+		"message": "A glass themed bookmarks sidebar with favourites, most visited, reading list, history, and instant search."
 	},
 	"openSidebarCommand": {
 		"message": "Open Frostmark sidebar"
@@ -78,7 +78,7 @@
 		"message": "Show reading list"
 	},
 	"showFolderCount": {
-		"message": "Show folder count"
+		"message": "Show bookmark count in folders"
 	},
 	"addToFavorite": {
 		"message": "Add to favourites"
@@ -301,6 +301,24 @@
 	},
 	"mostVisitedUnsupported": {
 		"message": "Most Visited permission was denied or is unsupported in this browser."
+	},
+	"showHistory": {
+		"message": "Show history"
+	},
+	"historyCount": {
+		"message": "History items count"
+	},
+	"historySearchCount": {
+		"message": "History search count"
+	},
+	"historySection": {
+		"message": "History"
+	},
+	"hideHistory": {
+		"message": "Hide history"
+	},
+	"historyUnsupported": {
+		"message": "History permission was denied or is unsupported in this browser."
 	},
 	"bookmarksSectionTitle": {
 		"message": "Bookmarks & Behaviour"

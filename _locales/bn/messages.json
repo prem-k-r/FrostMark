@@ -3,7 +3,7 @@
 		"message": "Frostmark"
 	},
 	"extDescription": {
-		"message": "পছন্দসই, সর্বাধিক পরিদর্শিত, রিডিং লিস্ট এবং তাৎক্ষণিক অনুসন্ধানসহ একটি গ্লাস-থিমযুক্ত বুকমার্ক সাইডবার।"
+		"message": "পছন্দসই, সর্বাধিক পরিদর্শিত, রিডিং লিস্ট, ইতিহাস এবং তাৎক্ষণিক অনুসন্ধানসহ একটি গ্লাস-থিমযুক্ত বুকমার্ক সাইডবার।"
 	},
 	"openSidebarCommand": {
 		"message": "Frostmark সাইডবার খুলুন"
@@ -78,7 +78,7 @@
 		"message": "রিডিং লিস্ট দেখান"
 	},
 	"showFolderCount": {
-		"message": "ফোল্ডার সংখ্যা দেখান"
+		"message": "ফোল্ডারে বুকমার্কের সংখ্যা দেখান"
 	},
 	"addToFavorite": {
 		"message": "পছন্দসইয়ে যোগ করুন"
@@ -301,6 +301,24 @@
 	},
 	"mostVisitedUnsupported": {
 		"message": "এই ব্রাউজারে সর্বাধিক পরিদর্শিত সমর্থিত নয় অথবা অনুমতি প্রত্যাখ্যাত হয়েছে।"
+	},
+	"showHistory": {
+		"message": "ইতিহাস দেখান"
+	},
+	"historyCount": {
+		"message": "ইতিহাস আইটেম সংখ্যা"
+	},
+	"historySearchCount": {
+		"message": "ইতিহাস অনুসন্ধান সংখ্যা"
+	},
+	"historySection": {
+		"message": "ইতিহাস"
+	},
+	"hideHistory": {
+		"message": "ইতিহাস লুকান"
+	},
+	"historyUnsupported": {
+		"message": "এই ব্রাউজারে ইতিহাসের অনুমতি প্রত্যাখ্যাত হয়েছে বা সমর্থিত নয়।"
 	},
 	"bookmarksSectionTitle": {
 		"message": "বুকমার্ক ও আচরণ"

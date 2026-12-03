@@ -5,6 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Frostmark</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="icons/icon128.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon32.png" />
   <style>
     :root {
       color-scheme: light dark;
@@ -88,7 +90,7 @@
       margin: 24px 0 10px;
     }
 
-    p + p {
+    p+p {
       margin-top: 10px;
     }
 
@@ -126,7 +128,7 @@
     <p>
       Frostmark is committed to protecting your privacy. The extension operates locally in your browser and
       <strong>does not collect, sell, track, or transmit your personal data, browsing history, or bookmarks to any
-      developer-owned server or third-party analytics service.</strong>
+        developer-owned server or third-party analytics service.</strong>
     </p>
 
     <h2>1. Data We Access &amp; How It Is Used</h2>
@@ -164,24 +166,34 @@
         <strong>Most Visited (<code>topSites</code>, optional):</strong> Requested only if you enable
         <strong>Show most visited</strong>. Used to display your most visited sites locally in the sidebar.
       </li>
+      <li>
+        <strong>History (<code>history</code>, optional):</strong> Requested only if you enable
+        <strong>Show history</strong>. Used to display and search your browsing history locally in the sidebar.
+        History data is never transmitted to any developer-owned server or third-party service.
+      </li>
     </ul>
 
     <h2>2. Network Requests</h2>
     <ul>
-      <li>Frostmark has <strong>no backend server</strong>, <strong>no telemetry</strong>, and <strong>no analytics</strong>.</li>
+      <li>Frostmark has <strong>no backend server</strong>, <strong>no telemetry</strong>, and <strong>no
+          analytics</strong>.</li>
       <li>
         When a local favicon is unavailable (for example, in Firefox or for an uncached site), Frostmark may request
         the site's favicon from Google's public favicon service
         (<code>https://www.google.com/s2/favicons?domain=&lt;hostname&gt;</code>), which includes only the bookmark's
         domain name.
       </li>
-      <li>External links in Settings (<strong>GitHub</strong>, <strong>Contact</strong>, <strong>Donate</strong>) only open when you explicitly click them.</li>
+      <li>External links in Settings (<strong>GitHub</strong>, <strong>Contact</strong>, <strong>Donate</strong>) only
+        open when you explicitly click them.</li>
     </ul>
 
     <h2>3. Data Retention &amp; Control</h2>
     <ul>
-      <li>You can export your bookmarks (HTML), reading list (JSON), or extension settings (JSON) at any time from <strong>Settings → Backup &amp; Reset</strong>.</li>
-      <li>You can clear all Frostmark preferences and stored custom backgrounds at any time using <strong>Reset Settings</strong>, or by uninstalling the extension.</li>
+      <li>You can export your bookmarks (HTML), reading list (JSON), or extension settings (JSON) at any time from
+        <strong>Settings → Backup &amp; Reset</strong>.
+      </li>
+      <li>You can clear all Frostmark preferences and stored custom backgrounds at any time using <strong>Reset
+          Settings</strong>, or by uninstalling the extension.</li>
     </ul>
 
     <h2>4. Changes to This Policy</h2>
@@ -192,8 +204,10 @@
 
     <h2>5. Contact</h2>
     <ul>
-      <li>Repository: <a href="https://github.com/prem-k-r/Frostmark" target="_blank" rel="noopener noreferrer">github.com/prem-k-r/Frostmark</a></li>
-      <li>Profile: <a href="https://github.com/prem-k-r" target="_blank" rel="noopener noreferrer">github.com/prem-k-r</a></li>
+      <li>Repository: <a href="https://github.com/prem-k-r/Frostmark" target="_blank"
+          rel="noopener noreferrer">github.com/prem-k-r/Frostmark</a></li>
+      <li>Profile: <a href="https://github.com/prem-k-r" target="_blank"
+          rel="noopener noreferrer">github.com/prem-k-r</a></li>
     </ul>
   </main>
 </body>
