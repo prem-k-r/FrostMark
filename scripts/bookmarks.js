@@ -2381,6 +2381,7 @@
             title: h3.textContent.trim() || t("untitledFolder"),
             isFav,
             favOrder: Number.isFinite(favOrder) ? favOrder : Number.MAX_SAFE_INTEGER,
+            personalToolbarFolder: h3.hasAttribute("personal_toolbar_folder"),
             children: subDl ? walkDl(subDl) : [],
           });
         } else if (anchor) {
@@ -2403,32 +2404,132 @@
     return walkDl(rootDl);
   }
 
-  async function importBookmarksHtml(htmlText) {
+  function classifyRootFolderType(node) {
+    if (!node || node.url || !node.children) return null;
+    if (node.personalToolbarFolder) return "bookmarks-bar";
+    const name = (node.title || "").trim().toLowerCase();
+    if (
+      name === "bookmarks bar" ||
+      name === "bookmarks toolbar" ||
+      name === "favourites bar" ||
+      name === "favorites bar"
+    ) {
+      return "bookmarks-bar";
+    }
+    if (
+      name === "other bookmarks" ||
+      name === "other favourites" ||
+      name === "other favorites" ||
+      name === "unfiled bookmarks"
+    ) {
+      return "other";
+    }
+    if (name === "mobile bookmarks") return "mobile";
+    if (name === "bookmarks menu") return "menu";
+    return null;
+  }
+
+  function inspectBookmarksHtml(htmlText) {
     const parsed = parseBookmarksHtml(htmlText);
-    if (!parsed.length) return { bookmarks: 0, folders: 0 };
+    const hasRootFolders = parsed.some((node) => classifyRootFolderType(node) !== null);
+    return { parsed, hasRootFolders };
+  }
+
+  function resolveBrowserRootId(rootType, rootChildren, fallbackId) {
+    const folders = rootChildren.filter((node) => node.children);
+    if (rootType === "bookmarks-bar") {
+      return findDefaultBookmarkFolder(rootChildren)?.id || fallbackId;
+    }
+    if (rootType === "other") {
+      return (
+        folders.find((n) => n.folderType === "other" || n.id === "2" || n.id === "unfiled_____")?.id ||
+        fallbackId
+      );
+    }
+    if (rootType === "mobile") {
+      return (
+        folders.find((n) => n.folderType === "mobile" || n.id === "3" || n.id === "mobile_____")?.id ||
+        fallbackId
+      );
+    }
+    if (rootType === "menu") {
+      return folders.find((n) => n.id === "menu________")?.id || fallbackId;
+    }
+    return fallbackId;
+  }
+
+  async function importBookmarksHtml(htmlTextOrParsed, options = {}) {
+    const parsed = Array.isArray(htmlTextOrParsed)
+      ? htmlTextOrParsed
+      : parseBookmarksHtml(htmlTextOrParsed);
+    if (!parsed.length) return { bookmarks: 0, folders: 0, skipped: 0 };
+
+    const { rootMode = "wrap", duplicateMode = "keep" } = options;
 
     const tree = await bookmarksCall("getTree");
     const rootChildren = tree[0]?.children || [];
     const targetParent = findDefaultBookmarkFolder(rootChildren);
-    const parentId = targetParent?.id;
+    const defaultParentId = targetParent?.id;
 
-    const importRoot = await bookmarksCall("create", {
-      parentId,
-      title: `FrostMark Import (${new Date().toISOString().slice(0, 10)})`,
-    });
+    const globalUrls = new Set();
+    const folderUrlMap = new Map();
+
+    function indexExistingTree(nodes, parentId) {
+      if (parentId != null && !folderUrlMap.has(String(parentId))) {
+        folderUrlMap.set(String(parentId), new Set());
+      }
+      for (const node of nodes) {
+        if (node.url) {
+          const key = node.url.trim();
+          globalUrls.add(key);
+          if (parentId != null) {
+            folderUrlMap.get(String(parentId)).add(key);
+          }
+        } else if (node.children) {
+          indexExistingTree(node.children, node.id);
+        }
+      }
+    }
+
+    if (duplicateMode !== "keep") {
+      indexExistingTree(rootChildren, tree[0]?.id);
+    }
 
     let bookmarksCount = 0;
-    let foldersCount = 1;
+    let foldersCount = 0;
+    let skippedCount = 0;
     const importedFavs = [];
+
+    function isDuplicateUrl(urlKey, parentId) {
+      if (duplicateMode === "global") return globalUrls.has(urlKey);
+      if (duplicateMode === "folder") {
+        return folderUrlMap.get(String(parentId))?.has(urlKey) || false;
+      }
+      return false;
+    }
+
+    function recordUrl(urlKey, parentId) {
+      if (duplicateMode === "keep") return;
+      globalUrls.add(urlKey);
+      const pid = String(parentId);
+      if (!folderUrlMap.has(pid)) folderUrlMap.set(pid, new Set());
+      folderUrlMap.get(pid).add(urlKey);
+    }
 
     async function createNodes(nodes, currentParentId) {
       for (const node of nodes) {
         if (node.url) {
+          const urlKey = node.url.trim();
+          if (isDuplicateUrl(urlKey, currentParentId)) {
+            skippedCount++;
+            continue;
+          }
           const created = await bookmarksCall("create", {
             parentId: currentParentId,
             title: node.title,
             url: node.url,
           });
+          recordUrl(urlKey, currentParentId);
           bookmarksCount++;
           if (node.isFav && created?.id != null) {
             importedFavs.push({ id: String(created.id), order: node.favOrder });
@@ -2439,6 +2540,9 @@
             title: node.title,
           });
           foldersCount++;
+          if (folder?.id != null && duplicateMode !== "keep" && !folderUrlMap.has(String(folder.id))) {
+            folderUrlMap.set(String(folder.id), new Set());
+          }
           if (node.isFav && folder?.id != null) {
             importedFavs.push({ id: String(folder.id), order: node.favOrder });
           }
@@ -2447,13 +2551,31 @@
       }
     }
 
-    await createNodes(parsed, importRoot.id);
+    if (rootMode === "merge") {
+      for (const node of parsed) {
+        const rootType = classifyRootFolderType(node);
+        if (rootType) {
+          const targetId = resolveBrowserRootId(rootType, rootChildren, defaultParentId);
+          await createNodes(node.children, targetId);
+        } else {
+          await createNodes([node], defaultParentId);
+        }
+      }
+    } else {
+      const importRoot = await bookmarksCall("create", {
+        parentId: defaultParentId,
+        title: "Frostmark Import",
+      });
+      foldersCount = 1;
+      await createNodes(parsed, importRoot.id);
+    }
+
     if (importedFavs.length > 0) {
       importedFavs.sort((a, b) => a.order - b.order);
       await saveFavoriteIds([...state.favoriteIds, ...importedFavs.map((f) => f.id)]);
     }
     await loadBookmarks();
-    return { bookmarks: bookmarksCount, folders: foldersCount };
+    return { bookmarks: bookmarksCount, folders: foldersCount, skipped: skippedCount };
   }
 
   // ---- Independent Reading List Import / Export (JSON) ----
@@ -2463,7 +2585,7 @@
     const entries = await chrome.readingList.query({});
     return JSON.stringify(
       {
-        app: "FrostMark-ReadingList",
+        app: "Frostmark-ReadingList",
         version: 1,
         exportedAt: new Date().toISOString(),
         entries: (entries || []).map((e) => ({
@@ -2483,27 +2605,32 @@
     const parsed = JSON.parse(jsonText);
     const entries = Array.isArray(parsed)
       ? parsed
-      : parsed?.app === "FrostMark-ReadingList" && Array.isArray(parsed.entries)
+      : parsed?.app === "Frostmark-ReadingList" && Array.isArray(parsed.entries)
         ? parsed.entries
         : null;
     if (!entries) return null;
 
-    let count = 0;
+    let added = 0;
+    let skipped = 0;
     for (const item of entries) {
-      if (!item?.url || !/^https?:\/\//i.test(item.url)) continue;
+      if (!item?.url || !/^https?:\/\//i.test(item.url)) {
+        skipped++;
+        continue;
+      }
       try {
         await chrome.readingList.addEntry({
           title: item.title || bmHost(item.url),
           url: item.url,
           hasBeenRead: Boolean(item.hasBeenRead),
         });
-        count++;
+        added++;
       } catch (err) {
+        skipped++;
         console.warn("Skipping reading list entry:", err);
       }
     }
     await loadBookmarks();
-    return count;
+    return { added, skipped };
   }
 
   window.frostMarkBookmarks = {
@@ -2516,6 +2643,7 @@
     ensureTopSitesPermission,
     ensureHistoryPermission,
     exportBookmarksHtml,
+    inspectBookmarksHtml,
     importBookmarksHtml,
     exportReadingListJson,
     importReadingListJson,

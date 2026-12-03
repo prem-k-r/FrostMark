@@ -609,9 +609,20 @@ body[data-backdrop="custom"]::before {
 	box-shadow: none;
 }
 
+#bookmarkList .folder:not(.open) > .folder-row:hover::before,
+#bookmarkList
+	.folder:not(.open)
+	> .folder-row:has(.bookmark-more-button.active)::before {
+	z-index: -2;
+	background-color: color-mix(in srgb, var(--c-glass) 18%, transparent);
+	backdrop-filter: blur(8px) saturate(var(--saturation));
+	-webkit-backdrop-filter: blur(8px) saturate(var(--saturation));
+	box-shadow: var(--glass-shadow);
+}
+
 #bookmarkList .folder > .folder-row:hover::after,
 #bookmarkList .folder > .folder-row:has(.bookmark-more-button.active)::after {
-	background-color: color-mix(in srgb, var(--c-glass) 26%, transparent);
+	background-color: color-mix(in srgb, var(--c-glass) 14%, transparent);
 }
 
 #bookmarkList .folder .folder > .folder-row {
@@ -635,15 +646,15 @@ body[data-backdrop="custom"]::before {
 	display: none;
 	position: relative;
 	margin: 0;
-	padding: 2px 0 6px;
-	padding-inline-start: 28px;
+	padding: 2px 0 0;
+	padding-inline-start: 20px;
 }
 
 #bookmarkList .folder > ul::before {
 	content: "";
 	position: absolute;
-	inset-block: 2px 8px;
-	inset-inline-start: 25px;
+	inset-block: 2px;
+	inset-inline-start: 17px;
 	width: 2px;
 	border-radius: 99em;
 	background: linear-gradient(
@@ -668,6 +679,10 @@ body[data-backdrop="custom"]::before {
 #bookmarkList .folder.open > ul,
 #bookmarkList .folder.closing > ul {
 	display: block;
+}
+
+#bookmarkList:not(.grid-view) .folder.open:not(:last-child) {
+	margin-bottom: 4px;
 }
 
 #bookmarkList .folder > ul:empty,
@@ -1369,7 +1384,8 @@ body[data-backdrop="custom"]::before {
 	display: flex;
 }
 
-#editBookmarkModal {
+#editBookmarkModal,
+#importBookmarksModal {
 	width: 100%;
 	max-width: 340px;
 	border-radius: 24px;
@@ -1377,16 +1393,111 @@ body[data-backdrop="custom"]::before {
 	color: var(--c-content);
 }
 
-#editBookmarkModal .modal-content {
+#editBookmarkModal .modal-content,
+#importBookmarksModal .modal-content {
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
 }
 
-#editBookmarkModal h2 {
+#editBookmarkModal h2,
+#importBookmarksModal h2 {
 	text-align: center;
 	font-size: 1.15rem;
 	font-weight: 700;
+}
+
+.import-option-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.import-option-group[hidden] {
+	display: none;
+}
+
+.import-option-label {
+	font-size: 0.78rem;
+	font-weight: 600;
+	opacity: 0.75;
+	padding-inline: 2px;
+}
+
+.import-radio-option {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 10px 14px;
+	border-radius: 14px;
+	font-size: 0.85rem;
+	cursor: pointer;
+	background-color: color-mix(in srgb, var(--c-glass) 12%, transparent);
+	backdrop-filter: blur(10px) saturate(var(--saturation));
+	-webkit-backdrop-filter: blur(10px) saturate(var(--saturation));
+	box-shadow: var(--glass-shadow);
+	color: var(--c-content);
+	transition:
+		background-color 0.18s ease,
+		box-shadow 0.18s ease,
+		color 0.18s ease,
+		transform 0.14s ease;
+}
+
+.import-radio-option:hover {
+	background-color: color-mix(in srgb, var(--c-glass) 22%, transparent);
+}
+
+.import-radio-option:active {
+	transform: scale(0.985);
+}
+
+.import-radio-option:has(input[type="radio"]:checked) {
+	background-color: color-mix(in srgb, var(--c-action) 82%, transparent);
+	box-shadow:
+		var(--glass-shadow),
+		0px 4px 12px color-mix(in srgb, var(--c-action) 28%, transparent);
+	color: var(--c-action-text);
+	font-weight: 600;
+}
+
+.import-radio-option:has(input[type="radio"]:focus-visible) {
+	box-shadow:
+		0 0 0 2px color-mix(in srgb, var(--c-action) 45%, transparent),
+		var(--glass-shadow);
+}
+
+.import-radio-option input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	pointer-events: none;
+}
+
+.import-option-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.import-option-check {
+	width: 15px;
+	height: 15px;
+	flex: none;
+	fill: currentColor;
+	opacity: 0;
+	transform: scale(0.6);
+	transition:
+		opacity 0.16s ease,
+		transform 0.18s var(--md-motion-ease);
+}
+
+.import-radio-option:has(input[type="radio"]:checked) .import-option-check {
+	opacity: 1;
+	transform: scale(1);
 }
 
 #editBookmarkModal.is-rename-folder #editBookmarkFavicon,

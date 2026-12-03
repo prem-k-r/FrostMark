@@ -147,8 +147,10 @@
     </symbol>
     <symbol id="bmi-palette" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-linecap="square" stroke-miterlimit="3.5" stroke-width="1.5">
-        <path d="M12 2.5c-5.25 0-9.5 4.25-9.5 9.5s4.25 9.5 9.5 9.5c1.5 0 2-1 2-2c0-1.5-1-2-1-3.25c0-1 .75-1.75 2-1.75h2c2.5 0 4.5-2 4.5-4.5c0-4.25-4.25-7.5-9.5-7.5Z" />
-        <path fill="currentColor" d="M6.5 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0ZM8 7.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm5-1a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm3.5 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0Z" />
+        <path
+          d="M12 2.5c-5.25 0-9.5 4.25-9.5 9.5s4.25 9.5 9.5 9.5c1.5 0 2-1 2-2c0-1.5-1-2-1-3.25c0-1 .75-1.75 2-1.75h2c2.5 0 4.5-2 4.5-4.5c0-4.25-4.25-7.5-9.5-7.5Z" />
+        <path fill="currentColor"
+          d="M6.5 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0ZM8 7.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm5-1a1 1 0 1 0 2 0a1 1 0 1 0-2 0Zm3.5 3a1 1 0 1 0 2 0a1 1 0 1 0-2 0Z" />
       </g>
     </symbol>
     <symbol id="bmi-color-picker" viewBox="0 0 20 20">
@@ -474,8 +476,8 @@
         <div class="bookmark-stepper">
           <button class="bm-history-minus" type="button" role="menuitem" data-i18n-aria="decrease"
             aria-label="Decrease">−</button>
-          <input type="number" class="bm-history-count" min="1" max="100" value="10"
-            data-i18n-aria="historyCount" aria-label="History items count">
+          <input type="number" class="bm-history-count" min="1" max="100" value="10" data-i18n-aria="historyCount"
+            aria-label="History items count">
           <button class="bm-history-plus" type="button" role="menuitem" data-i18n-aria="increase"
             aria-label="Increase">+</button>
         </div>
@@ -571,6 +573,66 @@
             data-i18n="cancelLabel">Cancel</button>
           <button id="saveBookmarkChanges" class="glass-btn glass-btn-primary" type="button"
             data-i18n="saveLabel">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Bookmarks Options Modal -->
+  <div id="importBookmarksModalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div id="importBookmarksModal" class="glass-elevated" role="dialog" aria-modal="true"
+      aria-labelledby="importBookmarksModalTitle">
+      <div class="modal-content">
+        <h2 id="importBookmarksModalTitle" data-i18n="importBookmarksModalTitle">Import Bookmarks</h2>
+
+        <div id="importRootFolderGroup" class="import-option-group" hidden>
+          <div class="import-option-label" data-i18n="importRootFoldersLabel">Root folders detected</div>
+          <label class="import-radio-option">
+            <input type="radio" name="importRootMode" value="merge" checked>
+            <span class="import-option-text" data-i18n="importRootMerge">Merge into browser folders</span>
+            <svg class="import-option-check" viewBox="0 0 52 52" aria-hidden="true">
+              <use href="#bmi-check"></use>
+            </svg>
+          </label>
+          <label class="import-radio-option">
+            <input type="radio" name="importRootMode" value="wrap">
+            <span class="import-option-text" data-i18n="importRootWrap">Put inside "Frostmark Import" folder</span>
+            <svg class="import-option-check" viewBox="0 0 52 52" aria-hidden="true">
+              <use href="#bmi-check"></use>
+            </svg>
+          </label>
+        </div>
+
+        <div class="import-option-group">
+          <div class="import-option-label" data-i18n="importDuplicatesLabel">Duplicate URLs</div>
+          <label class="import-radio-option">
+            <input type="radio" name="importDuplicateMode" value="folder" checked>
+            <span class="import-option-text" data-i18n="importDuplicatesFolder">Skip duplicates per folder</span>
+            <svg class="import-option-check" viewBox="0 0 52 52" aria-hidden="true">
+              <use href="#bmi-check"></use>
+            </svg>
+          </label>
+          <label class="import-radio-option">
+            <input type="radio" name="importDuplicateMode" value="global">
+            <span class="import-option-text" data-i18n="importDuplicatesGlobal">Skip duplicates globally</span>
+            <svg class="import-option-check" viewBox="0 0 52 52" aria-hidden="true">
+              <use href="#bmi-check"></use>
+            </svg>
+          </label>
+          <label class="import-radio-option">
+            <input type="radio" name="importDuplicateMode" value="keep">
+            <span class="import-option-text" data-i18n="importDuplicatesKeep">Keep all</span>
+            <svg class="import-option-check" viewBox="0 0 52 52" aria-hidden="true">
+              <use href="#bmi-check"></use>
+            </svg>
+          </label>
+        </div>
+
+        <div class="modal-buttons">
+          <button id="cancelImportBookmarks" class="glass-btn glass-btn-secondary" type="button"
+            data-i18n="cancelLabel">Cancel</button>
+          <button id="confirmImportBookmarks" class="glass-btn glass-btn-primary" type="button"
+            data-i18n="importBookmarksText">Import</button>
         </div>
       </div>
     </div>

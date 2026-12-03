@@ -370,6 +370,44 @@
 			}
 		}
 	},
+	"importBookmarksSuccessWithSkipped": {
+		"message": "Imported $bookmarks$ bookmark(s) and $folders$ folder(s) ($skipped$ duplicate(s) skipped).",
+		"placeholders": {
+			"bookmarks": {
+				"content": "$1"
+			},
+			"folders": {
+				"content": "$2"
+			},
+			"skipped": {
+				"content": "$3"
+			}
+		}
+	},
+	"importBookmarksModalTitle": {
+		"message": "Import Bookmarks"
+	},
+	"importRootFoldersLabel": {
+		"message": "Root folders detected"
+	},
+	"importRootMerge": {
+		"message": "Merge into browser folders"
+	},
+	"importRootWrap": {
+		"message": "Put inside \"Frostmark Import\" folder"
+	},
+	"importDuplicatesLabel": {
+		"message": "Duplicate URLs"
+	},
+	"importDuplicatesKeep": {
+		"message": "Keep all"
+	},
+	"importDuplicatesFolder": {
+		"message": "Skip duplicates per folder"
+	},
+	"importDuplicatesGlobal": {
+		"message": "Skip duplicates globally"
+	},
 	"importBookmarksInvalid": {
 		"message": "No valid bookmarks found in this HTML file."
 	},
@@ -383,6 +421,28 @@
 				"content": "$1"
 			}
 		}
+	},
+	"importReadingListSuccessWithSkipped": {
+		"message": "Imported $added$ reading list item(s) ($skipped$ skipped).",
+		"placeholders": {
+			"added": {
+				"content": "$1"
+			},
+			"skipped": {
+				"content": "$2"
+			}
+		}
+	},
+	"wallpaperTooLarge": {
+		"message": "Image is too large ($size$ MB). Please choose a smaller file (max 6 MB).",
+		"placeholders": {
+			"size": {
+				"content": "$1"
+			}
+		}
+	},
+	"wallpaperLoadError": {
+		"message": "Could not load or save this image. Please try another file."
 	},
 	"importReadingListInvalid": {
 		"message": "Invalid reading list file."

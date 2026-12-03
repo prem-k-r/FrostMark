@@ -370,6 +370,44 @@
 			}
 		}
 	},
+	"importBookmarksSuccessWithSkipped": {
+		"message": "$bookmarks$ बुकमार्क और $folders$ फ़ोल्डर आयात किए गए ($skipped$ डुप्लिकेट छोड़े गए)।",
+		"placeholders": {
+			"bookmarks": {
+				"content": "$1"
+			},
+			"folders": {
+				"content": "$2"
+			},
+			"skipped": {
+				"content": "$3"
+			}
+		}
+	},
+	"importBookmarksModalTitle": {
+		"message": "बुकमार्क आयात करें"
+	},
+	"importRootFoldersLabel": {
+		"message": "रूट फ़ोल्डर मिले"
+	},
+	"importRootMerge": {
+		"message": "ब्राउज़र फ़ोल्डरों में मर्ज करें"
+	},
+	"importRootWrap": {
+		"message": "\"Frostmark Import\" फ़ोल्डर में रखें"
+	},
+	"importDuplicatesLabel": {
+		"message": "डुप्लिकेट URL"
+	},
+	"importDuplicatesKeep": {
+		"message": "सभी रखें"
+	},
+	"importDuplicatesFolder": {
+		"message": "प्रत्येक फ़ोल्डर में डुप्लिकेट छोड़ें"
+	},
+	"importDuplicatesGlobal": {
+		"message": "सभी जगह डुप्लिकेट छोड़ें"
+	},
 	"importBookmarksInvalid": {
 		"message": "इस HTML फ़ाइल में कोई मान्य बुकमार्क नहीं मिला।"
 	},
@@ -383,6 +421,28 @@
 				"content": "$1"
 			}
 		}
+	},
+	"importReadingListSuccessWithSkipped": {
+		"message": "$added$ पठन सूची आइटम आयात किए गए ($skipped$ छोड़े गए)।",
+		"placeholders": {
+			"added": {
+				"content": "$1"
+			},
+			"skipped": {
+				"content": "$2"
+			}
+		}
+	},
+	"wallpaperTooLarge": {
+		"message": "छवि बहुत बड़ी है ($size$ MB)। कृपया छोटी फ़ाइल चुनें (अधिकतम 6 MB)।",
+		"placeholders": {
+			"size": {
+				"content": "$1"
+			}
+		}
+	},
+	"wallpaperLoadError": {
+		"message": "इस छवि को लोड या सहेजा नहीं जा सका। कृपया कोई अन्य फ़ाइल आज़माएं।"
 	},
 	"importReadingListInvalid": {
 		"message": "अमान्य पठन सूची फ़ाइल।"

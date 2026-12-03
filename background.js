@@ -11,15 +11,29 @@ if (typeof browser !== "undefined" && browser.sidebarAction) {
   });
 }
 
+let contextMenuSetupPromise = null;
+
 function setupContextMenu() {
   if (!extApi.contextMenus) return;
-  extApi.contextMenus.removeAll(() => {
-    extApi.contextMenus.create({
-      id: "frostmark-add-bookmark",
-      title: extApi.i18n?.getMessage("addBookmarkContextMenu") || "Add to bookmarks",
-      contexts: ["page", "link", "selection", "image"],
+  if (contextMenuSetupPromise) return contextMenuSetupPromise;
+  contextMenuSetupPromise = new Promise((resolve) => {
+    extApi.contextMenus.removeAll(() => {
+      void extApi.runtime?.lastError;
+      extApi.contextMenus.create(
+        {
+          id: "frostmark-add-bookmark",
+          title: extApi.i18n?.getMessage("addBookmarkContextMenu") || "Add to bookmarks",
+          contexts: ["page", "link", "selection", "image"],
+        },
+        () => {
+          void extApi.runtime?.lastError;
+          contextMenuSetupPromise = null;
+          resolve();
+        }
+      );
     });
   });
+  return contextMenuSetupPromise;
 }
 
 extApi.runtime?.onInstalled?.addListener(setupContextMenu);

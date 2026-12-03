@@ -44,7 +44,6 @@ foreach ($target in $targets) {
         [System.IO.Compression.CompressionLevel]::Optimal,
         $false
     )
-    Remove-Item -Recurse -Force $outDir
 
-    Write-Host "Built $($target.Name) -> $zipPath"
+    Write-Host "Built $($target.Name) -> $outDir ($zipPath)"
 }

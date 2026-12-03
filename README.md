@@ -1,47 +1,87 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/Frostmark/icon.png" width="96" alt="Frostmark icon">
+</p>
+
 # Frostmark
 
-A glass themed bookmarks sidebar extension for Chromium and Firefox-based browsers, with favorites, most visited, reading list, history, and instant search.
+A glass-themed bookmarks sidebar extension for Chromium and Firefox-based browsers, featuring favorites, most visited, a reading list, history, and instant search.
 
 ## Features
 
-- **Sidebar-first design**: Built for browser side panels (`sidePanel` MV3 on Chromium, `sidebar_action` MV2 on Firefox).
-- **Liquid Glass UI**: Light, Dark, and System themes with SVG displacement refraction, specular highlights, accent color presets + custom color picker, mesh/custom image backdrop, and adjustable backdrop blur (`0–24px`).
+- **Sidebar-first Design**: Built for browser side panels.
+- **Liquid Glass UI**: Light, Dark, and System themes with custom image backgrounds.
 - **Bookmarks & Sections**:
-  - **Favorites** (with move up/down reordering)
-  - **Recently Added** (configurable count)
-  - **Most Visited** (optional `topSites` permission, configurable count)
-  - **Reading List** (Chromium, optional `readingList` permission)
-  - **History** (optional `history` permission, configurable count)
-  - **Folders** tree with sticky headers, folder item counts, and empty folder support
+  - **Favorites** with manual reordering
+  - **Recently Added** with configurable item count
+  - **Most Visited** with optional `topSites` permission and configurable item count
+  - **Reading List** on Chromium with optional `readingList` permission
+  - **History** with optional `history` permission, configurable item count, and search within history
+  - **Folders** with a navigable tree and bookmark item counts
 - **Quick Actions & Management**:
   - Instant search across bookmarks and folders
-  - Grid & List views and multiple sort modes (Browser order, A–Z, Z–A, Old–New, New–Old)
-  - Add, edit, and delete bookmarks; create, rename, and delete folders
-  - Right-click context menu (**Add to bookmarks**) on pages and links
+  - Grid and List views
+  - Multiple sorting options: Browser Order, A–Z, Z–A, Old–New, and New–Old
+  - Add, edit, and delete bookmarks
+  - Create, rename, and delete folders
+  - Right-click context menu actions to add pages and links to bookmarks
 - **Sync, Backup & Localization**:
-  - Syncs settings and favorites via `chrome.storage.sync` (custom backdrop image stored locally in `chrome.storage.local`)
-  - Backup & Restore settings (JSON), plus Export/Import for Bookmarks (HTML) and Reading List (JSON)
-  - Localized (`_locales/`) in English (`en`, `en_GB`, `en_US`), Hindi (`hi`), and Bengali (`bn`)
+  - Syncs settings and favorites using `chrome.storage.sync`
+  - Stores custom backdrop images locally using `chrome.storage.local`
+  - Backup and restore settings (JSON)
+  - Export and import bookmarks (HTML)
+  - Export and import Reading List (JSON)
+  - Localized interface with support for English (`en`, `en_GB`, `en_US`), Hindi (`hi`), Bengali (`bn`), and more.
 
 ## Build & Load
 
-Run the build script to generate minified, ready-to-load `dist/chrome`, `dist/firefox`, and `dist/opera` packages:
+Run the build script to generate minified, ready-to-load packages for Chrome, Firefox, and Opera:
 
 ```powershell
 .\build.ps1
 ```
 
-- **Chromium (Chrome / Edge / Brave)**: Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `dist/chrome`.
-- **Opera**: Open `opera://extensions`, enable **Developer mode**, click **Load unpacked**, and select `dist/opera`.
-- **Firefox**: Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, and select `dist/firefox/manifest.json`.
+### Browser Installation
+
+- **Chromium (Chrome / Edge / Brave)**:
+  1. Open `chrome://extensions`.
+  2. Enable **Developer mode**.
+  3. Click **Load unpacked**.
+  4. Select `dist/chrome`.
+
+- **Opera**:
+  1. Open `opera://extensions`.
+  2. Enable **Developer mode**.
+  3. Click **Load unpacked**.
+  4. Select `dist/opera`.
+
+- **Firefox**:
+  1. Open `about:debugging#/runtime/this-firefox`.
+  2. Click **Load Temporary Add-on...**.
+  3. Select `dist/firefox/manifest.json`.
 
 ## Keyboard Shortcut
 
-- **Open / Toggle Sidebar**: `Alt+B` (customizable at `chrome://extensions/shortcuts` on Chromium or `about:addons` → **Manage Extension Shortcuts** on Firefox).
+- **Open / Toggle Sidebar**: `Alt+B`
+  - Customizable through `chrome://extensions/shortcuts` on Chromium.
+  - Customizable through `about:addons` → **Manage Extension Shortcuts** on Firefox.
 
-## Links
+## Privacy Policy
 
-- **Repository**: [github.com/prem-k-r/Frostmark](https://github.com/prem-k-r/Frostmark)
-- **Contact**: [github.com/prem-k-r](https://github.com/prem-k-r)
-- **Donate**: [prem-k-r.github.io/donate](https://prem-k-r.github.io/donate)
-- **Privacy Policy**: [prem-k-r.github.io/Frostmark/privacy](https://prem-k-r.github.io/Frostmark/privacy)
+Frostmark is designed with privacy in mind.
+
+- All bookmark, history, and Reading List operations are handled locally in your browser.
+- No personal data, browsing history, or bookmarks are collected, tracked, or transmitted to developer-owned servers.
+- No telemetry, analytics, or advertising trackers.
+- Custom background images are stored locally on your device.
+- Optional permissions are requested only when their respective features are enabled.
+- No account registration is required.
+
+For complete details about data handling, permissions, and network requests, see the [Privacy Policy](https://prem-k-r.github.io/Frostmark/privacy).
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+
+You may distribute original or modified versions of this software under the terms of the GPL-3.0. When distributing, you must provide the corresponding source code or a clear reference to the original source code, as required by the license.
+
+See the [LICENSE](https://github.com/prem-k-r/Frostmark/blob/main/LICENSE) file for details.

@@ -370,6 +370,44 @@
 			}
 		}
 	},
+	"importBookmarksSuccessWithSkipped": {
+		"message": "$bookmarks$টি বুকমার্ক এবং $folders$টি ফোল্ডার ইমপোর্ট হয়েছে ($skipped$টি ডুপ্লিকেট বাদ দেওয়া হয়েছে)।",
+		"placeholders": {
+			"bookmarks": {
+				"content": "$1"
+			},
+			"folders": {
+				"content": "$2"
+			},
+			"skipped": {
+				"content": "$3"
+			}
+		}
+	},
+	"importBookmarksModalTitle": {
+		"message": "বুকমার্ক ইমপোর্ট করুন"
+	},
+	"importRootFoldersLabel": {
+		"message": "রুট ফোল্ডার পাওয়া গেছে"
+	},
+	"importRootMerge": {
+		"message": "ব্রাউজারের ফোল্ডারে মার্জ করুন"
+	},
+	"importRootWrap": {
+		"message": "\"Frostmark Import\" ফোল্ডারের ভেতরে রাখুন"
+	},
+	"importDuplicatesLabel": {
+		"message": "ডুপ্লিকেট URL"
+	},
+	"importDuplicatesKeep": {
+		"message": "সব রাখুন"
+	},
+	"importDuplicatesFolder": {
+		"message": "প্রতি ফোল্ডারে ডুপ্লিকেট বাদ দিন"
+	},
+	"importDuplicatesGlobal": {
+		"message": "সর্বত্র ডুপ্লিকেট বাদ দিন"
+	},
 	"importBookmarksInvalid": {
 		"message": "এই HTML ফাইলে কোনো বৈধ বুকমার্ক পাওয়া যায়নি।"
 	},
@@ -383,6 +421,28 @@
 				"content": "$1"
 			}
 		}
+	},
+	"importReadingListSuccessWithSkipped": {
+		"message": "$added$টি রিডিং লিস্ট আইটেম ইমপোর্ট হয়েছে ($skipped$টি বাদ দেওয়া হয়েছে)।",
+		"placeholders": {
+			"added": {
+				"content": "$1"
+			},
+			"skipped": {
+				"content": "$2"
+			}
+		}
+	},
+	"wallpaperTooLarge": {
+		"message": "ছবিটি অনেক বড় ($size$ MB)। অনুগ্রহ করে একটি ছোট ফাইল বেছে নিন (সর্বোচ্চ 6 MB)।",
+		"placeholders": {
+			"size": {
+				"content": "$1"
+			}
+		}
+	},
+	"wallpaperLoadError": {
+		"message": "এই ছবিটি লোড বা সংরক্ষণ করা যায়নি। অনুগ্রহ করে অন্য একটি ফাইল চেষ্টা করুন।"
 	},
 	"importReadingListInvalid": {
 		"message": "অবৈধ রিডিং লিস্ট ফাইল।"
