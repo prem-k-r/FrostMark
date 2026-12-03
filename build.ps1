@@ -1,4 +1,5 @@
 $ErrorActionPreference = "Stop"
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $dist = Join-Path $root "dist"
@@ -34,5 +35,16 @@ foreach ($target in $targets) {
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }
 
-    Write-Host "Built $($target.Name) -> $outDir"
+    $manifestData = Get-Content -Raw (Join-Path $outDir "manifest.json") | ConvertFrom-Json
+    $zipPath = Join-Path $dist "frostmark-$($target.Name)-v$($manifestData.version).zip"
+    Get-ChildItem -Path $dist -Filter "frostmark-$($target.Name)*.zip" -ErrorAction SilentlyContinue | Remove-Item -Force
+    [System.IO.Compression.ZipFile]::CreateFromDirectory(
+        $outDir,
+        $zipPath,
+        [System.IO.Compression.CompressionLevel]::Optimal,
+        $false
+    )
+    Remove-Item -Recurse -Force $outDir
+
+    Write-Host "Built $($target.Name) -> $zipPath"
 }
