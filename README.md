@@ -61,11 +61,14 @@ Run the build script to generate minified, ready-to-load packages for Chrome, Fi
   2. Click **Load Temporary Add-on...**.
   3. Select `dist/firefox/manifest.json`.
 
-## Keyboard Shortcut
+## Keyboard Shortcuts
 
 - **Open / Toggle Sidebar**: `Alt+B`
   - Customizable through `chrome://extensions/shortcuts` on Chromium.
   - Customizable through `about:addons` → **Manage Extension Shortcuts** on Firefox.
+- **Focus Search**: `/` or `Ctrl+K` / `⌘+K` *(customizable in Settings; `Escape` clears search)*
+- **Toggle Settings**: `Ctrl+,` / `⌘+,` *(customizable in Settings)*
+- **List Navigation**: `↑` / `↓` / `Home` / `End` to move between items, `←` / `→` to collapse/expand folders, and `Ctrl/Cmd+Click` to open in a new tab.
 
 ## Privacy Policy
 

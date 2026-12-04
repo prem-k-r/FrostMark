@@ -2174,7 +2174,7 @@
   });
 
   // ---- Main Load ----
-  async function loadBookmarks() {
+  async function loadBookmarks(prefetchedTree = null) {
     if (!bookmarksAPI?.getTree) {
       console.info("Bookmarks API is unavailable.");
       return;
@@ -2183,70 +2183,81 @@
     const token = ++bookmarkLoadToken;
 
     try {
-      const bookmarkTreeNodes = await bookmarksCall("getTree");
+      const recentPromise =
+        state.showRecent && bookmarksAPI.getRecent
+          ? bookmarksCall("getRecent", state.recentCount).catch((err) => {
+              console.warn("Unable to load recent bookmarks:", err);
+              return [];
+            })
+          : Promise.resolve([]);
 
-      let recentBookmarks = [];
-      if (state.showRecent && bookmarksAPI.getRecent) {
-        try {
-          recentBookmarks = await bookmarksCall("getRecent", state.recentCount);
-        } catch (err) {
-          console.warn("Unable to load recent bookmarks:", err);
-        }
-      }
-
-      let mostVisitedItems = [];
-      if (state.showMostVisited && extApi?.topSites?.get) {
-        try {
-          const sites = isFirefox
-            ? await extApi.topSites.get()
-            : await new Promise((resolve) =>
-              extApi.topSites.get((res) => {
-                if (chrome.runtime?.lastError) resolve([]);
-                else resolve(res || []);
+      const mostVisitedPromise =
+        state.showMostVisited && extApi?.topSites?.get
+          ? (isFirefox
+              ? extApi.topSites.get()
+              : new Promise((resolve) =>
+                  extApi.topSites.get((res) => {
+                    if (chrome.runtime?.lastError) resolve([]);
+                    else resolve(res || []);
+                  })
+                )
+            )
+              .then((sites) =>
+                (sites || [])
+                  .filter((site) => /^https?:\/\//i.test(site.url || ""))
+                  .slice(0, state.mostVisitedCount)
+                  .map((site, idx) => ({
+                    id: `mv:${idx}:${site.url}`,
+                    title: site.title || bmHost(site.url),
+                    url: site.url,
+                    isMostVisited: true,
+                  }))
+              )
+              .catch((err) => {
+                console.warn("Unable to load most visited sites:", err);
+                return [];
               })
-            );
-          mostVisitedItems = (sites || [])
-            .filter((site) => /^https?:\/\//i.test(site.url || ""))
-            .slice(0, state.mostVisitedCount)
-            .map((site, idx) => ({
-              id: `mv:${idx}:${site.url}`,
-              title: site.title || bmHost(site.url),
-              url: site.url,
-              isMostVisited: true,
-            }));
-        } catch (err) {
-          console.warn("Unable to load most visited sites:", err);
-        }
-      }
+          : Promise.resolve([]);
 
-      let readingListEntries = [];
-      if (state.showReadingList && isChromiumBased && !isOpera && chrome?.readingList?.query) {
-        try {
-          const entries = await chrome.readingList.query({});
-          readingListEntries = entries
-            .slice()
-            .sort((a, b) => b.creationTime - a.creationTime)
-            .map((entry) => ({
-              id: `rl:${entry.url}`,
-              title: entry.title,
-              url: entry.url,
-              dateAdded: entry.creationTime,
-              hasBeenRead: Boolean(entry.hasBeenRead),
-              isReadingList: true,
-            }));
-        } catch (err) {
-          console.warn("Unable to load reading list:", err);
-        }
-      }
+      const readingListPromise =
+        state.showReadingList && isChromiumBased && !isOpera && chrome?.readingList?.query
+          ? chrome.readingList
+              .query({})
+              .then((entries) =>
+                entries
+                  .slice()
+                  .sort((a, b) => b.creationTime - a.creationTime)
+                  .map((entry) => ({
+                    id: `rl:${entry.url}`,
+                    title: entry.title,
+                    url: entry.url,
+                    dateAdded: entry.creationTime,
+                    hasBeenRead: Boolean(entry.hasBeenRead),
+                    isReadingList: true,
+                  }))
+              )
+              .catch((err) => {
+                console.warn("Unable to load reading list:", err);
+                return [];
+              })
+          : Promise.resolve([]);
 
-      let historyItems = [];
-      if (state.showHistory && extApi?.history?.search) {
-        try {
-          historyItems = await fetchHistoryItems("", state.historyCount);
-        } catch (err) {
-          console.warn("Unable to load history:", err);
-        }
-      }
+      const historyPromise =
+        state.showHistory && extApi?.history?.search
+          ? fetchHistoryItems("", state.historyCount).catch((err) => {
+              console.warn("Unable to load history:", err);
+              return [];
+            })
+          : Promise.resolve([]);
+
+      const [bookmarkTreeNodes, recentBookmarks, mostVisitedItems, readingListEntries, historyItems] =
+        await Promise.all([
+          prefetchedTree ? Promise.resolve(prefetchedTree) : bookmarksCall("getTree"),
+          recentPromise,
+          mostVisitedPromise,
+          readingListPromise,
+          historyPromise,
+        ]);
       defaultHistoryItems = historyItems;
 
       if (token !== bookmarkLoadToken) return;
@@ -2414,7 +2425,10 @@
   }
 
   async function initBookmarks() {
-    const data = await storageGet(Object.values(KEYS));
+    const [data, prefetchedTree] = await Promise.all([
+      storageGet(Object.values(KEYS)),
+      bookmarksAPI?.getTree ? bookmarksCall("getTree").catch(() => null) : Promise.resolve(null),
+    ]);
 
     state.sortMethod = BOOKMARK_SORT_METHODS.includes(data[KEYS.SORT_METHOD])
       ? data[KEYS.SORT_METHOD]
@@ -2459,17 +2473,21 @@
       resetUnpermitted[KEYS.SHOW_HISTORY] = false;
     }
     if (Object.keys(resetUnpermitted).length > 0) {
-      await storageSet(resetUnpermitted);
+      storageSet(resetUnpermitted).catch(() => {});
     }
 
     syncMenuControlsFromState();
     attachBookmarkListeners();
     attachReadingListListeners();
     attachHistoryListeners();
-    await loadBookmarks();
+    await loadBookmarks(prefetchedTree);
   }
 
-  document.addEventListener("DOMContentLoaded", initBookmarks);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBookmarks);
+  } else {
+    initBookmarks();
+  }
 
   // ---- Import / Export Bookmarks (Netscape HTML) ----
   function escapeHtmlAttr(str) {

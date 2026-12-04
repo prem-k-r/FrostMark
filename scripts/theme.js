@@ -14,6 +14,7 @@
   const switcher = document.getElementById("themeSwitcher");
   const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
   let currentTheme = "light";
+  let isThemeInitialized = false;
 
   function resolveTheme(theme) {
     if (theme === "system") {
@@ -26,13 +27,31 @@
     const chosen = VALID_THEMES.includes(theme) ? theme : "light";
     currentTheme = chosen;
     document.body.dataset.theme = chosen;
-    document.body.dataset.resolvedTheme = resolveTheme(chosen);
+    const prevResolved = document.body.dataset.resolvedTheme;
+    const nextResolved = resolveTheme(chosen);
+
+    if (isThemeInitialized && prevResolved !== nextResolved) {
+      document.body.classList.add("is-theme-switching");
+      document.body.dataset.resolvedTheme = nextResolved;
+      void document.body.offsetHeight;
+      requestAnimationFrame(() => {
+        document.body.classList.remove("is-theme-switching");
+      });
+    } else {
+      document.body.dataset.resolvedTheme = nextResolved;
+    }
 
     if (switcher) {
       const targetRadio = switcher.querySelector(`input[name="theme"][value="${chosen}"]`);
       if (targetRadio && !targetRadio.checked) {
         targetRadio.checked = true;
       }
+    }
+
+    try {
+      localStorage.setItem("fm_theme", chosen);
+    } catch {
+      // Ignore storage errors
     }
   }
 
@@ -54,17 +73,32 @@
     const picker = document.getElementById("accentColorPicker");
 
     if (chosen === "custom" && /^#[0-9a-f]{6}$/i.test(customColor || "")) {
+      const textColor = getContrastText(customColor);
       document.body.style.setProperty("--c-action", customColor);
-      document.body.style.setProperty("--c-action-text", getContrastText(customColor));
+      document.body.style.setProperty("--c-action-text", textColor);
       if (customSwatch) {
         customSwatch.style.setProperty("--swatch-color", customColor);
         customSwatch.classList.add("has-custom");
       }
       if (picker) picker.value = customColor;
+      try {
+        localStorage.setItem("fm_accent", chosen);
+        localStorage.setItem("fm_custom_accent", customColor);
+        localStorage.setItem("fm_custom_accent_text", textColor);
+      } catch {
+        // Ignore storage errors
+      }
     } else {
       document.body.style.removeProperty("--c-action");
       document.body.style.removeProperty("--c-action-text");
       if (customSwatch) customSwatch.classList.remove("has-custom");
+      try {
+        localStorage.setItem("fm_accent", chosen);
+        localStorage.removeItem("fm_custom_accent");
+        localStorage.removeItem("fm_custom_accent_text");
+      } catch {
+        // Ignore storage errors
+      }
     }
 
     document.querySelectorAll(".accent-swatch").forEach((btn) => {
@@ -91,11 +125,16 @@
     const label = document.getElementById("backdropBlurValue");
     if (range) range.value = String(clamped);
     if (label) label.textContent = `${clamped}px`;
+    try {
+      localStorage.setItem("fm_backdrop_blur", String(clamped));
+    } catch {
+      // Ignore storage errors
+    }
   }
 
   systemDarkQuery.addEventListener("change", () => {
     if (currentTheme === "system") {
-      document.body.dataset.resolvedTheme = resolveTheme("system");
+      applyTheme("system");
     }
   });
 
@@ -140,6 +179,7 @@
     const savedBackdrop = data[BACKDROP_KEY] || "mesh";
     applyBackdrop(savedBackdrop, data[CUSTOM_BACKDROP_KEY]);
     applyBackdropBlur(data[BACKDROP_BLUR_KEY] ?? 0);
+    isThemeInitialized = true;
   }
 
   if (extApi?.storage?.onChanged) {

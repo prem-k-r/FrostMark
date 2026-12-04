@@ -90,9 +90,16 @@ body {
 		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "DM Sans", sans-serif;
 	background-color: var(--c-bg);
 	color: var(--c-content);
-	transition:
-		background 400ms var(--glass-ease),
-		color 400ms var(--glass-ease);
+}
+
+body.is-theme-switching *,
+body.is-theme-switching *::before,
+body.is-theme-switching *::after {
+	transition-duration: 0s !important;
+}
+
+body.is-theme-switching .switcher::after {
+	transition-duration: 400ms !important;
 }
 
 /* Dark theme (or System when OS prefers dark) */
