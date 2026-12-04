@@ -1,15 +1,17 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/Frostmark/icon.png" width="96" alt="Frostmark icon">
+  <img src="https://raw.githubusercontent.com/prem-k-r/assets/refs/heads/main/images/Frostmark/icon.png" width="50" alt="Frostmark icon">
 </p>
 
-# Frostmark
+<h1 align="center">Frostmark</h1>
 
 A glass-themed bookmarks sidebar extension for Chromium and Firefox-based browsers, featuring favorites, most visited, a reading list, history, and instant search.
+
+**[Live UI Preview](https://prem-k-r.github.io/Frostmark/sidebar)** *(UI & theme preview only — bookmarks, Reading List, history, and extension storage require loading it as a browser extension).*
 
 ## Features
 
 - **Sidebar-first Design**: Built for browser side panels.
-- **Liquid Glass UI**: Light, Dark, and System themes with custom image backgrounds.
+- **Semi-liquid Glass UI**: Light, Dark, and System themes with custom image backgrounds.
 - **Bookmarks & Sections**:
   - **Favorites** with manual reordering
   - **Recently Added** with configurable item count
@@ -26,11 +28,11 @@ A glass-themed bookmarks sidebar extension for Chromium and Firefox-based browse
   - Right-click context menu actions to add pages and links to bookmarks
 - **Sync, Backup & Localization**:
   - Syncs settings and favorites using `chrome.storage.sync`
-  - Stores custom backdrop images locally using `chrome.storage.local`
+  - Stores custom background image locally using `chrome.storage.local`
   - Backup and restore settings (JSON)
-  - Export and import bookmarks (HTML)
+  - Export and import bookmarks (HTML) with root-folder merge and duplicate-skipping options
   - Export and import Reading List (JSON)
-  - Localized interface with support for English (`en`, `en_GB`, `en_US`), Hindi (`hi`), Bengali (`bn`), and more.
+  - Localized interface supporting English (`en`, `en_GB`, `en_US`), Hindi (`hi`),  Bengali (`bn`), and more.
 
 ## Build & Load
 
@@ -46,7 +48,7 @@ Run the build script to generate minified, ready-to-load packages for Chrome, Fi
   1. Open `chrome://extensions`.
   2. Enable **Developer mode**.
   3. Click **Load unpacked**.
-  4. Select `dist/chrome`.
+  4. Select `dist/chrome` (or select the repository root folder directly for unminified development).
 
 - **Opera**:
   1. Open `opera://extensions`.
@@ -80,8 +82,10 @@ For complete details about data handling, permissions, and network requests, see
 
 ## License
 
+Copyright (C) 2026 Prem Kumar
+
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
 
-You may distribute original or modified versions of this software under the terms of the GPL-3.0. When distributing, you must provide the corresponding source code or a clear reference to the original source code, as required by the license.
+You may distribute original or modified versions of this software under the terms of the GPL-3.0. Any distributed version (including packaged or modified builds) must retain the original copyright and license notices (crediting this project and its author), be licensed under the GPL-3.0, and make its corresponding source code available.
 
 See the [LICENSE](https://github.com/prem-k-r/Frostmark/blob/main/LICENSE) file for details.

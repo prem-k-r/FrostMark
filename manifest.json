@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
 	"name": "__MSG_extName__",
-	"version": "1.0.2",
-	"version_name": "1.0.2",
+	"version": "1.0.3",
+	"version_name": "1.0.3",
 	"author": "Prem",
 	"description": "__MSG_extDescription__",
 	"default_locale": "en",
@@ -15,8 +15,6 @@
 	"action": {
 		"default_title": "__MSG_extName__",
 		"default_icon": {
-			"16": "icons/icon16.png",
-			"32": "icons/icon32.png",
 			"48": "icons/icon48.png",
 			"128": "icons/icon128.png"
 		}

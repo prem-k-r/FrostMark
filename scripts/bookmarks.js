@@ -1147,6 +1147,8 @@
       const candidates = [selectedId, defaultId, options[0]?.id].map((id) => (id == null ? null : String(id)));
       const chosen = candidates.find((id) => id !== null && options.some((option) => option.id === id));
       if (chosen) editBookmarkFolder.value = chosen;
+      if (folderDropdownBtn) folderDropdownBtn.disabled = options.length === 0;
+      if (options.length === 0) closeFolderDropdown();
       syncFolderDropdownDisplay();
     } catch (err) {
       console.warn("Unable to load bookmark folders:", err);
@@ -1209,6 +1211,7 @@
       folderDropdownBtn?.focus();
     } catch (err) {
       console.error("Error creating folder:", err);
+      await alertPrompt(t("createFolderError"));
     }
   }
 
@@ -1225,6 +1228,10 @@
 
   folderDropdownBtn?.addEventListener("click", (event) => {
     event.stopPropagation();
+    if (!folderDropdownMenu?.children.length) {
+      closeFolderDropdown();
+      return;
+    }
     const isOpen = folderDropdown.classList.toggle("open");
     folderDropdownBtn.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) {
@@ -1345,6 +1352,7 @@
         loadBookmarks();
       } catch (err) {
         console.error("Error creating folder:", err);
+        await alertPrompt(t("createFolderError"));
       }
       return;
     }
@@ -1680,6 +1688,164 @@
     bookmarkSearch.value = "";
     bookmarkSearch.dispatchEvent(new Event("input"));
     bookmarkSearch.focus();
+  });
+
+  function getNavigableBookmarkItems() {
+    if (!bookmarkList) return [];
+    return Array.from(
+      bookmarkList.querySelectorAll(".bm-section-toggle, .folder-toggle, li[data-url] > a")
+    ).filter((el) => el.getClientRects().length > 0);
+  }
+
+  bookmarkSearch.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowDown") {
+      const first = getNavigableBookmarkItems()[0];
+      if (first) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    if (bookmarkSearch.value !== "") {
+      bookmarkSearch.value = "";
+      bookmarkSearch.dispatchEvent(new Event("input"));
+    } else {
+      bookmarkSearch.blur();
+    }
+  });
+
+  bookmarkList?.addEventListener("keydown", function (event) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const current = event.target.closest(".bm-section-toggle, .folder-toggle, li[data-url] > a");
+    if (!current) return;
+
+    const isRtl = document.documentElement.dir === "rtl" || getComputedStyle(bookmarkList).direction === "rtl";
+    const expandKey = isRtl ? "ArrowLeft" : "ArrowRight";
+    const collapseKey = isRtl ? "ArrowRight" : "ArrowLeft";
+
+    if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Home" || event.key === "End") {
+      const items = getNavigableBookmarkItems();
+      const idx = items.indexOf(current);
+      if (idx === -1) return;
+      event.preventDefault();
+
+      if (event.key === "ArrowDown") {
+        items[Math.min(idx + 1, items.length - 1)]?.focus();
+      } else if (event.key === "ArrowUp") {
+        if (idx === 0) bookmarkSearch?.focus();
+        else items[idx - 1]?.focus();
+      } else if (event.key === "Home") {
+        items[0]?.focus();
+      } else {
+        items[items.length - 1]?.focus();
+      }
+      return;
+    }
+
+    if (event.key === expandKey) {
+      if (current.classList.contains("folder-toggle")) {
+        const folder = current.closest(".folder");
+        if (!folder) return;
+        event.preventDefault();
+        if (!folder.classList.contains("open")) {
+          current.click();
+        } else {
+          const items = getNavigableBookmarkItems();
+          const next = items[items.indexOf(current) + 1];
+          if (next && folder.contains(next)) next.focus();
+        }
+      } else if (current.classList.contains("bm-section-toggle")) {
+        const section = current.closest(".bm-section");
+        if (!section) return;
+        event.preventDefault();
+        if (current.getAttribute("aria-expanded") === "false") {
+          current.click();
+        } else {
+          const items = getNavigableBookmarkItems();
+          const next = items[items.indexOf(current) + 1];
+          if (next && section.contains(next)) next.focus();
+        }
+      }
+      return;
+    }
+
+    if (event.key === collapseKey) {
+      if (current.classList.contains("folder-toggle")) {
+        const folder = current.closest(".folder");
+        if (!folder) return;
+        event.preventDefault();
+        if (folder.classList.contains("open")) {
+          current.click();
+        } else {
+          const parentToggle =
+            folder.parentElement?.closest(".folder")?.querySelector(":scope > .folder-row > .folder-toggle") ||
+            folder.closest(".bm-section")?.querySelector(":scope > .bm-section-header .bm-section-toggle");
+          parentToggle?.focus();
+        }
+      } else if (current.classList.contains("bm-section-toggle")) {
+        if (current.getAttribute("aria-expanded") === "true") {
+          event.preventDefault();
+          current.click();
+        }
+      } else if (current.matches("li[data-url] > a")) {
+        event.preventDefault();
+        const parentToggle =
+          current.closest(".folder")?.querySelector(":scope > .folder-row > .folder-toggle") ||
+          current.closest(".bm-section")?.querySelector(":scope > .bm-section-header .bm-section-toggle");
+        parentToggle?.focus();
+      }
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    const promptModal = document.getElementById("prompt-modal-container");
+    if (promptModal?.style.display === "flex") return;
+    if (editBookmarkModalBackdrop?.classList.contains("open")) return;
+    if (document.getElementById("importBookmarksModalBackdrop")?.classList.contains("open")) return;
+    if (document.getElementById("settingsPanel")?.classList.contains("open")) return;
+
+    const searchShortcut = window.frostMarkShortcuts?.search || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
+    const isSlash = event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey;
+    const isSearchShortcut = matchesShortcut(event, searchShortcut);
+    const isArrowNav =
+      (event.key === "ArrowDown" || event.key === "ArrowUp") &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey;
+
+    if (isArrowNav) {
+      const target = event.target;
+      const inList = target instanceof HTMLElement && bookmarkList?.contains(target);
+      const inInput =
+        target instanceof HTMLElement &&
+        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
+      if (!inList && !inInput && !target?.closest?.(".bookmark-menu.open, #bookmarkMenu.open")) {
+        const items = getNavigableBookmarkItems();
+        if (items.length) {
+          event.preventDefault();
+          (event.key === "ArrowUp" ? items[items.length - 1] : items[0]).focus();
+        }
+      }
+      return;
+    }
+
+    if (!isSlash && !isSearchShortcut) return;
+
+    if (isSlash || isAltOnlyShortcut(searchShortcut)) {
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)
+      ) {
+        return;
+      }
+    }
+
+    event.preventDefault();
+    bookmarkSearch.focus({ preventScroll: true });
+    bookmarkSearch.select();
   });
 
   // ---- Sort & View Controls ----

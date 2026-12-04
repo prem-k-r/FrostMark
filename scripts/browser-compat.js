@@ -5,6 +5,58 @@ const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
 const isOpera = navigator.userAgent.includes("OPR/");
 const isChromiumBased = !isFirefox && typeof chrome !== "undefined";
 
+const I18N_FALLBACKS = {
+  addBookmarkHeading: "Add Bookmark",
+  addNewFolder: "Add new folder",
+  addToFavorite: "Add to favorites",
+  backupError: "Could not create backup.",
+  clearAllReadConfirm: "Remove $1 read item(s) from your reading list?",
+  createFolderError: "Could not create folder.",
+  deleteBookmark: 'Delete "$1"?',
+  deleteBookmarkFolder: 'Delete folder "$1" and its $2 bookmark(s)?',
+  editBookmarkHeading: "Edit Bookmark",
+  editBookmarkNameLabel: "Bookmark Name",
+  emptyBookmarks: "No bookmarks found.",
+  expandCollapseAria: "Expand or collapse",
+  exportBookmarksError: "Could not export bookmarks.",
+  exportReadingListError: "Could not export reading list.",
+  favoriteBookmarks: "Favorites",
+  folderNameLabel: "Folder Name",
+  foldersSection: "Folders",
+  historySection: "History",
+  historyUnsupported: "History permission was denied or is unsupported in this browser.",
+  importBookmarksInvalid: "No valid bookmarks found in this HTML file.",
+  importBookmarksSuccess: "Imported $1 bookmark(s) and $2 folder(s).",
+  importBookmarksSuccessWithSkipped: "Imported $1 bookmark(s) and $2 folder(s) ($3 duplicate(s) skipped).",
+  importReadingListInvalid: "Invalid reading list file.",
+  importReadingListSuccess: "Imported $1 reading list item(s).",
+  importReadingListSuccessWithSkipped: "Imported $1 reading list item(s) ($2 skipped).",
+  invalidBookmarkUrl: "Please enter a valid URL.",
+  markAsRead: "Mark as read",
+  markAsUnread: "Mark as unread",
+  mostVisitedSection: "Most Visited",
+  mostVisitedUnsupported: "Most Visited permission was denied or is unsupported in this browser.",
+  newFolderIn: "New folder in",
+  noText: "No",
+  okText: "OK",
+  readingListRead: "Read",
+  readingListSection: "Reading List",
+  readingListUnread: "Unread",
+  readingListUnsupported: "Reading List is not supported or permission was denied in this browser.",
+  recentlyAddedBookmarks: "Recently Added",
+  removeFromFavorite: "Remove from favorites",
+  renameFolderHeading: "Rename Folder",
+  resetConfirm: "Reset all Frostmark settings to defaults?",
+  restoreInvalid: "Invalid backup file.",
+  restoreSuccess: "Settings restored successfully.",
+  sectionOptionsAria: "Section options",
+  shortcutPressKeys: "Press keys...",
+  untitledFolder: "Untitled folder",
+  wallpaperLoadError: "Could not load or save this image. Please try another file.",
+  wallpaperTooLarge: "Image is too large ($1 MB). Please choose a smaller file (max 6 MB).",
+  yesText: "Yes",
+};
+
 /**
  * Translate a message key using chrome.i18n / browser.i18n.
  */
@@ -15,7 +67,14 @@ function t(key, substitutions) {
   } catch {
     // Fallback if i18n is unavailable
   }
-  return key;
+  const fallback = I18N_FALLBACKS[key];
+  if (!fallback) return key;
+  const subs = Array.isArray(substitutions)
+    ? substitutions
+    : substitutions != null
+      ? [substitutions]
+      : [];
+  return fallback.replace(/\$(\d+)/g, (_, idx) => subs[Number(idx) - 1] ?? "");
 }
 
 /**
@@ -44,14 +103,19 @@ function applyTranslations(root = document) {
 
 const LOCAL_ONLY_KEYS = new Set(["glassCustomBackdrop"]);
 
-function areaCall(area, method, ...args) {
+function areaCallInternal(area, method, throwOnGetError, ...args) {
   const store = extApi?.storage?.[area] || extApi?.storage?.local;
-  if (!store?.[method]) return Promise.resolve(method === "get" ? {} : undefined);
+  if (!store?.[method]) {
+    if (method === "get" && throwOnGetError) {
+      return Promise.reject(new Error("Storage API unavailable"));
+    }
+    return Promise.resolve(method === "get" ? {} : undefined);
+  }
   return new Promise((resolve, reject) => {
     try {
       const maybePromise = store[method](...args, (result) => {
         if (extApi.runtime?.lastError) {
-          if (method === "get") resolve({});
+          if (method === "get" && !throwOnGetError) resolve({});
           else reject(extApi.runtime.lastError);
         } else {
           resolve(result ?? (method === "get" ? {} : undefined));
@@ -59,25 +123,29 @@ function areaCall(area, method, ...args) {
       });
       if (maybePromise && typeof maybePromise.then === "function") {
         maybePromise.then(resolve).catch((err) => {
-          if (method === "get") resolve({});
+          if (method === "get" && !throwOnGetError) resolve({});
           else reject(err);
         });
       }
     } catch (err) {
-      if (method === "get") resolve({});
+      if (method === "get" && !throwOnGetError) resolve({});
       else reject(err);
     }
   });
 }
 
+function areaCall(area, method, ...args) {
+  return areaCallInternal(area, method, false, ...args);
+}
+
 /**
  * Reads keys from chrome.storage.sync (or chrome.storage.local for large wallpaper data).
  */
-async function storageGet(keys) {
+async function storageGet(keys, { throwOnError = false } = {}) {
   if (keys == null) {
     const [syncData, localData] = await Promise.all([
-      areaCall("sync", "get", null),
-      areaCall("local", "get", null),
+      areaCallInternal("sync", "get", throwOnError, null),
+      areaCallInternal("local", "get", throwOnError, null),
     ]);
     return { ...syncData, ...localData };
   }
@@ -87,8 +155,8 @@ async function storageGet(keys) {
   const syncKeys = keyList.filter((k) => !LOCAL_ONLY_KEYS.has(k));
 
   const [syncData, localData] = await Promise.all([
-    syncKeys.length ? areaCall("sync", "get", syncKeys) : Promise.resolve({}),
-    localKeys.length ? areaCall("local", "get", localKeys) : Promise.resolve({}),
+    syncKeys.length ? areaCallInternal("sync", "get", throwOnError, syncKeys) : Promise.resolve({}),
+    localKeys.length ? areaCallInternal("local", "get", throwOnError, localKeys) : Promise.resolve({}),
   ]);
   return { ...syncData, ...localData };
 }
@@ -173,6 +241,127 @@ async function requestOptionalPermission(permissionObj, unsupportedKey) {
   }
 }
 
+const SHORTCUT_SEARCH_KEY = "glassShortcutSearch";
+const SHORTCUT_SETTINGS_KEY = "glassShortcutSettings";
+const DEFAULT_SHORTCUTS = {
+  [SHORTCUT_SEARCH_KEY]: "Mod+K",
+  [SHORTCUT_SETTINGS_KEY]: "Mod+,",
+};
+const isMacPlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
+
+const frostMarkShortcuts = {
+  search: DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY],
+  settings: DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY],
+};
+window.frostMarkShortcuts = frostMarkShortcuts;
+
+function normalizeShortcutKey(key) {
+  if (!key) return "";
+  if (key === " ") return "Space";
+  return key.length === 1 ? key.toUpperCase() : key;
+}
+
+const CODE_TO_KEY = {
+  Comma: ",",
+  Period: ".",
+  Slash: "/",
+  Semicolon: ";",
+  Quote: "'",
+  BracketLeft: "[",
+  BracketRight: "]",
+  Backslash: "\\",
+  Minus: "-",
+  Equal: "=",
+  Backquote: "`",
+  Space: "Space",
+};
+
+function getShortcutKeyFromEvent(event, isAltGr) {
+  if (isAltGr && event.code) {
+    if (/^Key[A-Z]$/.test(event.code)) return event.code.slice(3);
+    if (/^Digit\d$/.test(event.code)) return event.code.slice(5);
+    if (CODE_TO_KEY[event.code]) return CODE_TO_KEY[event.code];
+  }
+  return normalizeShortcutKey(event.key);
+}
+
+function isAltOnlyShortcut(combo) {
+  if (!combo || typeof combo !== "string") return false;
+  const parts = combo.split("+");
+  return parts.includes("Alt") && !parts.includes("Mod");
+}
+
+function eventToShortcut(event) {
+  const key = event.key;
+  if (
+    !key ||
+    key === "Control" ||
+    key === "Meta" ||
+    key === "Shift" ||
+    key === "Alt" ||
+    key === "AltGraph"
+  ) {
+    return null;
+  }
+  const isAltGr = Boolean(event.getModifierState?.("AltGraph"));
+  const hasMod = (event.ctrlKey && !isAltGr) || event.metaKey;
+  const hasAlt = event.altKey || isAltGr;
+  const isFnKey = /^F\d{1,2}$/i.test(key);
+  if (!hasMod && !hasAlt && !isFnKey) return null;
+
+  const parts = [];
+  if (hasMod) parts.push("Mod");
+  if (hasAlt) parts.push("Alt");
+  if (event.shiftKey) parts.push("Shift");
+  parts.push(getShortcutKeyFromEvent(event, isAltGr));
+  return parts.join("+");
+}
+
+function matchesShortcut(event, combo) {
+  if (!combo || typeof combo !== "string") return false;
+  const parts = combo.split("+");
+  const wantKey = parts[parts.length - 1];
+  const wantMod = parts.includes("Mod");
+  const wantAlt = parts.includes("Alt");
+  const wantShift = parts.includes("Shift");
+  const isAltGr = Boolean(event.getModifierState?.("AltGraph"));
+  const hasMod = (event.ctrlKey && !isAltGr) || event.metaKey;
+  const hasAlt = event.altKey || isAltGr;
+  return (
+    hasMod === wantMod &&
+    hasAlt === wantAlt &&
+    event.shiftKey === wantShift &&
+    getShortcutKeyFromEvent(event, isAltGr) === wantKey
+  );
+}
+
+function formatShortcutLabel(combo) {
+  if (!combo || typeof combo !== "string") return "";
+  return combo
+    .split("+")
+    .map((p) => (p === "Mod" ? (isMacPlatform ? "⌘" : "Ctrl") : p))
+    .join("+");
+}
+
+async function initShortcuts() {
+  const data = await storageGet([SHORTCUT_SEARCH_KEY, SHORTCUT_SETTINGS_KEY]);
+  frostMarkShortcuts.search = data[SHORTCUT_SEARCH_KEY] || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
+  frostMarkShortcuts.settings = data[SHORTCUT_SETTINGS_KEY] || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
+}
+
+if (extApi?.storage?.onChanged) {
+  extApi.storage.onChanged.addListener((changes, area) => {
+    if (area !== "sync" && area !== "local") return;
+    if (changes[SHORTCUT_SEARCH_KEY]) {
+      frostMarkShortcuts.search = changes[SHORTCUT_SEARCH_KEY].newValue || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
+    }
+    if (changes[SHORTCUT_SETTINGS_KEY]) {
+      frostMarkShortcuts.settings = changes[SHORTCUT_SETTINGS_KEY].newValue || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   applyTranslations(document);
+  initShortcuts();
 });

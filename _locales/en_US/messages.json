@@ -187,6 +187,9 @@
 	"newFolderIn": {
 		"message": "New folder in"
 	},
+	"createFolderError": {
+		"message": "Could not create folder."
+	},
 	"untitledFolder": {
 		"message": "Untitled folder"
 	},
@@ -254,19 +257,19 @@
 	"accentColorLabel": {
 		"message": "Accent Color"
 	},
-	"colorDefault": {
+	"colorBlue": {
 		"message": "Blue"
 	},
-	"colorCoral": {
+	"colorRose": {
 		"message": "Rose"
 	},
-	"colorApricot": {
+	"colorAmber": {
 		"message": "Amber"
 	},
-	"colorCeladon": {
+	"colorViolet": {
 		"message": "Violet"
 	},
-	"colorVerdigris": {
+	"colorTeal": {
 		"message": "Teal"
 	},
 	"colorCustom": {
@@ -286,6 +289,17 @@
 	},
 	"backdropBlurTitle": {
 		"message": "Background Blur"
+	},
+	"wallpaperTooLarge": {
+		"message": "Image is too large ($size$ MB). Please choose a smaller file (max 6 MB).",
+		"placeholders": {
+			"size": {
+				"content": "$1"
+			}
+		}
+	},
+	"wallpaperLoadError": {
+		"message": "Could not load or save this image. Please try another file."
 	},
 	"showMostVisited": {
 		"message": "Show most visited"
@@ -329,6 +343,18 @@
 	"openInNewTabInfo": {
 		"message": "Open clicked bookmarks in a new tab"
 	},
+	"shortcutSearchTitle": {
+		"message": "Focus search shortcut"
+	},
+	"shortcutSettingsTitle": {
+		"message": "Toggle settings shortcut"
+	},
+	"shortcutPressKeys": {
+		"message": "Press keys..."
+	},
+	"shortcutResetTooltip": {
+		"message": "Reset shortcut"
+	},
 	"dataSectionTitle": {
 		"message": "Backup & Reset"
 	},
@@ -349,6 +375,9 @@
 	},
 	"restoreInvalid": {
 		"message": "Invalid backup file."
+	},
+	"backupError": {
+		"message": "Could not create backup."
 	},
 	"bookmarksImportExportTitle": {
 		"message": "Bookmarks (HTML)"
@@ -411,6 +440,9 @@
 	"importBookmarksInvalid": {
 		"message": "No valid bookmarks found in this HTML file."
 	},
+	"exportBookmarksError": {
+		"message": "Could not export bookmarks."
+	},
 	"readingListImportExportTitle": {
 		"message": "Reading List (JSON)"
 	},
@@ -433,19 +465,11 @@
 			}
 		}
 	},
-	"wallpaperTooLarge": {
-		"message": "Image is too large ($size$ MB). Please choose a smaller file (max 6 MB).",
-		"placeholders": {
-			"size": {
-				"content": "$1"
-			}
-		}
-	},
-	"wallpaperLoadError": {
-		"message": "Could not load or save this image. Please try another file."
-	},
 	"importReadingListInvalid": {
 		"message": "Invalid reading list file."
+	},
+	"exportReadingListError": {
+		"message": "Could not export reading list."
 	},
 	"okText": {
 		"message": "OK"

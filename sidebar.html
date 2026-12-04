@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="extName">Frostmark</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="icons/icon128.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/icon48.png">
   <link rel="stylesheet" href="styles/glass.css">
   <link rel="stylesheet" href="styles/sidebar.css">
 
@@ -15,7 +17,7 @@
   <script defer src="scripts/settings.js"></script>
 </head>
 
-<body data-theme="light" data-resolved-theme="light" data-accent="verdigris" data-backdrop="mesh">
+<body data-theme="light" data-resolved-theme="light" data-accent="teal" data-backdrop="mesh">
   <!-- SVG Icon Sprite -->
   <svg id="bookmarkIconSprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
     style="position: absolute; width: 0; height: 0; overflow: hidden;">
@@ -726,17 +728,16 @@
                 </div>
               </div>
               <div class="accent-swatches" id="accentSwatches" role="radiogroup" data-i18n-aria="accentColorLabel">
-                <button type="button" class="accent-swatch" data-accent="default" style="--swatch-color: #2563eb;"
-                  data-i18n-title="colorDefault" data-i18n-aria="colorDefault"></button>
-                <button type="button" class="accent-swatch" data-accent="coral" style="--swatch-color: #f43f5e;"
-                  data-i18n-title="colorCoral" data-i18n-aria="colorCoral"></button>
-                <button type="button" class="accent-swatch" data-accent="apricot" style="--swatch-color: #f59e0b;"
-                  data-i18n-title="colorApricot" data-i18n-aria="colorApricot"></button>
-                <button type="button" class="accent-swatch" data-accent="celadon" style="--swatch-color: #8b5cf6;"
-                  data-i18n-title="colorCeladon" data-i18n-aria="colorCeladon"></button>
-                <button type="button" class="accent-swatch active" data-accent="verdigris"
-                  style="--swatch-color: #14b8a6;" data-i18n-title="colorVerdigris"
-                  data-i18n-aria="colorVerdigris"></button>
+                <button type="button" class="accent-swatch" data-accent="blue" style="--swatch-color: #2563eb;"
+                  data-i18n-title="colorBlue" data-i18n-aria="colorBlue"></button>
+                <button type="button" class="accent-swatch" data-accent="rose" style="--swatch-color: #f43f5e;"
+                  data-i18n-title="colorRose" data-i18n-aria="colorRose"></button>
+                <button type="button" class="accent-swatch" data-accent="amber" style="--swatch-color: #f59e0b;"
+                  data-i18n-title="colorAmber" data-i18n-aria="colorAmber"></button>
+                <button type="button" class="accent-swatch" data-accent="violet" style="--swatch-color: #8b5cf6;"
+                  data-i18n-title="colorViolet" data-i18n-aria="colorViolet"></button>
+                <button type="button" class="accent-swatch active" data-accent="teal" style="--swatch-color: #14b8a6;"
+                  data-i18n-title="colorTeal" data-i18n-aria="colorTeal"></button>
                 <label class="accent-swatch accent-swatch-custom" id="customAccentSwatch" data-accent="custom"
                   data-i18n-title="colorCustom" data-i18n-aria="colorCustom">
                   <input type="color" id="accentColorPicker" value="#14b8a6" />
@@ -768,7 +769,9 @@
                     <use href="#bmi-delete"></use>
                   </svg>
                 </button>
-                <input type="file" id="backdropFileInput" accept="image/*" hidden>
+                <input type="file" id="backdropFileInput"
+                  accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/avif,image/bmp"
+                  hidden>
               </div>
               <div class="backdrop-blur-collapse" id="backdropBlurCollapse">
                 <div class="backdrop-blur-collapse-inner">
@@ -944,6 +947,46 @@
                     data-i18n-aria="historySearchCount" aria-label="History search count">
                   <button class="bm-history-search-plus" type="button" data-i18n-aria="increase"
                     aria-label="Increase">+</button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <svg class="setting-icon setting-icon-search" viewBox="0 0 520 520" aria-hidden="true">
+                  <use href="#bmi-search"></use>
+                </svg>
+                <div class="setting-texts">
+                  <div class="setting-title" data-i18n="shortcutSearchTitle">Focus search shortcut</div>
+                </div>
+                <div class="glass-shortcut-actions">
+                  <button type="button" id="shortcutSearchBtn" class="glass-shortcut-btn"
+                    data-shortcut-key="glassShortcutSearch">Ctrl+K</button>
+                  <button type="button" class="glass-icon-btn glass-surface glass-shortcut-reset"
+                    data-reset-shortcut="glassShortcutSearch" data-i18n-title="shortcutResetTooltip"
+                    data-i18n-aria="shortcutResetTooltip" title="Reset shortcut" aria-label="Reset shortcut">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-reset"></use>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#bmi-settings"></use>
+                </svg>
+                <div class="setting-texts">
+                  <div class="setting-title" data-i18n="shortcutSettingsTitle">Toggle settings shortcut</div>
+                </div>
+                <div class="glass-shortcut-actions">
+                  <button type="button" id="shortcutSettingsBtn" class="glass-shortcut-btn"
+                    data-shortcut-key="glassShortcutSettings">Ctrl+,</button>
+                  <button type="button" class="glass-icon-btn glass-surface glass-shortcut-reset"
+                    data-reset-shortcut="glassShortcutSettings" data-i18n-title="shortcutResetTooltip"
+                    data-i18n-aria="shortcutResetTooltip" title="Reset shortcut" aria-label="Reset shortcut">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#bmi-reset"></use>
+                    </svg>
+                  </button>
                 </div>
               </div>
             </div>

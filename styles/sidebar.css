@@ -1228,6 +1228,7 @@ body[data-backdrop="custom"]::before {
 		inset 1.5px 2px 0 -0.5px rgba(255, 255, 255, 0.9),
 		inset -1px -1px 2px rgba(0, 0, 0, 0.12),
 		0 2px 6px rgba(0, 0, 0, 0.26);
+	transform: scale(0.78);
 	transition: transform 0.22s var(--md-motion-ease);
 }
 
@@ -1256,7 +1257,7 @@ body[data-backdrop="custom"]::before {
 }
 
 .switch input:checked + .toggle::before {
-	transform: translateX(20px);
+	transform: translateX(20px) scale(1);
 }
 
 .switch input:focus-visible + .toggle {
@@ -1364,6 +1365,66 @@ body[data-backdrop="custom"]::before {
 .bookmark-stepper input[type="number"]:disabled {
 	opacity: 0.4;
 	pointer-events: none;
+}
+
+.glass-shortcut-actions {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.glass-shortcut-reset {
+	width: 30px;
+	height: 30px;
+}
+
+.glass-shortcut-reset svg {
+	width: 15px;
+	height: 15px;
+}
+
+.glass-shortcut-reset:disabled {
+	opacity: 0.35;
+	pointer-events: none;
+}
+
+.glass-shortcut-btn {
+	flex: none;
+	min-width: 72px;
+	padding: 6px 12px;
+	border: none;
+	border-radius: 12px;
+	font-family: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--c-content);
+	background-color: color-mix(in srgb, var(--c-glass) 16%, transparent);
+	backdrop-filter: blur(8px) saturate(var(--saturation));
+	-webkit-backdrop-filter: blur(8px) saturate(var(--saturation));
+	box-shadow: var(--glass-shadow);
+	cursor: pointer;
+	transition:
+		background-color 0.18s ease,
+		box-shadow 0.18s ease,
+		color 0.18s ease,
+		transform 0.14s ease;
+}
+
+.glass-shortcut-btn:hover {
+	background-color: color-mix(in srgb, var(--c-glass) 26%, transparent);
+}
+
+.glass-shortcut-btn:active {
+	transform: scale(0.96);
+}
+
+.glass-shortcut-btn[data-recording="true"] {
+	color: var(--c-action);
+	background-color: color-mix(in srgb, var(--c-action) 16%, transparent);
+	box-shadow:
+		inset 0 0 0 1.5px var(--c-action),
+		0 2px 10px color-mix(in srgb, var(--c-action) 25%, transparent);
 }
 
 /* Edit / Add Bookmark Modal */
@@ -1630,6 +1691,7 @@ body[data-backdrop="custom"]::before {
 
 .folder-select-field .folder-dropdown-btn + label {
 	top: -16px;
+	transform: translateY(0);
 	inset-inline-start: 8px;
 	font-size: 0.74rem;
 	opacity: 0.9;
@@ -1660,6 +1722,10 @@ body[data-backdrop="custom"]::before {
 		opacity 0.15s ease,
 		transform 0.18s var(--md-motion-ease),
 		visibility 0s linear 0.18s;
+}
+
+.folder-dropdown-menu:empty {
+	display: none;
 }
 
 .folder-select-field.open .folder-dropdown-menu {
@@ -1744,7 +1810,8 @@ body[data-backdrop="custom"]::before {
 .floating-label-field label {
 	position: absolute;
 	inset-inline-start: 12px;
-	top: 12px;
+	top: 50%;
+	transform: translateY(-50%);
 	padding: 0 4px;
 	color: var(--c-content);
 	opacity: 0.6;
@@ -1752,6 +1819,7 @@ body[data-backdrop="custom"]::before {
 	pointer-events: none;
 	transition:
 		top 0.2s ease,
+		transform 0.2s ease,
 		font-size 0.2s ease,
 		color 0.2s ease,
 		opacity 0.2s ease;
@@ -1761,6 +1829,7 @@ body[data-backdrop="custom"]::before {
 .floating-label-field input:not(:placeholder-shown) + label,
 .floating-label-field select + label {
 	top: -16px;
+	transform: translateY(0);
 	inset-inline-start: 8px;
 	font-size: 0.74rem;
 	opacity: 0.9;
@@ -1825,6 +1894,7 @@ body[data-backdrop="custom"]::before {
 .new-folder {
 	display: grid;
 	grid-template-rows: 0fr;
+	margin: 0 -10px;
 	visibility: hidden;
 	opacity: 0;
 	transition:
@@ -1848,8 +1918,13 @@ body[data-backdrop="custom"]::before {
 	overflow: hidden;
 }
 
+.new-folder.open .new-folder-inner {
+	overflow: visible;
+	transition: overflow 0s linear 0.25s;
+}
+
 .new-folder-content {
-	padding-top: 14px;
+	padding: 14px 10px 0;
 }
 
 .new-folder-hint {
@@ -1881,7 +1956,7 @@ body[data-backdrop="custom"]::before {
 	line-height: 1.2;
 	text-align: center;
 	cursor: pointer;
-	backdrop-filter: blur(8px) saturate(var(--saturation));
+	backdrop-filter: blur(8px) url(#switcher) saturate(var(--saturation));
 	-webkit-backdrop-filter: blur(8px) saturate(var(--saturation));
 	transition:
 		opacity 0.18s ease,
@@ -1963,10 +2038,10 @@ body[data-backdrop="custom"]::before {
 }
 
 .accent-swatch.active {
+	transform: scale(0.92);
 	box-shadow:
 		0 0 0 2px var(--c-bg),
-		0 0 0 4px var(--c-content),
-		inset 1.5px 2px 0 -1px rgba(255, 255, 255, 0.75);
+		0 0 0 4px var(--c-content);
 }
 
 .accent-swatch-custom {
@@ -2182,13 +2257,13 @@ body[data-backdrop="custom"] .settings-panel::before {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 2px 14px;
+	padding: 6px 14px;
 	cursor: pointer;
 	transition: padding-bottom 0.26s var(--md-motion-ease);
 }
 
 .section-card.expanded .section-header {
-	padding-bottom: 10px;
+	padding-bottom: 9px;
 }
 
 .section-title {
@@ -2339,6 +2414,10 @@ body[data-backdrop="custom"] .settings-panel::before {
 	stroke-linejoin: round;
 }
 
+.setting-icon.setting-icon-search {
+	transform: translateY(1px) scale(0.9);
+}
+
 .setting-title {
 	font-size: 0.88rem;
 	font-weight: 600;
@@ -2425,7 +2504,9 @@ body[data-backdrop="custom"] .backdrop-blur-collapse-inner {
 	height: 8px;
 	margin-bottom: 4px;
 	border-radius: 99em;
-	background: color-mix(in srgb, var(--c-glass) 22%, transparent);
+	background: color-mix(in srgb, var(--c-glass) 12%, transparent);
+	backdrop-filter: blur(4px) saturate(var(--saturation));
+	-webkit-backdrop-filter: blur(4px) saturate(var(--saturation));
 	box-shadow: var(--glass-shadow);
 	outline: none;
 	cursor: pointer;

@@ -187,6 +187,9 @@
 	"newFolderIn": {
 		"message": "नया फ़ोल्डर इसमें"
 	},
+	"createFolderError": {
+		"message": "फ़ोल्डर बनाया नहीं जा सका।"
+	},
 	"untitledFolder": {
 		"message": "शीर्षकहीन फ़ोल्डर"
 	},
@@ -254,19 +257,19 @@
 	"accentColorLabel": {
 		"message": "एक्सेंट रंग"
 	},
-	"colorDefault": {
+	"colorBlue": {
 		"message": "नीला"
 	},
-	"colorCoral": {
+	"colorRose": {
 		"message": "गुलाबी"
 	},
-	"colorApricot": {
+	"colorAmber": {
 		"message": "एम्बर"
 	},
-	"colorCeladon": {
+	"colorViolet": {
 		"message": "बैंगनी"
 	},
-	"colorVerdigris": {
+	"colorTeal": {
 		"message": "टील"
 	},
 	"colorCustom": {
@@ -286,6 +289,17 @@
 	},
 	"backdropBlurTitle": {
 		"message": "पृष्ठभूमि ब्लर"
+	},
+	"wallpaperTooLarge": {
+		"message": "छवि बहुत बड़ी है ($size$ MB)। कृपया छोटी फ़ाइल चुनें (अधिकतम 6 MB)।",
+		"placeholders": {
+			"size": {
+				"content": "$1"
+			}
+		}
+	},
+	"wallpaperLoadError": {
+		"message": "इस छवि को लोड या सहेजा नहीं जा सका। कृपया कोई अन्य फ़ाइल आज़माएं।"
 	},
 	"showMostVisited": {
 		"message": "सर्वाधिक देखे गए दिखाएं"
@@ -329,6 +343,18 @@
 	"openInNewTabInfo": {
 		"message": "क्लिक किए गए बुकमार्क को नए टैब में खोलें"
 	},
+	"shortcutSearchTitle": {
+		"message": "खोज शॉर्टकट"
+	},
+	"shortcutSettingsTitle": {
+		"message": "सेटिंग्स शॉर्टकट"
+	},
+	"shortcutPressKeys": {
+		"message": "कुंजियाँ दबाएँ..."
+	},
+	"shortcutResetTooltip": {
+		"message": "शॉर्टकट रीसेट करें"
+	},
 	"dataSectionTitle": {
 		"message": "बैकअप और रीसेट"
 	},
@@ -349,6 +375,9 @@
 	},
 	"restoreInvalid": {
 		"message": "अमान्य बैकअप फ़ाइल।"
+	},
+	"backupError": {
+		"message": "बैकअप बनाया नहीं जा सका।"
 	},
 	"bookmarksImportExportTitle": {
 		"message": "बुकमार्क (HTML)"
@@ -411,6 +440,9 @@
 	"importBookmarksInvalid": {
 		"message": "इस HTML फ़ाइल में कोई मान्य बुकमार्क नहीं मिला।"
 	},
+	"exportBookmarksError": {
+		"message": "बुकमार्क निर्यात नहीं किए जा सके।"
+	},
 	"readingListImportExportTitle": {
 		"message": "पठन सूची (JSON)"
 	},
@@ -433,19 +465,11 @@
 			}
 		}
 	},
-	"wallpaperTooLarge": {
-		"message": "छवि बहुत बड़ी है ($size$ MB)। कृपया छोटी फ़ाइल चुनें (अधिकतम 6 MB)।",
-		"placeholders": {
-			"size": {
-				"content": "$1"
-			}
-		}
-	},
-	"wallpaperLoadError": {
-		"message": "इस छवि को लोड या सहेजा नहीं जा सका। कृपया कोई अन्य फ़ाइल आज़माएं।"
-	},
 	"importReadingListInvalid": {
 		"message": "अमान्य पठन सूची फ़ाइल।"
+	},
+	"exportReadingListError": {
+		"message": "पठन सूची निर्यात नहीं की जा सकी।"
 	},
 	"okText": {
 		"message": "ठीक है"

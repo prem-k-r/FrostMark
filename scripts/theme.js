@@ -9,7 +9,7 @@
   const BACKDROP_BLUR_KEY = "glassBackdropBlur";
 
   const VALID_THEMES = ["light", "dark", "system"];
-  const VALID_ACCENTS = ["default", "coral", "apricot", "celadon", "verdigris", "custom"];
+  const VALID_ACCENTS = ["blue", "rose", "amber", "violet", "teal", "custom"];
 
   const switcher = document.getElementById("themeSwitcher");
   const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -47,7 +47,7 @@
   }
 
   function applyAccent(accent, customColor) {
-    const chosen = VALID_ACCENTS.includes(accent) ? accent : "verdigris";
+    const chosen = VALID_ACCENTS.includes(accent) ? accent : "teal";
     document.body.dataset.accent = chosen;
 
     const customSwatch = document.getElementById("customAccentSwatch");
@@ -134,7 +134,7 @@
       }
     }
 
-    const savedAccent = VALID_ACCENTS.includes(data[ACCENT_KEY]) ? data[ACCENT_KEY] : "verdigris";
+    const savedAccent = VALID_ACCENTS.includes(data[ACCENT_KEY]) ? data[ACCENT_KEY] : "teal";
     applyAccent(savedAccent, data[CUSTOM_ACCENT_KEY]);
 
     const savedBackdrop = data[BACKDROP_KEY] || "mesh";
@@ -150,7 +150,7 @@
       }
       if (changes[ACCENT_KEY] || changes[CUSTOM_ACCENT_KEY]) {
         storageGet([ACCENT_KEY, CUSTOM_ACCENT_KEY]).then((data) => {
-          applyAccent(data[ACCENT_KEY] || "verdigris", data[CUSTOM_ACCENT_KEY]);
+          applyAccent(data[ACCENT_KEY] || "teal", data[CUSTOM_ACCENT_KEY]);
         });
       }
       if (changes[BACKDROP_KEY] || changes[CUSTOM_BACKDROP_KEY]) {

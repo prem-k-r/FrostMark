@@ -21,6 +21,9 @@
   const settingsShowHistory = document.getElementById("settingsShowHistory");
   const settingsShowFolderCount = document.getElementById("settingsShowFolderCount");
   const settingsShowMostVisited = document.getElementById("settingsShowMostVisited");
+  const shortcutSearchBtn = document.getElementById("shortcutSearchBtn");
+  const shortcutSettingsBtn = document.getElementById("shortcutSettingsBtn");
+  let recordingShortcutBtn = null;
 
   // Backup & Reset
   const backupBtn = document.getElementById("backupBtn");
@@ -42,7 +45,31 @@
     closeSettingsBtn.focus({ preventScroll: true });
   }
 
+  function stopShortcutRecording() {
+    if (!recordingShortcutBtn) return;
+    delete recordingShortcutBtn.dataset.recording;
+    recordingShortcutBtn = null;
+    syncShortcutButtons();
+  }
+
+  function syncShortcutButtons() {
+    const searchVal = window.frostMarkShortcuts?.search || DEFAULT_SHORTCUTS[SHORTCUT_SEARCH_KEY];
+    const settingsVal = window.frostMarkShortcuts?.settings || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
+    if (shortcutSearchBtn && shortcutSearchBtn !== recordingShortcutBtn) {
+      shortcutSearchBtn.textContent = formatShortcutLabel(searchVal);
+    }
+    if (shortcutSettingsBtn && shortcutSettingsBtn !== recordingShortcutBtn) {
+      shortcutSettingsBtn.textContent = formatShortcutLabel(settingsVal);
+    }
+    settingsPanel.querySelectorAll("[data-reset-shortcut]").forEach((btn) => {
+      const keyName = btn.dataset.resetShortcut;
+      const cur = keyName === SHORTCUT_SEARCH_KEY ? searchVal : settingsVal;
+      btn.disabled = cur === DEFAULT_SHORTCUTS[keyName];
+    });
+  }
+
   function closeSettings() {
+    stopShortcutRecording();
     settingsPanel.classList.remove("open");
     settingsPanel.setAttribute("aria-hidden", "true");
     openSettingsBtn.focus({ preventScroll: true });
@@ -50,14 +77,17 @@
 
   function syncSettingsUI() {
     const bm = window.frostMarkBookmarks;
-    if (!bm) return;
-    openInNewTabCheckbox.checked = bm.state.openInNewTab;
-    settingsShowFavorites.checked = bm.state.showFavorites;
-    settingsShowRecent.checked = bm.state.showRecent;
-    settingsShowReadingList.checked = bm.state.showReadingList;
-    if (settingsShowHistory) settingsShowHistory.checked = bm.state.showHistory;
-    settingsShowFolderCount.checked = bm.state.showFolderCount;
-    if (settingsShowMostVisited) settingsShowMostVisited.checked = bm.state.showMostVisited;
+    if (bm) {
+      openInNewTabCheckbox.checked = bm.state.openInNewTab;
+      settingsShowFavorites.checked = bm.state.showFavorites;
+      settingsShowRecent.checked = bm.state.showRecent;
+      settingsShowReadingList.checked = bm.state.showReadingList;
+      if (settingsShowHistory) settingsShowHistory.checked = bm.state.showHistory;
+      settingsShowFolderCount.checked = bm.state.showFolderCount;
+      if (settingsShowMostVisited) settingsShowMostVisited.checked = bm.state.showMostVisited;
+    }
+
+    syncShortcutButtons();
 
     if (!isChromiumBased || isOpera) {
       if (settingsShowReadingListRow) settingsShowReadingListRow.style.display = "none";
@@ -65,13 +95,99 @@
     }
   }
 
+  [shortcutSearchBtn, shortcutSettingsBtn].forEach((btn) => {
+    btn?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (recordingShortcutBtn === btn) {
+        stopShortcutRecording();
+        return;
+      }
+      stopShortcutRecording();
+      recordingShortcutBtn = btn;
+      btn.dataset.recording = "true";
+      btn.textContent = t("shortcutPressKeys");
+    });
+  });
+
+  settingsPanel.querySelectorAll("[data-reset-shortcut]").forEach((btn) => {
+    btn.addEventListener("click", async (event) => {
+      event.stopPropagation();
+      const keyName = btn.dataset.resetShortcut;
+      const def = DEFAULT_SHORTCUTS[keyName];
+      if (!def) return;
+      if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = def;
+      else if (keyName === SHORTCUT_SETTINGS_KEY) window.frostMarkShortcuts.settings = def;
+      stopShortcutRecording();
+      syncShortcutButtons();
+      await storageSet({ [keyName]: def });
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (recordingShortcutBtn && !recordingShortcutBtn.contains(event.target)) {
+      stopShortcutRecording();
+    }
+  });
+
   openSettingsBtn.addEventListener("click", openSettings);
   closeSettingsBtn.addEventListener("click", closeSettings);
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
+  document.addEventListener("keydown", async (event) => {
     const promptModal = document.getElementById("prompt-modal-container");
     if (promptModal?.style.display === "flex") return;
+
+    if (recordingShortcutBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.key === "Escape") {
+        stopShortcutRecording();
+        return;
+      }
+      const keyName = recordingShortcutBtn.dataset.shortcutKey;
+      if (!keyName) return;
+
+      if (event.key === "Backspace" || event.key === "Delete") {
+        const def = DEFAULT_SHORTCUTS[keyName];
+        if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = def;
+        else window.frostMarkShortcuts.settings = def;
+        stopShortcutRecording();
+        await storageSet({ [keyName]: def });
+        return;
+      }
+
+      const combo = eventToShortcut(event);
+      if (!combo) return;
+      if (keyName === SHORTCUT_SEARCH_KEY) window.frostMarkShortcuts.search = combo;
+      else window.frostMarkShortcuts.settings = combo;
+      stopShortcutRecording();
+      await storageSet({ [keyName]: combo });
+      return;
+    }
+
+    const settingsShortcut =
+      window.frostMarkShortcuts?.settings || DEFAULT_SHORTCUTS[SHORTCUT_SETTINGS_KEY];
+    if (matchesShortcut(event, settingsShortcut)) {
+      if (document.getElementById("editBookmarkModalBackdrop")?.classList.contains("open")) return;
+      if (importBookmarksModalBackdrop?.classList.contains("open")) return;
+      if (isAltOnlyShortcut(settingsShortcut)) {
+        const target = event.target;
+        if (
+          target instanceof HTMLElement &&
+          (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)
+        ) {
+          return;
+        }
+      }
+      event.preventDefault();
+      if (settingsPanel.classList.contains("open")) {
+        closeSettings();
+      } else {
+        openSettings();
+      }
+      return;
+    }
+
+    if (event.key !== "Escape") return;
     if (importBookmarksModalBackdrop?.classList.contains("open")) {
       event.preventDefault();
       closeImportBookmarksModal(null);
@@ -344,20 +460,25 @@
 
   // Backup & Restore
   backupBtn.addEventListener("click", async () => {
-    const allData = await storageGet(null);
-    const payload = {
-      app: "Frostmark",
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      data: allData,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `frostmark-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    try {
+      const allData = await storageGet(null, { throwOnError: true });
+      const payload = {
+        app: "Frostmark",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: allData,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `frostmark-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Backup failed:", err);
+      await alertPrompt(t("backupError"));
+    }
   });
 
   restoreBtn.addEventListener("click", () => restoreFileInput.click());
@@ -392,6 +513,7 @@
         await storageSet(data);
         await window.frostMarkTheme.initThemeAndBackdrop();
         await window.frostMarkBookmarks.initBookmarks();
+        await initShortcuts();
         syncSettingsUI();
         await alertPrompt(t("restoreSuccess"));
       } catch {
@@ -403,15 +525,20 @@
 
   // Independent Reading List Export & Import (JSON)
   exportReadingListBtn?.addEventListener("click", async () => {
-    const json = await window.frostMarkBookmarks.exportReadingListJson();
-    if (!json) return;
-    const blob = new Blob([json], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `frostmark-reading-list-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    try {
+      const json = await window.frostMarkBookmarks.exportReadingListJson();
+      if (!json) return;
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `frostmark-reading-list-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Export reading list failed:", err);
+      await alertPrompt(t("exportReadingListError"));
+    }
   });
 
   importReadingListBtn?.addEventListener("click", () => importReadingListInput?.click());
@@ -448,19 +575,25 @@
     await storageClear();
     await window.frostMarkTheme.initThemeAndBackdrop();
     await window.frostMarkBookmarks.initBookmarks();
+    await initShortcuts();
     syncSettingsUI();
   });
 
   // Export & Import Bookmarks (HTML)
   exportBookmarksBtn?.addEventListener("click", async () => {
-    const html = await window.frostMarkBookmarks.exportBookmarksHtml();
-    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `frostmark-bookmarks-${new Date().toISOString().slice(0, 10)}.html`;
-    a.click();
-    URL.revokeObjectURL(url);
+    try {
+      const html = await window.frostMarkBookmarks.exportBookmarksHtml();
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `frostmark-bookmarks-${new Date().toISOString().slice(0, 10)}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Export bookmarks failed:", err);
+      await alertPrompt(t("exportBookmarksError"));
+    }
   });
 
   const importBookmarksModalBackdrop = document.getElementById("importBookmarksModalBackdrop");

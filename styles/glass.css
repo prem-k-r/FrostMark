@@ -114,43 +114,43 @@ body[data-resolved-theme="dark"] {
 }
 
 /* Accent Color Options */
-body[data-accent="default"] {
+body[data-accent="blue"] {
 	--c-action: #2563eb;
 	--c-action-text: #ffffff;
 }
-body[data-resolved-theme="dark"][data-accent="default"] {
+body[data-resolved-theme="dark"][data-accent="blue"] {
 	--c-action: #38bdf8;
 	--c-action-text: #0b1920;
 }
 
-body[data-accent="coral"] {
+body[data-accent="rose"] {
 	--c-action: #f43f5e;
 	--c-action-text: #ffffff;
 }
-body[data-resolved-theme="dark"][data-accent="coral"] {
+body[data-resolved-theme="dark"][data-accent="rose"] {
 	--c-action: #fb7185;
 	--c-action-text: #2a0a10;
 }
 
-body[data-accent="apricot"] {
+body[data-accent="amber"] {
 	--c-action: #f59e0b;
 	--c-action-text: #1f1400;
 }
 
-body[data-accent="celadon"] {
+body[data-accent="violet"] {
 	--c-action: #8b5cf6;
 	--c-action-text: #ffffff;
 }
-body[data-resolved-theme="dark"][data-accent="celadon"] {
+body[data-resolved-theme="dark"][data-accent="violet"] {
 	--c-action: #a78bfa;
 	--c-action-text: #160d2b;
 }
 
-body[data-accent="verdigris"] {
+body[data-accent="teal"] {
 	--c-action: #14b8a6;
 	--c-action-text: #ffffff;
 }
-body[data-resolved-theme="dark"][data-accent="verdigris"] {
+body[data-resolved-theme="dark"][data-accent="teal"] {
 	--c-action: #2dd4bf;
 	--c-action-text: #0b1c1b;
 }

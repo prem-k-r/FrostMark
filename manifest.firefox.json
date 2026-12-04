@@ -1,7 +1,7 @@
 {
 	"manifest_version": 2,
 	"name": "__MSG_extName__",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"author": "Prem",
 	"description": "__MSG_extDescription__",
 	"default_locale": "en",
@@ -43,7 +43,7 @@
 	},
 	"browser_specific_settings": {
 		"gecko": {
-			"id": "frostmark@frostmark.ext",
+			"id": "frostmark@pi.q",
 			"strict_min_version": "109.0"
 		}
 	}
