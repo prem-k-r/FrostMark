@@ -13,7 +13,7 @@ A glass-themed bookmarks sidebar extension for Chromium and Firefox-based browse
 - **Sidebar-first Design**: Built for browser side panels.
 - **Semi-liquid Glass UI**: Light, Dark, and System themes with custom image backgrounds.
 - **Bookmarks & Sections**:
-  - **Favorites** with manual reordering
+  - **Favorites** with manual and drag-and-drop reordering
   - **Recently Added** with configurable item count
   - **Most Visited** with optional `topSites` permission and configurable item count
   - **Reading List** on Chromium with optional `readingList` permission
@@ -23,6 +23,7 @@ A glass-themed bookmarks sidebar extension for Chromium and Firefox-based browse
   - Instant search across bookmarks and folders
   - Grid and List views
   - Multiple sorting options: Browser Order, A–Z, Z–A, Old–New, and New–Old
+  - Drag-and-drop reordering for Favorites (in any sort view) and for bookmarks/folders (in Browser Order view, within or across folders)
   - Add, edit, and delete bookmarks
   - Create, rename, and delete folders
   - Right-click context menu actions to add pages and links to bookmarks

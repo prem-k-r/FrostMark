@@ -258,6 +258,20 @@
     ["onCreated", "onRemoved", "onChanged", "onMoved"].forEach((eventName) => {
       bookmarksAPI[eventName]?.addListener(scheduleBookmarkSync);
     });
+    extApi?.storage?.onChanged?.addListener((changes) => {
+      if (!changes[KEYS.FAVORITES]) return;
+      const next = Array.isArray(changes[KEYS.FAVORITES].newValue)
+        ? changes[KEYS.FAVORITES].newValue.map(String)
+        : [];
+      if (
+        next.length === state.favoriteIds.length &&
+        next.every((id, index) => id === state.favoriteIds[index])
+      ) {
+        return;
+      }
+      state.favoriteIds = next;
+      scheduleBookmarkSync();
+    });
     listenersAttached = true;
   }
 
@@ -1673,6 +1687,7 @@
     }
 
     updateFoldersChevron();
+    updateDraggableState();
     bookmarkSearchClearButton.style.display = term ? "inline-flex" : "none";
   }
 
@@ -2027,6 +2042,7 @@
     item.dataset.key = key;
     item.dataset.title = node.title || "";
     item.dataset.search = (node.title || "").toLowerCase();
+    if (node.parentId != null) item.dataset.parentId = String(node.parentId);
 
     const row = document.createElement("div");
     row.className = "folder-row";
@@ -2070,11 +2086,13 @@
 
     const link = document.createElement("a");
     link.href = node.url;
+    link.draggable = false;
     link.title = node.title ? `${node.title}\n${node.url}` : node.url;
 
     const favicon = document.createElement("img");
     favicon.loading = "lazy";
     favicon.decoding = "async";
+    favicon.draggable = false;
     setBookmarkFavicon(favicon, node.url);
     favicon.classList.add("favicon");
     favicon.alt = "";
@@ -2172,6 +2190,218 @@
       parentId: bookmarkItem.dataset.parentId,
     });
   });
+
+  // ---- Drag & Drop Reordering (Browser Order) ----
+  let dragState = null;
+  let activeDropIndicator = null;
+
+  function isSectionReorderEnabled(section) {
+    if (bookmarkSearch?.value.trim()) return false;
+    if (section === "favorites") return true;
+    if (section === "folders") return state.sortMethod === "default";
+    return false;
+  }
+
+  function isDraggableItem(li) {
+    if (!li) return false;
+    const section = li.closest(".bm-section")?.dataset.section;
+    if (!isSectionReorderEnabled(section)) return false;
+    if (section === "favorites") {
+      return Boolean(li.parentElement?.parentElement?.classList.contains("bm-section"));
+    }
+    if (section === "folders") {
+      return Boolean(li.parentElement?.closest("li.folder"));
+    }
+    return false;
+  }
+
+  function updateDraggableState() {
+    if (!bookmarkList) return;
+    bookmarkList.querySelectorAll("li[data-id]").forEach((li) => {
+      li.draggable = isDraggableItem(li);
+    });
+  }
+
+  function clearDropIndicator() {
+    if (!activeDropIndicator) return;
+    activeDropIndicator.el.classList.remove("bm-drop-before", "bm-drop-after", "bm-drop-into");
+    activeDropIndicator = null;
+  }
+
+  function clearDragState() {
+    clearDropIndicator();
+    if (dragState?.li) dragState.li.classList.remove("bm-dragging");
+    dragState = null;
+  }
+
+  function applyDropIndicator(target) {
+    const nextEl = target.type === "move-into" ? target.targetFolderLi.querySelector(":scope > .folder-row") : target.targetLi;
+    const nextClass = target.type === "move-into" ? "bm-drop-into" : target.position === "before" ? "bm-drop-before" : "bm-drop-after";
+    if (!nextEl) return;
+    if (activeDropIndicator?.el === nextEl && activeDropIndicator?.cls === nextClass) return;
+    clearDropIndicator();
+    nextEl.classList.add(nextClass);
+    activeDropIndicator = { el: nextEl, cls: nextClass };
+  }
+
+  function getHorizontalPosition(clientX, rect) {
+    const isRtl = getComputedStyle(bookmarkList).direction === "rtl";
+    const before = isRtl ? clientX > rect.left + rect.width / 2 : clientX < rect.left + rect.width / 2;
+    return before ? "before" : "after";
+  }
+
+  function resolveDropTarget(event) {
+    if (!dragState || !isSectionReorderEnabled(dragState.section)) return null;
+    const rawTarget = event.target instanceof Element ? event.target : null;
+    if (!rawTarget) return null;
+
+    if (dragState.section === "favorites") {
+      const targetLi = rawTarget.closest('.bm-section[data-section="favorites"] > ul > li[data-id]');
+      if (!targetLi || targetLi === dragState.li) return null;
+      const rect = targetLi.getBoundingClientRect();
+      const useHorizontal = state.gridView && !targetLi.classList.contains("folder");
+      const position = useHorizontal
+        ? getHorizontalPosition(event.clientX, rect)
+        : event.clientY < rect.top + rect.height / 2
+          ? "before"
+          : "after";
+      return { type: "reorder-favorite", targetLi, position };
+    }
+
+    if (dragState.section === "folders") {
+      const folderRow = rawTarget.closest('.bm-section[data-section="folders"] .folder-row');
+      const folderLi = folderRow?.closest("li.folder");
+      if (folderLi) {
+        if (folderLi === dragState.li || dragState.li.contains(folderLi)) return null;
+        const isRootFolder = !folderLi.parentElement?.closest("li.folder");
+        if (isRootFolder) return { type: "move-into", targetFolderLi: folderLi };
+        const rect = folderRow.getBoundingClientRect();
+        const relY = event.clientY - rect.top;
+        if (relY < rect.height * 0.25) return { type: "reorder-folder", targetLi: folderLi, position: "before" };
+        if (relY > rect.height * 0.75) return { type: "reorder-folder", targetLi: folderLi, position: "after" };
+        return { type: "move-into", targetFolderLi: folderLi };
+      }
+
+      const targetLi = rawTarget.closest('.bm-section[data-section="folders"] li[data-url]');
+      if (!targetLi || targetLi === dragState.li || dragState.li.contains(targetLi)) return null;
+      const rect = targetLi.getBoundingClientRect();
+      const position = state.gridView
+        ? getHorizontalPosition(event.clientX, rect)
+        : event.clientY < rect.top + rect.height / 2
+          ? "before"
+          : "after";
+      return { type: "reorder-folder", targetLi, position };
+    }
+
+    return null;
+  }
+
+  bookmarkList.addEventListener("dragstart", function (event) {
+    const rawTarget = event.target instanceof Element ? event.target : null;
+    if (rawTarget?.closest(".bookmark-more-button, .bm-chevron-btn")) {
+      event.preventDefault();
+      return;
+    }
+    const li = rawTarget?.closest("li[data-id]");
+    if (!li || !isDraggableItem(li)) {
+      event.preventDefault();
+      return;
+    }
+    const section = li.closest(".bm-section")?.dataset.section;
+    dragState = {
+      li,
+      id: String(li.dataset.id),
+      section,
+      parentId: li.dataset.parentId ? String(li.dataset.parentId) : null,
+    };
+    li.classList.add("bm-dragging");
+    if (event.dataTransfer) {
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", dragState.id);
+    }
+  });
+
+  bookmarkList.addEventListener("dragover", function (event) {
+    if (!dragState) return;
+    const target = resolveDropTarget(event);
+    if (!target) {
+      clearDropIndicator();
+      return;
+    }
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+    applyDropIndicator(target);
+  });
+
+  bookmarkList.addEventListener("dragleave", function (event) {
+    if (!dragState) return;
+    const related = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+    if (!related || !bookmarkList.contains(related)) clearDropIndicator();
+  });
+
+  bookmarkList.addEventListener("drop", async function (event) {
+    if (!dragState) return;
+    const target = resolveDropTarget(event);
+    const currentDrag = dragState;
+    clearDragState();
+    if (!target) return;
+    event.preventDefault();
+
+    try {
+      if (target.type === "reorder-favorite") {
+        const visible = [...bookmarkVisibleFavoriteIds];
+        const from = visible.indexOf(currentDrag.id);
+        const targetId = String(target.targetLi.dataset.id);
+        if (from < 0 || !visible.includes(targetId)) return;
+        visible.splice(from, 1);
+        const targetIdx = visible.indexOf(targetId);
+        const insertAt = targetIdx + (target.position === "after" ? 1 : 0);
+        visible.splice(insertAt, 0, currentDrag.id);
+        if (visible.every((id, index) => id === bookmarkVisibleFavoriteIds[index])) return;
+
+        const slots = new Set(bookmarkVisibleFavoriteIds);
+        let next = 0;
+        await saveFavoriteIds(state.favoriteIds.map((x) => (slots.has(x) ? visible[next++] : x)));
+        loadBookmarks();
+        return;
+      }
+
+      if (target.type === "move-into") {
+        const targetFolderId = String(target.targetFolderLi.dataset.id);
+        if (!targetFolderId || targetFolderId === currentDrag.id || currentDrag.li.contains(target.targetFolderLi)) return;
+        await bookmarksCall("move", currentDrag.id, { parentId: targetFolderId });
+        loadBookmarks();
+        return;
+      }
+
+      if (target.type === "reorder-folder") {
+        const targetFolderLi = target.targetLi.parentElement?.closest("li.folder");
+        const targetParentId = targetFolderLi ? String(targetFolderLi.dataset.id) : null;
+        if (!targetParentId) return;
+
+        const siblings = Array.from(target.targetLi.parentElement.children);
+        const targetId = String(target.targetLi.dataset.id);
+        const targetNode = bookmarkNodeMap.get(targetId);
+        const targetIdx = typeof targetNode?.index === "number" ? targetNode.index : siblings.indexOf(target.targetLi);
+        const rawIndex = targetIdx + (target.position === "after" ? 1 : 0);
+
+        if (currentDrag.parentId === targetParentId) {
+          const sourceNode = bookmarkNodeMap.get(currentDrag.id);
+          const sourceIdx = typeof sourceNode?.index === "number" ? sourceNode.index : siblings.indexOf(currentDrag.li);
+          if (rawIndex === sourceIdx || rawIndex === sourceIdx + 1) return;
+          const moveIndex = isFirefox && rawIndex > sourceIdx ? rawIndex - 1 : rawIndex;
+          await bookmarksCall("move", currentDrag.id, { parentId: targetParentId, index: moveIndex });
+        } else {
+          await bookmarksCall("move", currentDrag.id, { parentId: targetParentId, index: rawIndex });
+        }
+        loadBookmarks();
+      }
+    } catch (err) {
+      console.warn("Unable to reorder bookmark:", err);
+    }
+  });
+
+  bookmarkList.addEventListener("dragend", clearDragState);
 
   // ---- Main Load ----
   async function loadBookmarks(prefetchedTree = null) {
@@ -2418,6 +2648,7 @@
       }
 
       updateFoldersChevron();
+      updateDraggableState();
       if (bookmarkSearch.value) applyBookmarkSearch();
     } catch (err) {
       console.warn("Unable to load bookmarks:", err);

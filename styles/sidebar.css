@@ -840,6 +840,42 @@ body[data-backdrop="custom"]::before {
 	transition: none !important;
 }
 
+/* Drag & Drop Reordering */
+#bookmarkList li.bm-dragging {
+	opacity: 0.45;
+}
+
+#bookmarkList li.bm-drop-before {
+	box-shadow: inset 0 2px 0 0 var(--c-action);
+	border-radius: 10px;
+}
+
+#bookmarkList li.bm-drop-after {
+	box-shadow: inset 0 -2px 0 0 var(--c-action);
+	border-radius: 10px;
+}
+
+#bookmarkList.grid-view li[data-url].bm-drop-before {
+	box-shadow: inset 2px 0 0 0 var(--c-action);
+}
+
+#bookmarkList.grid-view li[data-url].bm-drop-after {
+	box-shadow: inset -2px 0 0 0 var(--c-action);
+}
+
+[dir="rtl"] #bookmarkList.grid-view li[data-url].bm-drop-before {
+	box-shadow: inset -2px 0 0 0 var(--c-action);
+}
+
+[dir="rtl"] #bookmarkList.grid-view li[data-url].bm-drop-after {
+	box-shadow: inset 2px 0 0 0 var(--c-action);
+}
+
+#bookmarkList .folder-row.bm-drop-into {
+	background: color-mix(in srgb, var(--c-action) 18%, transparent);
+	box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-action) 65%, transparent);
+}
+
 /* Dropdown & Context Menus */
 .bookmark-menu {
 	display: flex;
