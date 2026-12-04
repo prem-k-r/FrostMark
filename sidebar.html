@@ -82,9 +82,11 @@
     <symbol id="bmi-close" viewBox="0 0 52 52">
       <path d="M12 12l28 28M40 12L12 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
     </symbol>
-    <symbol id="bmi-edit" viewBox="0 0 520 520">
-      <path
-        d="m95 334 89 89c4 4 10 4 14 0l222-223c4-4 4-10 0-14l-88-88a10 10 0 0 0-14 0L95 321c-4 4-4 10 0 13zM361 57a10 10 0 0 0 0 14l88 88c4 4 10 4 14 0l25-25a38 38 0 0 0 0-55l-47-47a40 40 0 0 0-57 0zM21 482c-2 10 7 19 17 17l109-26c4-1 7-3 9-5l2-2c2-2 3-9-1-13l-90-90c-4-4-11-3-13-1l-2 2a20 20 0 0 0-5 9z" />
+    <symbol id="bmi-edit" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      </g>
     </symbol>
     <symbol id="bmi-delete" viewBox="0 0 52 52">
       <path
@@ -127,6 +129,33 @@
         <circle cx="26" cy="26" r="19" />
         <ellipse cx="26" cy="26" rx="8" ry="19" />
         <path d="M8 20h36M8 32h36" />
+      </g>
+    </symbol>
+    <symbol id="bmi-new-tab" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        <polyline points="15 3 21 3 21 9" />
+        <line x1="10" y1="14" x2="21" y2="3" />
+      </g>
+    </symbol>
+    <symbol id="bmi-new-window" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <line x1="3" y1="9" x2="21" y2="9" />
+      </g>
+    </symbol>
+    <symbol id="bmi-incognito" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 11h18M6 11l2-6h8l2 6" />
+        <circle cx="8" cy="16" r="2.5" />
+        <circle cx="16" cy="16" r="2.5" />
+        <path d="M10.5 16h3" />
+      </g>
+    </symbol>
+    <symbol id="bmi-tab-group" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="6" width="13" height="11" rx="2" />
+        <path d="M8 6V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3" />
       </g>
     </symbol>
     <symbol id="bmi-offline" viewBox="0 0 24 24">
@@ -241,8 +270,9 @@
           </svg>
         </button>
       </div>
-      <button id="headerAddBookmarkBtn" class="glass-icon-btn glass-surface" type="button" data-i18n-aria="addBookmark"
-        data-i18n-title="addBookmark">
+      <button id="headerAddBookmarkBtn" class="glass-icon-btn glass-surface" type="button"
+        data-i18n-aria="addCurrentTab" data-i18n-title="addCurrentTab" aria-label="Add current tab"
+        title="Add current tab">
         <svg viewBox="0 0 520 520" aria-hidden="true">
           <use href="#bmi-add"></use>
         </svg>
@@ -297,6 +327,12 @@
 
         <div class="bookmark-menu-divider"></div>
 
+        <button id="bookmarkMenuAddBookmark" class="bookmark-menu-item" type="button" role="menuitem">
+          <svg class="bm-icon" viewBox="0 0 520 520" aria-hidden="true">
+            <use href="#bmi-add"></use>
+          </svg>
+          <span data-i18n="addNewBookmark">Add new bookmark</span>
+        </button>
         <button id="bookmarkMenuAddFolder" class="bookmark-menu-item" type="button" role="menuitem">
           <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
             <use href="#bmi-folder-outline"></use>
@@ -311,6 +347,33 @@
 
     <!-- Per-bookmark / Per-folder Options Menu -->
     <div id="bookmarkItemMenu" class="bookmark-menu bookmark-item-menu glass-elevated" role="menu">
+      <button class="bookmark-menu-item bm-action-open bm-action-new-tab" type="button" role="menuitem"
+        data-action="openNewTab">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-new-tab"></use>
+        </svg>
+        <span data-i18n="openInNewTabMenu">Open in new tab</span>
+      </button>
+      <button class="bookmark-menu-item bm-action-open" type="button" role="menuitem" data-action="openNewWindow">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-new-window"></use>
+        </svg>
+        <span data-i18n="openInNewWindow">Open in new window</span>
+      </button>
+      <button class="bookmark-menu-item bm-action-open bm-action-incognito" type="button" role="menuitem"
+        data-action="openIncognito">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-incognito"></use>
+        </svg>
+        <span data-i18n="openInIncognito">Open in incognito</span>
+      </button>
+      <button class="bookmark-menu-item bm-action-open bm-action-tab-group" type="button" role="menuitem"
+        data-action="openNewTabGroup">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-tab-group"></use>
+        </svg>
+        <span data-i18n="openInNewTabGroup">Open in new tab group</span>
+      </button>
       <button class="bookmark-menu-item" type="button" role="menuitem" data-action="favorite">
         <svg class="bm-icon bm-star" viewBox="0 0 52 52" aria-hidden="true">
           <use href="#bmi-star"></use>
@@ -329,13 +392,13 @@
         </svg>
         <span id="moveFavoriteDown" data-i18n="moveFavoriteDown">Move down</span>
       </button>
-      <button class="bookmark-menu-item bm-action-bookmark" type="button" role="menuitem" data-action="addReading">
+      <button class="bookmark-menu-item" type="button" role="menuitem" data-action="addReading">
         <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
           <use href="#bmi-reading-list"></use>
         </svg>
         <span id="addToReadingList" data-i18n="addToReadingList">Add to reading list</span>
       </button>
-      <button class="bookmark-menu-item bm-action-reading" type="button" role="menuitem"
+      <button class="bookmark-menu-item bm-action-add-bookmark" type="button" role="menuitem"
         data-action="addBookmarkFromReading">
         <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
           <use href="#bmi-add"></use>
@@ -369,7 +432,7 @@
         <span id="clearAllRead" data-i18n="clearAllRead">Clear all read</span>
       </button>
       <button class="bookmark-menu-item bm-action-bookmark" type="button" role="menuitem" data-action="edit">
-        <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
           <use href="#bmi-edit"></use>
         </svg>
         <span id="editBookmarkLabel" data-i18n="editBookmarkLabel">Edit bookmark</span>
@@ -379,6 +442,32 @@
           <use href="#bmi-delete"></use>
         </svg>
         <span id="deleteBookmarkLabel" data-i18n="deleteBookmarkLabel">Delete bookmark</span>
+      </button>
+      <button class="bookmark-menu-item bm-action-open-all" type="button" role="menuitem" data-action="openAll">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-new-tab"></use>
+        </svg>
+        <span id="openAllLabel">Open all (0)</span>
+      </button>
+      <button class="bookmark-menu-item bm-action-open-all" type="button" role="menuitem" data-action="openAllWindow">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-new-window"></use>
+        </svg>
+        <span id="openAllWindowLabel">Open all (0) in new window</span>
+      </button>
+      <button class="bookmark-menu-item bm-action-open-all bm-action-incognito" type="button" role="menuitem"
+        data-action="openAllIncognito">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-incognito"></use>
+        </svg>
+        <span id="openAllIncognitoLabel">Open all (0) in incognito</span>
+      </button>
+      <button class="bookmark-menu-item bm-action-open-all bm-action-tab-group" type="button" role="menuitem"
+        data-action="openAllTabGroup">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#bmi-tab-group"></use>
+        </svg>
+        <span id="openAllTabGroupLabel">Open all (0) in new tab group</span>
       </button>
       <button class="bookmark-menu-item bm-action-folder" type="button" role="menuitem" data-action="addHere">
         <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
@@ -393,10 +482,10 @@
         <span id="addFolderHereLabel" data-i18n="addFolderHereLabel">Add new folder here</span>
       </button>
       <button class="bookmark-menu-item bm-action-folder" type="button" role="menuitem" data-action="renameFolder">
-        <svg class="bm-icon" viewBox="0 0 520 520" aria-hidden="true">
+        <svg class="bm-icon" viewBox="0 0 24 24" aria-hidden="true">
           <use href="#bmi-edit"></use>
         </svg>
-        <span id="renameFolderLabel" data-i18n="renameFolderLabel">Rename folder</span>
+        <span id="renameFolderLabel" data-i18n="renameFolderLabel">Edit (Rename / Move) folder</span>
       </button>
       <button class="bookmark-menu-item bm-action-folder danger" type="button" role="menuitem"
         data-action="deleteFolder">
@@ -507,7 +596,9 @@
       <div class="modal-content">
         <h2 id="editBookmarkHeading" data-i18n="editBookmarkHeading">Edit Bookmark</h2>
 
-        <img id="editBookmarkFavicon" alt="Favicon">
+        <div class="edit-bookmark-favicon-wrap">
+          <img id="editBookmarkFavicon" alt="Favicon">
+        </div>
 
         <div class="floating-label-field">
           <input type="text" id="editBookmarkName" autocomplete="off" placeholder=" " />
@@ -771,8 +862,7 @@
                   </svg>
                 </button>
                 <input type="file" id="backdropFileInput"
-                  accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/avif,image/bmp"
-                  hidden>
+                  accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/avif,image/bmp" hidden>
               </div>
               <div class="backdrop-blur-collapse" id="backdropBlurCollapse">
                 <div class="backdrop-blur-collapse-inner">

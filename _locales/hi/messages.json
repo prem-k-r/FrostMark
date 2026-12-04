@@ -134,10 +134,40 @@
 		"message": "यहाँ नया फ़ोल्डर जोड़ें"
 	},
 	"renameFolderLabel": {
-		"message": "फ़ोल्डर का नाम बदलें"
+		"message": "फ़ोल्डर संपादित करें (नाम बदलें / ले जाएं)"
 	},
 	"renameFolderHeading": {
-		"message": "फ़ोल्डर का नाम बदलें"
+		"message": "फ़ोल्डर संपादित करें"
+	},
+	"editFolderHeading": {
+		"message": "फ़ोल्डर संपादित करें"
+	},
+	"openInNewTabMenu": {
+		"message": "नए टैब में खोलें"
+	},
+	"openInNewWindow": {
+		"message": "नई विंडो में खोलें"
+	},
+	"openInIncognito": {
+		"message": "इंकॉग्निटो में खोलें"
+	},
+	"openInNewTabGroup": {
+		"message": "नए टैब समूह में खोलें"
+	},
+	"openAllCount": {
+		"message": "सभी खोलें ($1)"
+	},
+	"openAllWindowCount": {
+		"message": "सभी ($1) नई विंडो में खोलें"
+	},
+	"openAllIncognitoCount": {
+		"message": "सभी ($1) इंकॉग्निटो में खोलें"
+	},
+	"openAllTabGroupCount": {
+		"message": "सभी ($1) नए टैब समूह में खोलें"
+	},
+	"openAllConfirm": {
+		"message": "क्या $1 बुकमार्क खोलें?"
 	},
 	"folderNameLabel": {
 		"message": "फ़ोल्डर का नाम"
@@ -159,6 +189,12 @@
 	},
 	"addBookmarkHeading": {
 		"message": "बुकमार्क जोड़ें"
+	},
+	"addNewBookmark": {
+		"message": "नया बुकमार्क जोड़ें"
+	},
+	"addCurrentTab": {
+		"message": "वर्तमान टैब जोड़ें"
 	},
 	"editBookmarkNameLabel": {
 		"message": "बुकमार्क का नाम"
@@ -189,6 +225,15 @@
 	},
 	"createFolderError": {
 		"message": "फ़ोल्डर बनाया नहीं जा सका।"
+	},
+	"saveFolderError": {
+		"message": "फ़ोल्डर सहेजा नहीं जा सका।"
+	},
+	"saveBookmarkError": {
+		"message": "बुकमार्क सहेजा नहीं जा सका।"
+	},
+	"bookmarksUnavailable": {
+		"message": "बुकमार्क API उपलब्ध नहीं है।"
 	},
 	"untitledFolder": {
 		"message": "शीर्षकहीन फ़ोल्डर"

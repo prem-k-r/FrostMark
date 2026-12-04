@@ -134,10 +134,40 @@
 		"message": "Add new folder here"
 	},
 	"renameFolderLabel": {
-		"message": "Rename folder"
+		"message": "Edit (Rename / Move) folder"
 	},
 	"renameFolderHeading": {
-		"message": "Rename Folder"
+		"message": "Edit Folder"
+	},
+	"editFolderHeading": {
+		"message": "Edit Folder"
+	},
+	"openInNewTabMenu": {
+		"message": "Open in new tab"
+	},
+	"openInNewWindow": {
+		"message": "Open in new window"
+	},
+	"openInIncognito": {
+		"message": "Open in incognito"
+	},
+	"openInNewTabGroup": {
+		"message": "Open in new tab group"
+	},
+	"openAllCount": {
+		"message": "Open all ($1)"
+	},
+	"openAllWindowCount": {
+		"message": "Open all ($1) in new window"
+	},
+	"openAllIncognitoCount": {
+		"message": "Open all ($1) in incognito"
+	},
+	"openAllTabGroupCount": {
+		"message": "Open all ($1) in new tab group"
+	},
+	"openAllConfirm": {
+		"message": "Open $1 bookmarks?"
 	},
 	"folderNameLabel": {
 		"message": "Folder Name"
@@ -159,6 +189,12 @@
 	},
 	"addBookmarkHeading": {
 		"message": "Add Bookmark"
+	},
+	"addNewBookmark": {
+		"message": "Add new bookmark"
+	},
+	"addCurrentTab": {
+		"message": "Add current tab"
 	},
 	"editBookmarkNameLabel": {
 		"message": "Bookmark Name"
@@ -189,6 +225,15 @@
 	},
 	"createFolderError": {
 		"message": "Could not create folder."
+	},
+	"saveFolderError": {
+		"message": "Could not save folder."
+	},
+	"saveBookmarkError": {
+		"message": "Could not save bookmark."
+	},
+	"bookmarksUnavailable": {
+		"message": "Bookmarks API is unavailable."
 	},
 	"untitledFolder": {
 		"message": "Untitled folder"

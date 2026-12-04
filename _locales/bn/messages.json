@@ -134,10 +134,40 @@
 		"message": "এখানে নতুন ফোল্ডার যোগ করুন"
 	},
 	"renameFolderLabel": {
-		"message": "ফোল্ডারের নাম পরিবর্তন করুন"
+		"message": "ফোল্ডার সম্পাদনা (নাম পরিবর্তন / সরান)"
 	},
 	"renameFolderHeading": {
-		"message": "ফোল্ডারের নাম পরিবর্তন"
+		"message": "ফোল্ডার সম্পাদনা করুন"
+	},
+	"editFolderHeading": {
+		"message": "ফোল্ডার সম্পাদনা করুন"
+	},
+	"openInNewTabMenu": {
+		"message": "নতুন ট্যাবে খুলুন"
+	},
+	"openInNewWindow": {
+		"message": "নতুন উইন্ডোতে খুলুন"
+	},
+	"openInIncognito": {
+		"message": "ইনকগনিটোতে খুলুন"
+	},
+	"openInNewTabGroup": {
+		"message": "নতুন ট্যাব গ্রুপে খুলুন"
+	},
+	"openAllCount": {
+		"message": "সবগুলো খুলুন ($1)"
+	},
+	"openAllWindowCount": {
+		"message": "সবগুলো ($1) নতুন উইন্ডোতে খুলুন"
+	},
+	"openAllIncognitoCount": {
+		"message": "সবগুলো ($1) ইনকগনিটোতে খুলুন"
+	},
+	"openAllTabGroupCount": {
+		"message": "সবগুলো ($1) নতুন ট্যাব গ্রুপে খুলুন"
+	},
+	"openAllConfirm": {
+		"message": "$1টি বুকমার্ক খুলবেন?"
 	},
 	"folderNameLabel": {
 		"message": "ফোল্ডারের নাম"
@@ -159,6 +189,12 @@
 	},
 	"addBookmarkHeading": {
 		"message": "বুকমার্ক যোগ"
+	},
+	"addNewBookmark": {
+		"message": "নতুন বুকমার্ক যোগ করুন"
+	},
+	"addCurrentTab": {
+		"message": "বর্তমান ট্যাব যোগ করুন"
 	},
 	"editBookmarkNameLabel": {
 		"message": "বুকমার্কের নাম"
@@ -189,6 +225,15 @@
 	},
 	"createFolderError": {
 		"message": "ফোল্ডার তৈরি করা যায়নি।"
+	},
+	"saveFolderError": {
+		"message": "ফোল্ডার সংরক্ষণ করা যায়নি।"
+	},
+	"saveBookmarkError": {
+		"message": "বুকমার্ক সংরক্ষণ করা যায়নি।"
+	},
+	"bookmarksUnavailable": {
+		"message": "বুকমার্ক API উপলব্ধ নয়।"
 	},
 	"untitledFolder": {
 		"message": "শিরোনামহীন ফোল্ডার"

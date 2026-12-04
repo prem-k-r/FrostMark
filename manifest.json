@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
 	"name": "__MSG_extName__",
-	"version": "1.0.5",
-	"version_name": "1.0.5",
+	"version": "1.1.0",
+	"version_name": "1.1.0",
 	"author": "Prem",
 	"description": "__MSG_extDescription__",
 	"default_locale": "en",
@@ -30,9 +30,10 @@
 		"bookmarks",
 		"storage",
 		"favicon",
-		"contextMenus"
+		"contextMenus",
+		"tabGroups"
 	],
-	"optional_permissions": ["readingList", "topSites", "history"],
+	"optional_permissions": ["readingList", "topSites", "history", "tabs"],
 	"commands": {
 		"_execute_action": {
 			"suggested_key": {

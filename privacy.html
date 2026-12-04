@@ -10,25 +10,55 @@
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #e8e8e9;
-      --card: rgba(255, 255, 255, 0.56);
-      --border: rgba(255, 255, 255, 0.72);
-      --text: #1e2030;
-      --muted: rgba(30, 32, 48, 0.72);
-      --accent: #14b8a6;
-      --shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.1);
+      --badge-req-bg: rgba(15, 23, 42, 0.06);
+      --badge-opt-bg: rgba(13, 148, 136, 0.12);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 10px 30px rgba(15, 23, 42, 0.04);
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121214;
-        --card: rgba(34, 36, 42, 0.65);
-        --border: rgba(255, 255, 255, 0.12);
-        --text: #e6e7eb;
-        --muted: rgba(230, 231, 235, 0.72);
+      :root:not([data-theme="light"]) {
+        --bg: #0b0f14;
+        --surface: #131922;
+        --surface-subtle: #18202c;
+        --border: #253041;
+        --text: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --muted: #94a3b8;
         --accent: #2dd4bf;
-        --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+        --accent-soft: rgba(45, 212, 191, 0.12);
+        --badge-req-bg: rgba(241, 245, 249, 0.08);
+        --badge-opt-bg: rgba(45, 212, 191, 0.14);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 12px 32px rgba(0, 0, 0, 0.35);
       }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b0f14;
+      --surface: #131922;
+      --surface-subtle: #18202c;
+      --border: #253041;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --badge-req-bg: rgba(241, 245, 249, 0.08);
+      --badge-opt-bg: rgba(45, 212, 191, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
     }
 
     * {
@@ -37,57 +67,223 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.68;
       color: var(--text);
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 16%, rgba(248, 131, 120, 0.28), transparent 46%),
-        radial-gradient(circle at 88% 20%, rgba(251, 206, 177, 0.3), transparent 48%),
-        radial-gradient(circle at 20% 84%, rgba(175, 217, 174, 0.28), transparent 48%),
-        radial-gradient(circle at 84% 84%, rgba(67, 179, 174, 0.28), transparent 50%);
-      padding: 40px 18px;
+      background: var(--bg);
+      padding: 36px 16px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      body {
-        background-image:
-          radial-gradient(circle at 14% 16%, rgba(160, 166, 178, 0.14), transparent 48%),
-          radial-gradient(circle at 86% 22%, rgba(110, 116, 128, 0.16), transparent 50%),
-          radial-gradient(circle at 22% 82%, rgba(84, 90, 100, 0.18), transparent 52%);
-      }
-    }
-
-    main {
-      max-width: 760px;
+    .container {
+      max-width: 840px;
       margin: 0 auto;
-      padding: 32px 28px;
-      border-radius: 24px;
-      background: var(--card);
+    }
+
+    .policy-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border-radius: 16px;
       box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .policy-header {
+      padding: 32px 36px 26px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--accent-soft), transparent);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .header-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .header-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .header-icon-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .brand-row img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
     }
 
     h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
     }
 
-    .updated {
-      font-size: 0.9rem;
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
       color: var(--muted);
-      margin-bottom: 20px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--badge-req-bg);
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    .policy-body {
+      padding: 28px 36px 36px;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .highlight-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .highlight-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .highlight-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .toc a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    section {
+      padding-top: 24px;
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    section:first-of-type {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
     }
 
     h2 {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      margin: 24px 0 10px;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
     }
 
     p+p {
@@ -98,15 +294,73 @@
       padding-left: 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-weight: 650;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .perm-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .perm-badge.required {
+      background: var(--badge-req-bg);
+      color: var(--text-secondary);
+    }
+
+    .perm-badge.optional {
+      background: var(--badge-opt-bg);
+      color: var(--accent);
     }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88em;
+      font-size: 0.85em;
       padding: 2px 6px;
       border-radius: 6px;
-      background: rgba(128, 128, 128, 0.16);
+      background: var(--badge-req-bg);
+      color: var(--text);
     }
 
     a {
@@ -117,99 +371,274 @@
     a:hover {
       text-decoration: underline;
     }
+
+    .policy-footer {
+      padding: 18px 36px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 680px) {
+
+      .policy-header,
+      .policy-body,
+      .policy-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .highlights {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
 <body>
-  <main>
-    <h1>Privacy Policy — Frostmark</h1>
-    <p class="updated"><strong>Last updated:</strong> December 2026</p>
+  <div class="container">
+    <main class="policy-card">
+      <header class="policy-header">
+        <div class="brand-row">
+          <div class="brand-left">
+            <img src="icons/icon128.png" alt="Frostmark icon" />
+            <span class="brand-name">Frostmark Browser Extension</span>
+          </div>
+          <div class="header-actions">
+            <a class="header-btn" href="https://github.com/prem-k-r/Frostmark" target="_blank"
+              rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+              GitHub
+            </a>
+            <button id="themeToggleBtn" class="header-btn header-icon-btn" type="button" title="Theme: System"
+              aria-label="Theme: System">
+              <svg id="themeToggleIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+            </button>
+          </div>
+        </div>
+        <h1>Privacy Policy</h1>
+        <div class="meta-row">
+          <span><strong>Last updated:</strong> December 2026</span>
+          <span class="meta-pill">Version 1.1.0</span>
+          <span class="meta-pill">Local-First</span>
+        </div>
+      </header>
 
-    <p>
-      Frostmark is committed to protecting your privacy. The extension operates locally in your browser and
-      <strong>does not collect, sell, track, or transmit your personal data, browsing history, or bookmarks to any
-        developer-owned server or third-party analytics service.</strong>
-    </p>
+      <div class="policy-body">
+        <p class="lead">
+          Frostmark is built to keep your browsing data private. All bookmark, reading list, tab, and history
+          operations run locally inside your browser. Frostmark <strong>does not collect, sell, track, or transmit your
+            personal data, browsing history, or bookmarks to any developer-owned server or third-party analytics
+            service.</strong>
+        </p>
 
-    <h2>1. Data We Access &amp; How It Is Used</h2>
-    <ul>
-      <li>
-        <strong>Bookmarks (<code>bookmarks</code>):</strong> Used to display, search, create, edit, rename, organize,
-        import, export, and delete your bookmarks and folders. Your bookmark data stays in your browser (and your
-        browser's built-in account sync, if enabled).
-      </li>
-      <li>
-        <strong>Storage (<code>storage</code>):</strong>
-        <code>chrome.storage.sync</code> stores your preferences (theme, accent color, layout, sort order, section
-        toggles, and favorite bookmark IDs) so they sync across your browser profile.
-        <code>chrome.storage.local</code> stores your custom uploaded background image locally on your device. Uploaded
-        images are never transmitted over the network.
-      </li>
-      <li>
-        <strong>Side Panel / Sidebar (<code>sidePanel</code> / <code>sidebar_action</code>):</strong> Used solely to
-        render the Frostmark sidebar UI.
-      </li>
-      <li>
-        <strong>Context Menus (<code>contextMenus</code>):</strong> Used to provide the
-        <strong>"Add to bookmarks"</strong> right-click option on pages, links, selections, and images.
-      </li>
-      <li>
-        <strong>Favicons (<code>favicon</code>, Chromium):</strong> Used to display website icons directly from your
-        browser's local favicon cache.
-      </li>
-      <li>
-        <strong>Reading List (<code>readingList</code>, optional on Chromium):</strong> Requested only if you enable
-        <strong>Show reading list</strong>. Used to display, manage, import, and export your browser Reading List items
-        locally.
-      </li>
-      <li>
-        <strong>Most Visited (<code>topSites</code>, optional):</strong> Requested only if you enable
-        <strong>Show most visited</strong>. Used to display your most visited sites locally in the sidebar.
-      </li>
-      <li>
-        <strong>History (<code>history</code>, optional):</strong> Requested only if you enable
-        <strong>Show history</strong>. Used to display and search your browsing history locally in the sidebar.
-        History data is never transmitted to any developer-owned server or third-party service.
-      </li>
-    </ul>
+        <div class="highlights">
+          <div class="highlight-box">
+            <div class="highlight-title">100% Local Processing</div>
+            <div class="highlight-desc">No backend servers, no telemetry, and no external data collection.</div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-title">Browser-Native Sync</div>
+            <div class="highlight-desc">Preferences and favorite IDs sync only via your browser's own storage sync.
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-title">Opt-In Permissions</div>
+            <div class="highlight-desc">Sensitive APIs (Tabs, History, Top Sites, Reading List) are strictly optional.
+            </div>
+          </div>
+        </div>
 
-    <h2>2. Network Requests</h2>
-    <ul>
-      <li>Frostmark has <strong>no backend server</strong>, <strong>no telemetry</strong>, and <strong>no
-          analytics</strong>.</li>
-      <li>
-        When a local favicon is unavailable (for example, in Firefox or for an uncached site), Frostmark may request
-        the site's favicon from Google's public favicon service
-        (<code>https://www.google.com/s2/favicons?domain=&lt;hostname&gt;</code>), which includes only the bookmark's
-        domain name.
-      </li>
-      <li>External links in Settings (<strong>GitHub</strong>, <strong>Contact</strong>, <strong>Donate</strong>) only
-        open when you explicitly click them.</li>
-    </ul>
+        <nav class="toc" aria-label="Table of contents">
+          <a href="#permissions">1. Permissions &amp; Data</a>
+          <a href="#incognito">2. Incognito &amp; Windows</a>
+          <a href="#network">3. Network Requests</a>
+          <a href="#control">4. Retention &amp; Control</a>
+          <a href="#changes">5. Policy Changes</a>
+        </nav>
 
-    <h2>3. Data Retention &amp; Control</h2>
-    <ul>
-      <li>You can export your bookmarks (HTML), reading list (JSON), or extension settings (JSON) at any time from
-        <strong>Settings → Backup &amp; Reset</strong>.
-      </li>
-      <li>You can clear all Frostmark preferences and stored custom backgrounds at any time using <strong>Reset
-          Settings</strong>, or by uninstalling the extension.</li>
-    </ul>
+        <section id="permissions">
+          <h2>1. Permissions &amp; How Data Is Used</h2>
+          <p>Frostmark requests only the permissions required for its features, with sensitive capabilities kept
+            optional until you enable or use them:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Permission</th>
+                  <th>Type</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>bookmarks</code></td>
+                  <td><span class="perm-badge required">Required</span></td>
+                  <td>Display, search, create, edit, move, import, export, and delete bookmarks and folders locally (and
+                    via your browser's built-in sync if enabled).</td>
+                </tr>
+                <tr>
+                  <td><code>storage</code></td>
+                  <td><span class="perm-badge required">Required</span></td>
+                  <td><code>storage.sync</code> saves preferences (theme, accent, layout, sort order, section toggles,
+                    and favorite IDs). <code>storage.local</code> stores custom uploaded backdrop images locally on your
+                    device without network transmission. <code>localStorage</code> caches your theme, accent, and blur
+                    values locally for instant UI loading.</td>
+                </tr>
+                <tr>
+                  <td><code>sidePanel</code> / <code>sidebar_action</code></td>
+                  <td><span class="perm-badge required">Required</span></td>
+                  <td>Renders the Frostmark sidebar interface.</td>
+                </tr>
+                <tr>
+                  <td><code>contextMenus</code></td>
+                  <td><span class="perm-badge required">Required</span></td>
+                  <td>Provides the right-click <strong>Add to bookmarks</strong> action on pages, links, selections, and
+                    images.</td>
+                </tr>
+                <tr>
+                  <td><code>favicon</code> (Chromium)</td>
+                  <td><span class="perm-badge required">Required</span></td>
+                  <td>Loads site icons directly from your browser's local favicon cache.</td>
+                </tr>
+                <tr>
+                  <td><code>tabGroups</code> (Chromium)</td>
+                  <td><span class="perm-badge required">Required</span></td>
+                  <td>Names a newly created tab group after the bookmark or folder when you choose <strong>Open in new
+                      tab group</strong> or <strong>Open all in new tab group</strong>.</td>
+                </tr>
+                <tr>
+                  <td><code>tabs</code></td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Requested only when you click <strong>Add current tab</strong>, solely to read the active tab's
+                    title and URL to pre-fill the Add Bookmark dialog. Never stored or transmitted.</td>
+                </tr>
+                <tr>
+                  <td><code>readingList</code> (Chromium)</td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Requested only if you enable <strong>Show reading list</strong>, to display, mark read/unread,
+                    import, and export your browser Reading List locally.</td>
+                </tr>
+                <tr>
+                  <td><code>topSites</code></td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Requested only if you enable <strong>Show most visited</strong>, to display your top visited sites
+                    locally in the sidebar.</td>
+                </tr>
+                <tr>
+                  <td><code>history</code></td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Requested only if you enable <strong>Show history</strong>, to display and search your browsing
+                    history locally. History data never leaves your browser.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-    <h2>4. Changes to This Policy</h2>
-    <p>
-      If Frostmark's data handling practices change in a future release, this Privacy Policy will be updated in the
-      repository and reflected in the extension's store listing.
-    </p>
+        <section id="incognito">
+          <h2>2. Incognito &amp; Private Windows</h2>
+          <ul>
+            <li>The <strong>Open in incognito</strong> and <strong>Open all in incognito</strong> actions only appear if
+              you explicitly enable <strong>Allow in Incognito</strong> (Chromium/Opera) or <strong>Run in Private
+                Windows</strong> (Firefox) in your browser's extension settings.</li>
+            <li>Frostmark only opens the requested bookmark URL(s) in a private window via <code>windows.create</code>
+              and never records, reads, or stores your private browsing activity.</li>
+          </ul>
+        </section>
 
-    <h2>5. Contact</h2>
-    <ul>
-      <li>Repository: <a href="https://github.com/prem-k-r/Frostmark" target="_blank"
-          rel="noopener noreferrer">github.com/prem-k-r/Frostmark</a></li>
-      <li>Profile: <a href="https://github.com/prem-k-r" target="_blank"
-          rel="noopener noreferrer">github.com/prem-k-r</a></li>
-    </ul>
-  </main>
+        <section id="network">
+          <h2>3. Network Requests</h2>
+          <ul>
+            <li>Frostmark has <strong>no backend server</strong>, <strong>no telemetry</strong>, and <strong>no
+                analytics</strong>.</li>
+            <li>When a local favicon is unavailable (for example, in Firefox or for an uncached site), Frostmark may
+              request the site's icon from Google's public favicon service
+              (<code>https://www.google.com/s2/favicons?domain=&lt;hostname&gt;</code>), sending only the bookmark's
+              domain name.</li>
+            <li>External links in Settings (<strong>GitHub</strong>, <strong>Contact</strong>, <strong>Donate</strong>)
+              only open when you explicitly click them.</li>
+          </ul>
+        </section>
+
+        <section id="control">
+          <h2>4. Data Retention &amp; Your Control</h2>
+          <ul>
+            <li>Export your bookmarks (HTML), Reading List (JSON), or extension settings (JSON) at any time from
+              <strong>Settings → Backup &amp; Reset</strong>.</li>
+            <li>Clear all Frostmark preferences, favorite ordering, and uploaded custom backgrounds at any time using
+              <strong>Reset Settings</strong>, or by uninstalling the extension.</li>
+            <li>Optional permissions (<code>tabs</code>, <code>readingList</code>, <code>topSites</code>,
+              <code>history</code>) can be revoked at any time in your browser's extension settings.</li>
+          </ul>
+        </section>
+
+        <section id="changes">
+          <h2>5. Changes to This Policy</h2>
+          <p>
+            If Frostmark's data handling practices change in a future release, this Privacy Policy will be updated in
+            the repository and reflected in the extension's store listing.
+          </p>
+        </section>
+      </div>
+
+      <footer class="policy-footer">
+        <span>Frostmark — Open-source under GPL-3.0</span>
+        <span>Contact: <a href="mailto:prem12321kumar@outlook.com">Prem Kumar</a></span>
+      </footer>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const STORAGE_KEY = "frostmark_privacy_theme";
+      const MODES = ["system", "light", "dark"];
+      const LABELS = { system: "System", light: "Light", dark: "Dark" };
+      const ICONS = {
+        system: '<path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm2 0v9h12V5H6Zm3 14a1 1 0 0 1 1-1h4a1 1 0 1 1 0 2h-4a1 1 0 0 1-1-1Z"/>',
+        light: '<path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-15a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM4.93 4.93a1 1 0 0 1 1.41 0l1.42 1.41a1 1 0 1 1-1.42 1.42L4.93 6.34a1 1 0 0 1 0-1.41Zm11.31 11.31a1 1 0 0 1 1.42 0l1.41 1.42a1 1 0 0 1-1.41 1.41l-1.42-1.41a1 1 0 0 1 0-1.42ZM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1ZM4.93 19.07a1 1 0 0 1 0-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41a1 1 0 0 1-1.41 0ZM16.24 7.76a1 1 0 0 1 0-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.41 1.42a1 1 0 0 1-1.42 0Z"/>',
+        dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>'
+      };
+
+      const btn = document.getElementById("themeToggleBtn");
+      const icon = document.getElementById("themeToggleIcon");
+
+      function applyTheme(mode) {
+        const next = MODES.includes(mode) ? mode : "system";
+        if (next === "system") document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme", next);
+        if (icon) icon.innerHTML = ICONS[next];
+        if (btn) {
+          const text = `Theme: ${LABELS[next]}`;
+          btn.setAttribute("aria-label", text);
+          btn.setAttribute("title", text);
+        }
+        return next;
+      }
+
+      let current = "system";
+      try {
+        current = applyTheme(localStorage.getItem(STORAGE_KEY) || "system");
+      } catch {
+        current = applyTheme("system");
+      }
+
+      btn?.addEventListener("click", () => {
+        current = MODES[(MODES.indexOf(current) + 1) % MODES.length];
+        applyTheme(current);
+        try {
+          localStorage.setItem(STORAGE_KEY, current);
+        } catch { }
+      });
+    })();
+  </script>
 </body>
 
 </html>

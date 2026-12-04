@@ -21,6 +21,68 @@ function minifyJs(code) {
   const canPrecedeRegex = (ch) =>
     !ch || "(=,[!&|?:;{}~^+-*/%<>".includes(ch) || ch === "\n";
 
+  const readString = (quote) => {
+    let str = quote;
+    i++;
+    while (i < len) {
+      const c = code[i];
+      str += c;
+      if (c === "\\") {
+        i++;
+        if (i < len) str += code[i];
+      } else if (c === quote) {
+        i++;
+        break;
+      }
+      i++;
+    }
+    return str;
+  };
+
+  const readTemplate = () => {
+    let tpl = "`";
+    i++;
+    while (i < len) {
+      const c = code[i];
+      if (c === "\\") {
+        tpl += c;
+        i++;
+        if (i < len) tpl += code[i++];
+        continue;
+      }
+      if (c === "$" && code[i + 1] === "{") {
+        tpl += "${";
+        i += 2;
+        let depth = 1;
+        while (i < len && depth > 0) {
+          const ec = code[i];
+          if (ec === '"' || ec === "'") {
+            tpl += readString(ec);
+          } else if (ec === "`") {
+            tpl += readTemplate();
+          } else if (ec === "/" && code[i + 1] === "/") {
+            i += 2;
+            while (i < len && code[i] !== "\n") i++;
+          } else if (ec === "/" && code[i + 1] === "*") {
+            i += 2;
+            while (i < len && !(code[i] === "*" && code[i + 1] === "/")) i++;
+            i += 2;
+          } else {
+            if (ec === "{") depth++;
+            else if (ec === "}") depth--;
+            tpl += ec;
+            i++;
+          }
+        }
+        continue;
+      }
+      tpl += c;
+      i++;
+      if (c === "`") break;
+    }
+    return tpl;
+  };
+
   while (i < len) {
     const ch = code[i];
     const next = code[i + 1];
@@ -42,43 +104,14 @@ function minifyJs(code) {
 
     // String literals
     if (ch === '"' || ch === "'") {
-      const quote = ch;
-      let str = quote;
-      i++;
-      while (i < len) {
-        const c = code[i];
-        str += c;
-        if (c === "\\") {
-          i++;
-          if (i < len) str += code[i];
-        } else if (c === quote) {
-          i++;
-          break;
-        }
-        i++;
-      }
-      out += str;
-      prevNonWs = quote;
+      out += readString(ch);
+      prevNonWs = ch;
       continue;
     }
 
-    // Template literals
+    // Template literals (supports nested ${...} expressions and nested templates)
     if (ch === "`") {
-      let tpl = "`";
-      i++;
-      while (i < len) {
-        const c = code[i];
-        tpl += c;
-        if (c === "\\") {
-          i++;
-          if (i < len) tpl += code[i];
-        } else if (c === "`") {
-          i++;
-          break;
-        }
-        i++;
-      }
-      out += tpl;
+      out += readTemplate();
       prevNonWs = "`";
       continue;
     }
