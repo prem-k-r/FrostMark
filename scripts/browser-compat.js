@@ -54,6 +54,7 @@ const I18N_FALLBACKS = {
   openAllTabGroupCount: "Open all ($1) in new tab group",
   openAllWindowCount: "Open all ($1) in new window",
   openInIncognito: "Open in incognito",
+  openInCurrentTabMenu: "Open in current tab",
   openInNewTabGroup: "Open in new tab group",
   openInNewTabMenu: "Open in new tab",
   openInNewWindow: "Open in new window",

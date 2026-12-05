@@ -18,14 +18,14 @@ A glass-themed bookmarks sidebar extension for Chromium and Firefox-based browse
   - **Most Visited** with optional `topSites` permission and configurable item count
   - **Reading List** on Chromium with optional `readingList` permission
   - **History** with optional `history` permission, configurable item count, and search within history
-  - **Folders** with a navigable tree, bookmark item counts, and quick options (open in new tab, folder counts, expand/collapse all)
+  - **Folders** with a navigable tree, bookmark item counts, and quick options
 - **Quick Actions & Management**:
   - Instant search across bookmarks and folders
   - Grid and List views
   - Multiple sorting options: Browser Order, A–Z, Z–A, Old–New, and New–Old
   - Drag-and-drop reordering for Favorites (in any sort view) and for bookmarks/folders (in Browser Order view, within or across folders)
   - **Add current tab** quick action (with optional `tabs` permission)
-  - Open items (bookmarks, Reading List, Most Visited, and History) in a new tab, new window, incognito/private window, or new tab group, and save them to bookmarks or Reading List
+  - Open items (bookmarks, Reading List, Most Visited, and History) in a new/current tab, new window, incognito/private window, or new tab group, and save them to bookmarks or Reading List
   - **Open all (`count`)** in tabs, new window, incognito/private window, or new tab group for folders and all sections (Favorites, Reading List, Recently Added, Most Visited, and History)
   - Add, edit, and delete bookmarks
   - Create, rename, move, dissolve (move items up one level), and delete folders

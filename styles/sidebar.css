@@ -995,7 +995,6 @@ body[data-backdrop="custom"]::before {
 }
 
 .bookmark-item-menu:not(.in-favorites) .bm-action-move,
-.bookmark-item-menu:not(.show-open-new-tab) .bm-action-new-tab,
 .bookmark-item-menu:not(.can-incognito) .bm-action-incognito,
 .bookmark-item-menu:not(.can-tab-group) .bm-action-tab-group,
 .bookmark-item-menu:not(.can-add-bookmark) .bm-action-add-bookmark,

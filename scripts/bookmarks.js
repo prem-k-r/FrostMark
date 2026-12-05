@@ -58,7 +58,7 @@
   const bookmarkFavoritesMenu = document.getElementById("bookmarkFavoritesMenu");
   const bookmarkReadingListMenu = document.getElementById("bookmarkReadingListMenu");
   const bookmarkFoldersMenu = document.getElementById("bookmarkFoldersMenu");
-  const foldersMenuOpenInNewTab = document.getElementById("foldersMenuOpenInNewTab");
+  const bookmarkMenuOpenInNewTab = document.getElementById("bookmarkMenuOpenInNewTab");
   const foldersMenuShowFolderCount = document.getElementById("foldersMenuShowFolderCount");
   const bookmarkFavoriteActionLabel = document.getElementById("bookmarkFavoriteActionLabel");
   const bookmarkReadingActionLabel = document.getElementById("bookmarkReadingActionLabel");
@@ -470,6 +470,7 @@
 
   function syncMenuControlsFromState() {
     bookmarkGridCheckbox.checked = state.gridView;
+    if (bookmarkMenuOpenInNewTab) bookmarkMenuOpenInNewTab.checked = state.openInNewTab;
     updateRecentCountUI();
     updateMostVisitedCountUI();
     updateHistoryCountUI();
@@ -484,6 +485,7 @@
     const isOpen = bookmarkMenu.classList.toggle("open");
     bookmarkMenuButton.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) {
+      if (bookmarkMenuOpenInNewTab) bookmarkMenuOpenInNewTab.checked = state.openInNewTab;
       focusBookmarkMenuItem(bookmarkMenu);
     }
   });
@@ -739,6 +741,15 @@
     menu.style.top = Math.max(8, top) + "px";
   }
 
+  function openInCurrentTab(url) {
+    if (extApi?.tabs?.update) {
+      if (isFirefox) return extApi.tabs.update({ url });
+      return new Promise((resolve) => extApi.tabs.update({ url }, () => resolve()));
+    }
+    window.location.href = url;
+    return Promise.resolve();
+  }
+
   function createTab(url, active = true) {
     if (!extApi?.tabs?.create) {
       window.open(url, "_blank");
@@ -899,7 +910,14 @@
     bookmarkItemMenu.classList.toggle("can-add-reading", canAddReading);
     bookmarkItemMenu.classList.toggle("can-add-bookmark", canAddBookmark);
     bookmarkItemMenu.classList.toggle("in-favorites", Boolean(context.inFavorites));
-    bookmarkItemMenu.classList.toggle("show-open-new-tab", !state.openInNewTab);
+    const openTabActionLabel = document.getElementById("openTabActionLabel");
+    const openTabActionIcon = document.getElementById("openTabActionIcon");
+    if (openTabActionLabel) {
+      openTabActionLabel.textContent = t(state.openInNewTab ? "openInCurrentTabMenu" : "openInNewTabMenu");
+    }
+    if (openTabActionIcon) {
+      openTabActionIcon.setAttribute("href", state.openInNewTab ? "#bmi-current-tab" : "#bmi-new-tab");
+    }
     bookmarkFavoriteActionLabel.textContent = t(favorite ? "removeFromFavorite" : "addToFavorite");
     if (isReadingList) {
       bookmarkReadingActionLabel.textContent = t(node.hasBeenRead ? "markAsUnread" : "markAsRead");
@@ -978,7 +996,10 @@
 
     switch (actionButton.dataset.action) {
       case "openNewTab":
-        if (node.url) await createTab(node.url, true);
+        if (node.url) {
+          if (state.openInNewTab) await openInCurrentTab(node.url);
+          else await createTab(node.url, true);
+        }
         break;
       case "openNewWindow":
         if (node.url) await createWindow(node.url, false);
@@ -1302,15 +1323,14 @@
 
     bookmarkItemMenuAnchor = button;
     button.classList.add("active");
-    if (foldersMenuOpenInNewTab) foldersMenuOpenInNewTab.checked = state.openInNewTab;
     if (foldersMenuShowFolderCount) foldersMenuShowFolderCount.checked = state.showFolderCount;
     bookmarkFoldersMenu.classList.add("open");
     positionBookmarkMenu(bookmarkFoldersMenu, button);
     focusBookmarkMenuItem(bookmarkFoldersMenu);
   }
 
-  foldersMenuOpenInNewTab?.addEventListener("change", async function () {
-    state.openInNewTab = foldersMenuOpenInNewTab.checked;
+  bookmarkMenuOpenInNewTab?.addEventListener("change", async function () {
+    state.openInNewTab = bookmarkMenuOpenInNewTab.checked;
     await storageSet({ [KEYS.OPEN_IN_NEW_TAB]: state.openInNewTab });
   });
 

@@ -145,6 +145,9 @@
 	"openInNewTabMenu": {
 		"message": "नए टैब में खोलें"
 	},
+	"openInCurrentTabMenu": {
+		"message": "वर्तमान टैब में खोलें"
+	},
 	"openInNewWindow": {
 		"message": "नई विंडो में खोलें"
 	},
