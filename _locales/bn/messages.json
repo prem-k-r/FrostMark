@@ -175,6 +175,18 @@
 	"deleteBookmarkFolderLabel": {
 		"message": "ফোল্ডার ও বুকমার্ক মুছুন"
 	},
+	"dissolveFolderLabel": {
+		"message": "ফোল্ডার ভাঙুন (আইটেম উপরে সরান)"
+	},
+	"dissolveFolderConfirm": {
+		"message": "$2টি আইটেম উপরে সরিয়ে \"$1\" ফোল্ডারটি মুছে ফেলবেন?"
+	},
+	"expandAllFolders": {
+		"message": "সব ফোল্ডার প্রসারিত করুন"
+	},
+	"collapseAllFolders": {
+		"message": "সব ফোল্ডার সংকুচিত করুন"
+	},
 	"hideFavorites": {
 		"message": "পছন্দসই লুকান"
 	},
@@ -491,6 +503,9 @@
 	"readingListImportExportTitle": {
 		"message": "রিডিং লিস্ট (JSON)"
 	},
+	"settingsImportExportTitle": {
+		"message": "সেটিংস (JSON)"
+	},
 	"importReadingListSuccess": {
 		"message": "$count$টি রিডিং লিস্ট আইটেম ইমপোর্ট হয়েছে।",
 		"placeholders": {
@@ -546,7 +561,7 @@
 	"githubText": {
 		"message": "GitHub"
 	},
-	"contactText": {
-		"message": "যোগাযোগ"
+	"feedbackText": {
+		"message": "মতামত"
 	}
 }

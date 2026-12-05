@@ -175,6 +175,18 @@
 	"deleteBookmarkFolderLabel": {
 		"message": "फ़ोल्डर और बुकमार्क हटाएं"
 	},
+	"dissolveFolderLabel": {
+		"message": "फ़ोल्डर हटाएं (आइटम ऊपर ले जाएं)"
+	},
+	"dissolveFolderConfirm": {
+		"message": "क्या $2 आइटम को एक स्तर ऊपर ले जाकर \"$1\" फ़ोल्डर हटाएं?"
+	},
+	"expandAllFolders": {
+		"message": "सभी फ़ोल्डर खोलें"
+	},
+	"collapseAllFolders": {
+		"message": "सभी फ़ोल्डर बंद करें"
+	},
 	"hideFavorites": {
 		"message": "पसंदीदा छुपाएं"
 	},
@@ -491,6 +503,9 @@
 	"readingListImportExportTitle": {
 		"message": "पठन सूची (JSON)"
 	},
+	"settingsImportExportTitle": {
+		"message": "सेटिंग्स (JSON)"
+	},
 	"importReadingListSuccess": {
 		"message": "$count$ पठन सूची आइटम आयात किए गए।",
 		"placeholders": {
@@ -546,7 +561,7 @@
 	"githubText": {
 		"message": "GitHub"
 	},
-	"contactText": {
-		"message": "संपर्क करें"
+	"feedbackText": {
+		"message": "फ़ीडबैक"
 	}
 }

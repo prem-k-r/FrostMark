@@ -175,6 +175,18 @@
 	"deleteBookmarkFolderLabel": {
 		"message": "Delete folder and bookmarks"
 	},
+	"dissolveFolderLabel": {
+		"message": "Dissolve folder"
+	},
+	"dissolveFolderConfirm": {
+		"message": "Move $2 item(s) up and delete folder \"$1\"?"
+	},
+	"expandAllFolders": {
+		"message": "Expand all folders"
+	},
+	"collapseAllFolders": {
+		"message": "Collapse all folders"
+	},
 	"hideFavorites": {
 		"message": "Hide favorites"
 	},
@@ -491,6 +503,9 @@
 	"readingListImportExportTitle": {
 		"message": "Reading List (JSON)"
 	},
+	"settingsImportExportTitle": {
+		"message": "Settings (JSON)"
+	},
 	"importReadingListSuccess": {
 		"message": "Imported $count$ reading list item(s).",
 		"placeholders": {
@@ -546,7 +561,7 @@
 	"githubText": {
 		"message": "GitHub"
 	},
-	"contactText": {
-		"message": "Contact"
+	"feedbackText": {
+		"message": "Feedback"
 	}
 }
