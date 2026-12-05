@@ -299,6 +299,9 @@
 	"emptyBookmarks": {
 		"message": "কোনো বুকমার্ক পাওয়া যায়নি।"
 	},
+	"emptySearchResults": {
+		"message": "কোনো ফলাফল পাওয়া যায়নি।"
+	},
 	"appearanceSectionTitle": {
 		"message": "চেহারা"
 	},

@@ -299,6 +299,9 @@
 	"emptyBookmarks": {
 		"message": "No bookmarks found."
 	},
+	"emptySearchResults": {
+		"message": "No results found."
+	},
 	"appearanceSectionTitle": {
 		"message": "Appearance"
 	},

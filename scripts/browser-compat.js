@@ -25,6 +25,7 @@ const I18N_FALLBACKS = {
   editBookmarkNameLabel: "Bookmark Name",
   editFolderHeading: "Edit Folder",
   emptyBookmarks: "No bookmarks found.",
+  emptySearchResults: "No results found.",
   expandAllFolders: "Expand all folders",
   expandCollapseAria: "Expand or collapse",
   exportBookmarksError: "Could not export bookmarks.",

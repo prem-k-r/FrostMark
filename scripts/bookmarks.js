@@ -95,6 +95,7 @@
   const HISTORY_SEARCH_COUNT_DEFAULT = 30;
   const HISTORY_SEARCH_COUNT_MIN = 1;
   const HISTORY_SEARCH_COUNT_MAX = 100;
+  const HISTORY_SEARCH_COUNT_ALL = 10000;
   const OPEN_ALL_CONFIRM_THRESHOLD = 15;
 
   // State
@@ -450,20 +451,22 @@
 
   function updateHistorySearchCountUI() {
     const count = state.historySearchCount;
+    const isAll = count >= HISTORY_SEARCH_COUNT_ALL;
+    const displayValue = isAll ? "∞" : String(count);
     const histShown = state.showHistory;
     bookmarkHistorySearchCountEls.forEach((el) => {
       if (el.tagName === "INPUT") {
-        el.value = String(count);
+        el.value = displayValue;
         el.disabled = !histShown;
       } else {
-        el.textContent = String(count);
+        el.textContent = displayValue;
       }
     });
     bookmarkHistorySearchMinusEls.forEach((button) => {
       button.disabled = !histShown || count <= HISTORY_SEARCH_COUNT_MIN;
     });
     bookmarkHistorySearchPlusEls.forEach((button) => {
-      button.disabled = !histShown || count >= HISTORY_SEARCH_COUNT_MAX;
+      button.disabled = !histShown || isAll;
     });
     bookmarkHistorySearchCountRow?.classList.toggle("disabled", !histShown);
   }
@@ -569,14 +572,14 @@
     loadBookmarks();
   }
 
-  function bindCountInput(els, getCount, setCount) {
+  function bindCountInput(els, getCount, setCount, { format = String, parse = (val) => parseInt(val, 10) } = {}) {
     els.forEach((el) => {
       if (el.tagName !== "INPUT") return;
       el.addEventListener("focus", () => el.select());
       el.addEventListener("change", () => {
-        const parsed = parseInt(el.value, 10);
+        const parsed = parse(el.value.trim());
         if (Number.isFinite(parsed)) setCount(parsed);
-        else el.value = String(getCount());
+        else el.value = format(getCount());
       });
       el.addEventListener("keydown", (event) => {
         if (event.key === "Enter") {
@@ -587,9 +590,14 @@
     });
   }
 
+  function normalizeHistorySearchCount(count) {
+    if (count > HISTORY_SEARCH_COUNT_MAX) return HISTORY_SEARCH_COUNT_ALL;
+    return Math.max(HISTORY_SEARCH_COUNT_MIN, count);
+  }
+
   async function setHistorySearchCount(count) {
     if (!state.showHistory) return;
-    state.historySearchCount = Math.min(HISTORY_SEARCH_COUNT_MAX, Math.max(HISTORY_SEARCH_COUNT_MIN, count));
+    state.historySearchCount = normalizeHistorySearchCount(count);
     await storageSet({ [KEYS.HISTORY_SEARCH_COUNT]: state.historySearchCount });
     updateHistorySearchCountUI();
     const term = bookmarkSearch.value.trim().toLowerCase();
@@ -605,12 +613,21 @@
   bindCountInput(bookmarkHistoryCountEls, () => state.historyCount, setHistoryCount);
 
   bookmarkHistorySearchMinusEls.forEach((b) =>
-    b.addEventListener("click", () => setHistorySearchCount(state.historySearchCount - 1))
+    b.addEventListener("click", () => {
+      const next =
+        state.historySearchCount >= HISTORY_SEARCH_COUNT_ALL
+          ? HISTORY_SEARCH_COUNT_MAX
+          : state.historySearchCount - 1;
+      setHistorySearchCount(next);
+    })
   );
   bookmarkHistorySearchPlusEls.forEach((b) =>
     b.addEventListener("click", () => setHistorySearchCount(state.historySearchCount + 1))
   );
-  bindCountInput(bookmarkHistorySearchCountEls, () => state.historySearchCount, setHistorySearchCount);
+  bindCountInput(bookmarkHistorySearchCountEls, () => state.historySearchCount, setHistorySearchCount, {
+    format: (count) => (count >= HISTORY_SEARCH_COUNT_ALL ? "∞" : String(count)),
+    parse: (val) => (val === "∞" ? HISTORY_SEARCH_COUNT_ALL : parseInt(val, 10)),
+  });
 
   async function setMostVisitedCount(count) {
     if (!state.showMostVisited) return;
@@ -2008,7 +2025,8 @@
 
   async function fetchHistoryItems(searchText, limit) {
     if (!state.showHistory || !extApi?.history?.search) return [];
-    const query = { text: searchText, maxResults: limit * 2, startTime: 0 };
+    const maxResults = limit >= HISTORY_SEARCH_COUNT_ALL ? HISTORY_SEARCH_COUNT_ALL : limit * 2;
+    const query = { text: searchText, maxResults, startTime: 0 };
     const entries = isFirefox
       ? await extApi.history.search(query)
       : await new Promise((resolve) =>
@@ -2041,6 +2059,7 @@
           section.remove();
         }
       }
+      if (isSearch) updateSearchEmptyState();
       return;
     }
 
@@ -2090,6 +2109,7 @@
       section.dataset.searchActive = "1";
       section.classList.remove("bm-hidden");
       setSectionOpen(section, true);
+      updateSearchEmptyState();
     } else {
       delete section.dataset.searchActive;
       section.dataset.count = String(items.length);
@@ -2111,6 +2131,24 @@
   }
 
   // ---- Search ----
+  function updateSearchEmptyState(term = bookmarkSearch.value.trim().toLowerCase()) {
+    const existing = bookmarkList.querySelector(":scope > .bm-search-empty");
+    const sections = Array.from(bookmarkList.querySelectorAll(":scope > .bm-section"));
+    const shouldShow =
+      Boolean(term) && sections.length > 0 && sections.every((section) => section.classList.contains("bm-hidden"));
+
+    if (shouldShow) {
+      if (!existing) {
+        const empty = document.createElement("li");
+        empty.className = "bm-empty-state bm-search-empty";
+        empty.textContent = t("emptySearchResults");
+        bookmarkList.appendChild(empty);
+      }
+    } else if (existing) {
+      existing.remove();
+    }
+  }
+
   function applyBookmarkSearch() {
     clearTimeout(bookmarkSearchTimer);
     const term = bookmarkSearch.value.trim().toLowerCase();
@@ -2177,6 +2215,7 @@
       searchFullHistory(term);
     }
 
+    updateSearchEmptyState(term);
     updateFoldersChevron();
     updateDraggableState();
     scheduleStickyFoldersUpdate();
@@ -2187,7 +2226,7 @@
     clearTimeout(bookmarkSearchTimer);
     const hasText = bookmarkSearch.value.trim() !== "";
     bookmarkSearchClearButton.style.display = hasText ? "inline-flex" : "none";
-    if (hasText) bookmarkSearchTimer = setTimeout(applyBookmarkSearch, 100);
+    if (hasText) bookmarkSearchTimer = setTimeout(applyBookmarkSearch, 150);
     else applyBookmarkSearch();
   });
 
@@ -3188,7 +3227,7 @@
       : HISTORY_COUNT_DEFAULT;
     const hsc = parseInt(data[KEYS.HISTORY_SEARCH_COUNT], 10);
     state.historySearchCount = Number.isFinite(hsc)
-      ? Math.min(HISTORY_SEARCH_COUNT_MAX, Math.max(HISTORY_SEARCH_COUNT_MIN, hsc))
+      ? normalizeHistorySearchCount(hsc)
       : HISTORY_SEARCH_COUNT_DEFAULT;
     state.openInNewTab = typeof data[KEYS.OPEN_IN_NEW_TAB] === "boolean" ? data[KEYS.OPEN_IN_NEW_TAB] : false;
 

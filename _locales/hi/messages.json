@@ -299,6 +299,9 @@
 	"emptyBookmarks": {
 		"message": "कोई बुकमार्क नहीं मिला।"
 	},
+	"emptySearchResults": {
+		"message": "कोई परिणाम नहीं मिला।"
+	},
 	"appearanceSectionTitle": {
 		"message": "दिखावट"
 	},

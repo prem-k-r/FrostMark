@@ -1426,7 +1426,7 @@ body[data-backdrop="custom"]::before {
 	font-size: 0.85rem;
 }
 
-.bookmark-stepper input[type="number"] {
+.bookmark-stepper input {
 	width: 38px;
 	height: 26px;
 	padding: 0 4px;
@@ -1445,18 +1445,18 @@ body[data-backdrop="custom"]::before {
 		background-color 0.18s ease;
 }
 
-.bookmark-stepper input[type="number"]::-webkit-inner-spin-button,
-.bookmark-stepper input[type="number"]::-webkit-outer-spin-button {
+.bookmark-stepper input::-webkit-inner-spin-button,
+.bookmark-stepper input::-webkit-outer-spin-button {
 	-webkit-appearance: none;
 	margin: 0;
 }
 
-.bookmark-stepper input[type="number"]:focus {
+.bookmark-stepper input:focus {
 	border-color: color-mix(in srgb, var(--c-action) 70%, transparent);
 	background: color-mix(in srgb, var(--c-glass) 24%, transparent);
 }
 
-.bookmark-stepper input[type="number"]:disabled {
+.bookmark-stepper input:disabled {
 	opacity: 0.4;
 	pointer-events: none;
 }
